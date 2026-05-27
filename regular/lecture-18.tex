@@ -1,0 +1,261 @@
+% Lecture 10 - Section 4.3
+
+\subsection{Linear Independence and Bases}
+
+\content{
+\begin{definition} Let $V$ be a vector space, and let $S = \{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ be a 
+collection of vectors in $V$, the set $S$ is said to be \textbf{linearly independent} if the equation 
+$$ a_1\vec{v}_1+a_2\vec{v}_2+\cdots +a_n\vec{v}_n = 0 $$
+has only the trivial solution $a_1=a_2=\cdots=a_n=0$.
+\end{definition}
+
+\begin{example} Let $V$ be a vector space, then the set $\{\vec{v}\}$ is a linearly independent set if 
+and only if $\vec{v}\neq \vec{0}$.
+\end{example}
+
+\begin{example} Consider the vector space $\R^3$, the set $\left\{\begin{pmatrix} 1\\0\\0\end{pmatrix},
+\begin{pmatrix} 0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}\right\}$ is a linearly independent set.
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the vector space $\mathbb{P}_2$. Let $\vec{p}_1(t) = 1$, $\vec{p}_2(t) = -t^2$, 
+and $\vec{p}_3(t) = 4-2t^2$. Then $\{\vec{p}_1,\vec{p}_2,\vec{p}_3\}$ is linearly dependent.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		Notice that $\vec{p}_3 = 4\vec{p}_1+2\vec{p}_2$, so the equation 
+		$$ a_1\vec{p}_1+a_1\vec{p}_2+a_3\vec{p}_3=0 $$
+		has a nontrivial solution.
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be a vector space, and let $B=\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ be a 
+collection of vectors in $V$, the set $B$ is said to be a basis for $V$ if $B$ is linearly independent, and 
+$B$ spans $V$, that is $V=\text{Span}\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$.
+\end{definition}
+
+Notice that if $B$ is a basis for $V$, then for each $\vec{v}\in V$, there exist unique numbers 
+$a_1,a_2,\dots,a_n$ such that 
+$$ \vec{v}=a_1\vec{v}_1+a_2\vec{v}_2+\cdots +a_n\vec{v}_n $$
+
+}{% presentation 
+\vspace{2in}
+}{% nopresentation
+		\begin{proof} Since $B$ is a spanning set of $V$, there exists some solution $a_1,\dots,a_n$ to the 
+				equation 
+				$$ a_1\vec{v}_1+a_2\vec{v}_2+\cdots +a_n\vec{v}_n=\vec{v} $$
+				for all $\vec{v}\in V$. Now suppose that there exists another solution to this equation, $b_1,\dots,b_n$. 
+				Then we have 
+				$$ a_1\vec{v}_1+a_2\vec{v}_2+\cdots +a_n\vec{v}_n = b_1\vec{v}_1+b_2\vec{v}_2+\cdots b_n\vec{v}_n. $$
+				This gives us that 
+				$$ (a_1-b_1)\vec{v}_1+(a_2-b_2)\vec{v}_2+\cdots (a_n-b_n)\vec{v}_n = \vec{0}. $$
+				But, since $B$ is linearly independent, the only solution to this equation is the trivial solution, where 
+				$$ a_i-b_i=0 \quad\Leftrightarrow a_i=b_i $$
+				So the solution is unique.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be a vector space, and let $B$ be a collection of vectors in $V$ that form a basis for $V$. 
+		Then we define the \textbf{dimension} of $V$ to be the number of elements of the set $B$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Let $A$ be a $n\times n$ matrix. If $A$ is invertible, then by previous theorem, the columns 
+of $A$ are linearly independent and span $\R^n$, so the columns of any invertible matrix form a basis for 
+$\R^n$.
+\end{example}
+}{% presentation
+}{% nopresentation
+This provides us with a way to check if a given set
+$\{\vec{v}_1,\vec{v}_2,\dots, \vec{v}_m\}$ in $\R^n$ is a basis or not.  We
+simply create the matrix $A=\left(\begin{matrix} \vec{v}_1 & \vec{v}_2 & \dots &
+\vec{v}_n \end{matrix}\right)$ whose columns are the vectors from the given set,
+then determine if $A$ is invertible or not.  If $A$ is not a square matrix, we
+know that $A$ is not invertible.  If $A$ is a square matrix, then we know of
+many ways to determine if it is invertible or not, one of which is to check if
+the determinant of $A$ is zero or not. 
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the vector space $\mathbb{P}_2$. If $B = \{\vec{p}_1,\vec{p}_2,\vec{p}_3\}$, where 
+$\vec{p}_1=1$, $\vec{p}_2=t$, and $\vec{p}_3=t^2$, then $B$ is a basis for $\mathbb{P}_2$. This basis is 
+called the \textbf{standard basis} for $\mathbb{P}_2$.
+\end{example}
+
+}{% presentation 
+\vspace{2in}
+}{% nopresentation
+Note that if we take a linear combination
+$$ a_1 \cdot 1+a_2\cdot t+a_3\cdot t^2 = \vec{0}, $$
+this is \textbf{not} a quadratic equation to be solved, but rather a vector equation. It is straightforward to see that $a_1=a_2=a_3=0$ is the only 
+solution.
+}{% comments
+}
+
+\content{
+\begin{example} The set $\{\vec{e}_1,\vec{e}_2,\dots,\vec{e}_n\}$ in $\R^n$, where 
+$$ \vec{e}_i = \begin{pmatrix} 0\\0\\\vdots\\0\\1\\0\\\vdots\\0\end{pmatrix} $$
+where the 1 appears in row $i$, is a basis for $\R^n$. This set is called the \textbf{standard basis} for 
+$\R^n$.
+\end{example}
+}{% presentation
+}{% nopresentation
+As an example, the standard basis for $\R^4$ is given by 
+$$ B = \left\{
+\left(\begin{matrix} 1\\0\\0\\0\end{matrix}\right),
+\left(\begin{matrix} 0\\1\\0\\0\end{matrix}\right), 
+\left(\begin{matrix} 0\\0\\1\\0\end{matrix}\right), 
+\left(\begin{matrix} 0\\0\\0\\1\end{matrix}\right)\right\}. $$
+Of course, since each invertible $n\times n$ gives rise to a basis for $\R^n$
+(from it's columns), there are lots of bases for $\R^n$, let's see if we can
+find another. 
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the set $B=\{\vec{v}_1,\vec{v}_2,\vec{v}_3\}$, where 
+$$ \vec{v}_1=\begin{pmatrix} 0\\1\\0 \end{pmatrix},\quad\vec{v}_2=\begin{pmatrix} 1\\1\\1\end{pmatrix},\quad 
+\vec{v}_3=\begin{pmatrix} 0 \\ 2\\1\end{pmatrix}.$$
+Determine if $B$ is a basis for $\R^3$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+	By a previous example, if these form the columns of an invertible $3\times 3$ matrix, then these vectors form 
+	a basis for $\R^3$. So we can write
+	$$ A=\begin{pmatrix} 0 & 1 & 0 \\ 1 & 1 & 2 \\ 0 & 1 & 1 \end{pmatrix} $$
+	Then calculating the determinant of this matrix, we have $\text{det}\,A=-1\neq 0$, so by previous theorem, the 
+	columns of $A$ span $\R^3$, and are linearly independent, so they form a basis for $\R^3$.
+}{% comments
+}
+
+\content{ 
+\begin{example} Consider the set $B = \left\{ \vec{v}_1, \vec{v}_2, \vec{v}_3,
+\vec{v}_4 \right\}$, where 
+$$\vec{v}_1 = \left(\begin{matrix} 0 \\1  \end{matrix}\right), \quad 
+\vec{v}_2 = \left(\begin{matrix} 4\\-5\end{matrix}\right),\quad
+\vec{v}_3 = \left(\begin{matrix} -2\\-2\end{matrix}\right), \quad
+\vec{v}_4 = \left(\begin{matrix} 0\\-3\end{matrix}\right). $$
+Determine if $B$ forms a basis for $\R^2$.
+\end{example}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+Since there are more columns then there are rows, this set is linearly
+dependent, so it cannot form a basis. 
+}{% comments
+}
+
+\content{
+Notice that the above definition of a basis also applies to subspaces of a vector space. That is, if $H$ is 
+a subspace of a vector space $V$, then we may be able to find a basis for $H$ that is different than a 
+basis for $V$, if any exists.
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Let 
+$$ \vec{v}_1=\begin{pmatrix} 0\\1\\1\end{pmatrix},\quad\vec{v}_2=\begin{pmatrix} 1\\0\\1\end{pmatrix},\quad
+\vec{v}_3=\begin{pmatrix} 1\\1\\2\end{pmatrix} $$
+and let $H=\text{Span}\{\vec{v}_1,\vec{v}_2,\vec{v}_3\}$. Find a basis for $H$. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+	Note that since 
+	$$ \left|\begin{matrix} 0 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 2 \end{matrix}\right| = 0,$$
+			we have that these three vectors are not linearly independent.  Also notice that $\vec{v}_3 = \vec{v}_1+\vec{v}_2$, so any 
+			vector in the span of these three vectors will also be in the span of the vectors $\vec{v}_1$ and $\vec{v}_2$, so we have 
+			that since $\vec{v}_1$ and $\vec{v}_2$ are linearly independent (check this!), $\{\vec{v}_1,\vec{v}_2\}$ is a basis for $H$. 
+			This tells us that $H$ is a two dimensional subspace of $\R^3$, that is, a plane through the origin.
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $S=\{\vec{v}_1,\dots,\vec{v}_n\}$ be a collection of vectors in a vector space $V$, 
+and let $H=\text{Span}\{\vec{v}_1,\dots,\vec{v}_n\}$, then 
+\begin{enumerate}
+\item If $S$ is linearly dependent, then there exists some vector of $S$ that may be removed, say $\vec{v}_k$, 
+and $\text{Span}\{\vec{v}_1,\dots,\vec{v}_{k-1},\vec{v}_{k+1},\dots,\vec{v}_n\}=H$.
+\item If $H\neq \{0\}$, some subset of $S$ forms a basis for $H$.
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Find a basis for $\text{Col}\,A$, where 
+$$ A=\begin{pmatrix} 1 & 4 & 0 & 2 & 0 \\ 0 & 0 & 1 & -1 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}.$$
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		Notice that if $\vec{v}_1,\dots,\vec{v}_5$ denote the columns of $A$, then $\vec{v}_2 = 4\vec{v}_1$, and that 
+		$\vec{v}_4 2\vec{v}_1-\vec{v}_3$. So any vector in the span of these five vectors is in the span of the vectors 
+		$ \{\vec{v}_1,\vec{v}_3,\vec{v}_5\}$. These vectors are linearly independent (check this!), and so they form 
+		a basis for $\text{Col}\,A$.
+}{% comments
+}
+
+\content{
+\begin{example} Find a basis for the null space of the matrix 
+$$ A = \begin{pmatrix} 1 & 0 & 1 & -1 & 0 \\ 2 & 0 & 1 & 1 & -1\end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Augmenting with the zero vector and row reducing, we obtain 
+$$\begin{pmatrix} 1 & 0 & 1 & -1 & 0 & 0 \\ 2 & 0 & 1 & 1 & -1 & 0 \end{pmatrix}\sim\begin{pmatrix} 1 & 0 & 1 & -1 & 0 & 0 \\ 0 & 0 & 1 & -3 & 1 & 0\end{pmatrix}, $$
+		which yields the general solution 
+$$ \begin{pmatrix} x_1\\x_2\\x_3\\x_4\\x_5\end{pmatrix} = t\begin{pmatrix}0\\1\\0\\0\\0\end{pmatrix}+s\begin{pmatrix} -2\\0\\3\\1\\0\end{pmatrix}+u\begin{pmatrix}1\\0\\-1\\0\\1\end{pmatrix}.$$
+		These vectors are linearly independent, and they span the null space of $A$, so they form a basis for $\text{Nul}\,A$.
+}{% comments
+}
+
+\content{
+\begin{theorem} The pivot columns of a matrix $A$ form a basis for $\text{Col}\,A$.\end{theorem}
+
+}{% presentation
+}{% nopresentation
+Note: to find the pivot columns of $A$, reduce the matrix to echelon form, then once the pivot columns have been 
+identified, use the corresponding columns from the original matrix, rather than those of the echelon form.
+}{% comments
+}
+
+\content{
+\begin{theorem} If two matrices $A$ and $B$ are row equivalent, then their row spaces are the same. If $B$ is in 
+echelon form, then the nonzero rows of $B$ form a basis for the row space of $A$ (and of $B$).
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+

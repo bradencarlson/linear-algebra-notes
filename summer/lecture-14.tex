@@ -1,0 +1,124 @@
+% Lecture 14 - Section 5.1
+
+\subsection{Eigenvectors and Eigenvalues}
+
+\content{
+\begin{example} Let $A =\begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix}$, and let $\vec{x}=\begin{pmatrix} 0\\1\end{pmatrix}$, compute $A\vec{x}$ and 
+describe this multiplication geometrically.
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+We calculate
+$$ A\vec{x} = \begin{pmatrix} 1 & 0 \\2 & 3 \end{pmatrix} \begin{pmatrix}0\\1\end{pmatrix} =\begin{pmatrix} 0\\3\end{pmatrix}  = 3\vec{x} $$
+Notice that this multiplication (on this particular vector) is simply a scalar multiplication by 3.
+}{% comments
+}
+
+\content{
+\begin{definition} An \textbf{eigenvector} of an $n\times n$ matrix $A$ is a nonzero vector $\vec{x}$ such that $A\vec{x}=\lambda x$ for some scalar $\lambda$.
+The scalar $\lambda$ is called an \textbf{eigenvalue} of the matrix $A$. In the case where $A\vec{x}=\lambda \vec{x}$, the vector $\vec{x}$ is said to be an 
+eigenvector corresponding to the eigenvalue $\lambda$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Let $A=\begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix}$, is $\vec{x}=\begin{pmatrix} 2\\2\end{pmatrix}$ an eigenvector of $A$?
+\end{example}
+
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+We calculate 
+$$ A\begin{pmatrix} 2\\2\end{pmatrix} = \begin{pmatrix} 2\\10\end{pmatrix} $$
+Which is not possibly a scalar multiple of $\vec{x}$, so $\vec{x}$ is not an eigenvector of $A$.
+}{% comments
+}
+
+\content{
+\begin{example} Let $A=\begin{pmatrix} 1 & 0 \\2 & 3\end{pmatrix}$, show that 3 is an eigenvalue of $A$. Note that this can be done in two ways!
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+We can solve this by solving the equation 
+$$A\vec{x}=3\vec{x}$$
+which becomes 
+$$\begin{pmatrix} 1 & 0 \\ 2 & 3 \end{pmatrix} \begin{pmatrix} x_1 \\x_2\end{pmatrix} = \begin{pmatrix} x_1\\3x_2\end{pmatrix} = \begin{pmatrix} 3x_1\\3x_2\end{pmatrix}$$
+The first entry of these vectors imples that $x_1=0$, while the second entry the becomes $3x_2=3x_2$. So $x_2$ is a free variable. We let $x_2=1$, and we obtain the vector 
+$\vec{x}=\begin{pmatrix}0\\1\end{pmatrix}$. A quick computation shows that the above equation is satisfied.\\
+
+We could also compute the following: notice that $3\vec{x}=(3I_2)\vec{x}$, so we can write
+\begin{align*}
+		A\vec{x} = 3I_2\vec{x} & \\
+		A\vec{x}-3I_2\vec{x} = 0 & \\
+		(A-3I_2)\vec{x} = 0 & 
+\end{align*}
+So we are interested in the null space (except the zero vector) of the matrix $A-3I_2$. We have that 
+$$ A-3I_2=\begin{pmatrix} -2 & 0 \\ 2 & 0 \end{pmatrix} $$
+It is easily shown that the null space of this matrix is the set of all multiples $\begin{pmatrix} 0\\1\end{pmatrix}$. So any nonzero multiple of $\begin{pmatrix} 0\\1\end{pmatrix}$ is an 
+eigenvector of $A$.
+}{% comments
+}
+
+\content{
+\begin{theorem} The eigenvalues of a triangular matrix are the entries on it's main diagonal.
+\end{theorem} 
+
+}{% presentation
+\vfill\vfill
+}{% nopresentation
+		\begin{proof} Let $A$ be a triangular matrix, and consider the equation $(A-\lambda I_n)\vec{x}$. We are interested in nonzero solutions to this equation. Since $A$ is triangular, if $\lambda$ does not equal any 
+of the diagonal entries of $A$, then $A-\lambda I_n$ has $n$ pivot columns, so it's columns are linearly independent and so the equation 
+$$ (A-\lambda I_n) \vec{x}=\vec{0}$$
+has only the trivial solution, so $\lambda $ is not an eigenvalue of $A$.  So if $\lambda$ is an eigenvalue of $A$, then $\lambda$ must equal at least one of the diagonal entries of $A$. Conversely, if 
+$\lambda$ equals one of the diagonal entries, then clearly $A-\lambda I_n$ will not have $n$ pivot columns, so will have a nontrivial solution, which will necesarily be an eigenvector of $A$.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Let $A=\begin{pmatrix} 1 & 2 & 5 \\ 0 & 0 & 1 \\ 0 & 0 & -1 \end{pmatrix}$, find the eigenvalues of $A$.
+\end{example}
+
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+By the previous theorem, the eigenvalues of $A$ are $1,0,-1$.
+}{% comment
+}
+
+\subsubsection{Inveriant subspaces}
+
+\content{
+Consider the linear transformation $T:\R^n\rightarrow \R^n$ given by 
+$$ T(\vec{x})=A\vec{x}$$
+for some $n\times n$ matrix $A$. If $\lambda$ is an eigenvalue of $A$, define the set 
+$$U=\{\vec{x}\in \R^n: \text{ $\vec{x}$ is an eigenvector of $A$ corresponding to $\lambda$}\}.$$
+Notice that $\vec{0}\not\in U$, so $U$ cannot possibly be a subspace of $\R^n$. But notice that $U$ is closed under addition and scalar multiplication.
+
+}{% presentation
+\vfill
+}{% nopresentation
+		\begin{proof} Proof left to reader.\end{proof}
+}{% comments
+}
+
+\content{
+So in order to make this a subspace, we need only include the zero vector in $U$.  So define 
+$$ V = U\cup \{\vec{0}\}, $$
+then $V$ is a subspace of $\R^n$. We call this subspace the \textbf{eigenspace} of $A$ (or $T$) corresponding to $\lambda$.
+Also, notice that for each $\vec{v}\in V$, $T(\vec{v})\in V$.  So $V$ is closed under $T$, in this case we call $V$ \textbf{invariant} under $T$.
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+

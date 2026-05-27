@@ -1,0 +1,141 @@
+% Lecture 21 - Section 6.4
+
+\subsection{The Gram-Schmidt Process}
+
+\content{
+\begin{example} The set 
+$$B=\left\{\begin{pmatrix} 0\\1\end{pmatrix},\begin{pmatrix}1\\1\end{pmatrix}\right\} $$
+forms a basis for $\R^2$.  Use this basis to find an orthonormal basis for $\R^2$.
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+		Let $\vec{u_1} = \begin{pmatrix} 0\\1\end{pmatrix}$, and $\vec{u}_2=\begin{pmatrix}1\\1\end{pmatrix}$. In the previous lecture, we saw that if we let $W=\text{Span}\{\vec{u_1}\}$, then 
+		we can write 
+		$$ \vec{u}_2 = \hat{u}_2+\vec{z}$$
+		in a unique way, where $\hat{u}_2\in W$ and $\vec{z}\in W^\perp$. This vector $\vec{z}$ is what we are after, since it will be orthogonal to $\vec{u}_1$, and if it is not zero, the set 
+		$\{\vec{u}_1,\vec{z}\}$ will be linearly independent, and thus an orthogonal basis for $\R^2$.  So, we compute
+		\begin{align*}
+				\vec{z} &= \vec{u}_2-\hat{u}_2 \\
+					&= \vec{u}_2 - \frac{\langle \vec{u}_2,\vec{u}_1\rangle}{||\vec{u}_2||^2}\vec{u}_2 \\
+					&= \begin{pmatrix} 1\\1\end{pmatrix} - (1)\begin{pmatrix} 0\\1\end{pmatrix} \\
+					&= \begin{pmatrix} 1\\0\end{pmatrix}
+		\end{align*}
+		So the set $B'=\left\{\begin{pmatrix}0\\1\end{pmatrix},\begin{pmatrix}1\\0\end{pmatrix}\right\}$ is an orthogonal basis for $\R^2$ (of course we knew this already).  Had we 
+		chosen to start with $\vec{u}_2$ instead, this process would yield the orthogonal basis 
+		$$ B'' = \left\{\begin{pmatrix} 1\\1\end{pmatrix},\begin{pmatrix} -\frac{1}{2}\\\frac{1}{2}\end{pmatrix}\right\} $$
+		(Verify this).
+}{% comments
+}
+
+\content{
+\begin{example} The set 
+$$ B=\left\{\begin{pmatrix} 1\\1\\1\\1\end{pmatrix},\begin{pmatrix} 0\\1\\1\\1\end{pmatrix} ,\begin{pmatrix} 0\\0\\1\\1\end{pmatrix}\right\}$$ 
+is linearly independent and thus forms a basis for a subspace of $\R^4$, find an orthogonal basis for this subspace.
+\end{example}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Let 
+$$ \vec{u}_1=\begin{pmatrix} 1\\1\\1\\1\end{pmatrix},\quad \vec{u}_2=\begin{pmatrix} 0\\1\\1\\1\end{pmatrix} ,\quad\vec{u}_3=\begin{pmatrix} 0\\0\\1\\1\end{pmatrix}$$ 
+Then, since we wish to form an orthogonal basis from this set, we set $\vec{v}_1 = \vec{u}_1$. Then, if $W=\text{Span}\{\vec{v}_1\}$, we can write 
+$$ \vec{u}_2 = \hat{u}_2+\vec{z}_2$$
+where $\hat{u}_2\in W$ and $\vec{z}\in W^\perp$. Then we set $\vec{v}_2 = \vec{u}_2-\hat{u}_2$. This gives 
+\begin{align*}
+		\vec{v}_2 &= \begin{pmatrix} 0\\1\\1\\1\end{pmatrix} - \frac{\langle \vec{u}_2,\vec{v}_1\rangle}{||\vec{v}_1||^2}\vec{v}_1 \\
+				&= \begin{pmatrix} 0\\1\\1\\1\end{pmatrix}-\frac{3}{4}\begin{pmatrix} 1\\1\\1\\1\end{pmatrix} \\
+				&= \begin{pmatrix} -\frac{3}{4}\\\frac{1}{4}\\\frac{1}{4}\\\frac{1}{4}\end{pmatrix}
+\end{align*}
+Notice that this is precisely $\vec{u}_2 -\text{proj}_W\vec{v}_1$.  Similarly, we want to compute $\vec{v}_3 = \vec{u}_3-\text{proj}_{\text{Span}\{\vec{v}_1,\vec{v}_2\}}\vec{u}_3$, 
+which gives 
+\begin{align*}
+		\vec{v}_3 &= \vec{u}_3 - \frac{\langle \vec{u}_3,\vec{v}_1\rangle }{||\vec{v}_1||^2}\vec{v}_1 - \frac{\langle \vec{u}_3,\vec{v}_2\rangle}{||\vec{v}_2||^2}\vec{v}_2 \\
+			&= \begin{pmatrix} 0\\0\\1\\1\end{pmatrix} - \frac{1}{2}\begin{pmatrix} 1\\1\\1\\1\end{pmatrix} - \frac{2}{3}\begin{pmatrix} -\frac{3}{4}\\\frac{1}{4}\\\frac{1}{4}\\\frac{1}{4}\end{pmatrix} \\
+			&= \begin{pmatrix} 0\\-\frac{2}{3}\\\frac{1}{3}\\\frac{1}{3}\end{pmatrix} \\
+\end{align*}
+So our orthogonal basis is given by 
+$$ B' = \left\{\begin{pmatrix} 1\\1\\1\\1\end{pmatrix}, \begin{pmatrix} -\frac{3}{4}\\\frac{1}{4}\\\frac{1}{4}\\\frac{1}{4}\end{pmatrix},\begin{pmatrix} 0\\-\frac{2}{3}\\\frac{1}{3}\\\frac{1}{3}\end{pmatrix}\right\} $$
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $W$ be a finite dimensional, nonzero subspace of an inner product space $V$, then if $\{\vec{x}_1,\dots,\vec{x}_n\}$ is a basis 
+for $W$, define 
+\begin{align*}
+	\vec{v}_1 &= \vec{x}_1 \\
+	\vec{v}_2 &= \vec{x}_2 -\text{proj}_{\vec{v}_1} \vec{x}_2 \\
+	\vec{v}_3 &= \vec{x}_3 - \text{proj}_{\vec{v}_1,\vec{v}_2}\vec{x}_3 \\
+	&\vdots\\
+	\vec{v}_n &= \vec{x}_n-\text{proj}_{\vec{v}_1,\dots,\vec{v}_{n-1}}\vec{x}_n
+\end{align*}
+Then $\{\vec{v}_1,\dots,\vec{v}_n\}$ is an orthogonal basis for $W$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+Note: since 
+$$ \text{proj}_{\vec{v}_1,\dots,\vec{v}_i}\vec{x_j} = \frac{\langle \vec{x}_j,\vec{v}_1\rangle}{||\vec{v}_1||^2}\vec{v}_1  +\cdots + \frac{\langle \vec{x}_j,\vec{v}_i\rangle}{||\vec{v}_i||^2}\vec{v}_i $$
+we could also write this process as 
+\begin{align*}
+	\vec{v}_1 &= \vec{x}_1 \\
+	\vec{v}_2 &= \vec{x}_2 -\frac{\langle \vec{x}_2,\vec{v}_1\rangle}{||\vec{v}_1||^2}\vec{v}_1 \\
+	\vec{v}_3 &= \vec{x}_3 - \frac{\langle \vec{x}_3,\vec{v}_1\rangle}{||\vec{v}_1||^2}\vec{v}_1 - \frac{\langle \vec{x}_3,\vec{v}_2\rangle}{||\vec{v}_2||^2}\vec{v}_2 \\
+	&\vdots\\
+	\vec{v}_n &= \vec{x}_n-\frac{\langle \vec{x}_n,\vec{v}_1\rangle}{||\vec{v}_1||^2}\vec{v}_1 - \frac{\langle \vec{x}_n,\vec{v}_2\rangle}{||\vec{v}_2||^2}\vec{v}_2-\cdots - 
+				\frac{\langle \vec{x}_n,\vec{v}_{n-1}\rangle}{||\vec{v}_{n-1}||^2}\vec{v}_{n-1}
+\end{align*}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Find an orthogonal basis for $\mathbb{P}_2$. Where the inner product is given by 
+		$$ \langle p, q\rangle = p(-1)q(-1)+p(0)q(0)+p(1)q(1) $$
+\end{example}
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+		Applying the Gram-Schmidt process to the standard basis $\{p_1=1,p_2=t,p_3=t^2\}$, we obtain 
+\begin{align*}
+		q_1 &= p_1 \\
+		q_2 = p_2-\frac{\langle p_2,q_1\rangle}{||q_1||^2}q_1 = p_2-0 = p_2  = t\\
+		q_3 &= p_3 - \frac{\langle p_3,q_1\rangle}{||q_1||^2}q_1-\frac{\langle p_3,q_2\rangle}{||q_2||^2}q_2 = p_3-\frac{2}{3} = t^2-\frac{2}{3} 
+\end{align*}
+So the orthogonal basis is 
+$$ B' = \left\{1,t,t^2-\frac{2}{3}\right\} $$
+}{% comments
+}
+
+\content{
+\begin{example} Find an orthonormal basis for the subspace of $\R^5$ spanned by the set 
+$$ B=\left\{\begin{pmatrix} 1\\1\\1\\1\\1\end{pmatrix},\begin{pmatrix} 2\\4\\3\\2\\1\end{pmatrix},\begin{pmatrix}4\\3\\4\\3\\2\end{pmatrix}\right\}. $$
+\end{example}
+
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+Applying the Gram-Schmidt process, we obtain
+\begin{align*}
+		\vec{v}_1 &= \begin{pmatrix} 1\\1\\1\\1\\1\end{pmatrix} \\ 
+		\vec{v}_2 &= \begin{pmatrix} 2\\4\\3\\2\\1\end{pmatrix} - \frac{\langle (2,4,3,2,1),(1,1,1,1,1)\rangle}{||(1,1,1,1,1)||^2}\begin{pmatrix} 1\\1\\1\\1\\1\end{pmatrix} = 
+				\begin{pmatrix} -\frac{2}{5}\\\frac{8}{5}\\\frac{3}{5}\\\frac{-2}{5}\\\frac{-7}{5}\end{pmatrix} \\
+		\vec{v}_3 &= \begin{pmatrix} 4\\3\\4\\3\\2\end{pmatrix} -\frac{\langle (4,3,4,3,2),(1,1,1,1,1)\rangle}{||(1,1,1,1,1)||^1}\begin{pmatrix} 1\\1\\1\\1\\1\end{pmatrix} - 
+				\frac{\langle (4,3,4,3,2),\frac{1}{5}(-2,8,3,-2,-7)\rangle}{||\frac{1}{5}(-2,8,3,-2,-7)||^2}\frac{1}{5}\begin{pmatrix} -2\\8\\3\\-2\\7\end{pmatrix} = 
+						\begin{pmatrix} \frac{12}{13}\\-\frac{9}{13}\\\frac{8}{13}\\-\frac{1}{13}\\-\frac{10}{13}\end{pmatrix}
+\end{align*}
+So an orthogonal basis is given by 
+$$ B' = \left\{\begin{pmatrix} 1\\1\\1\\1\\1\end{pmatrix},\begin{pmatrix} -\frac{2}{5}\\\frac{8}{5}\\\frac{3}{5}\\-\frac{-2}{5}\\-7\frac{7}{5}\end{pmatrix},\begin{pmatrix} \frac{12}{13}\\-\frac{9}{13}\\\frac{8}{13}\\-\frac{1}{13}\\-\frac{10}{13}\end{pmatrix}\right\} $$
+		Normalizing each to obtain an orthonormal basis gives
+		\begin{align*}
+				\frac{\vec{v}_1}{||\vec{v}_1||} &= \begin{pmatrix} \frac{1}{\sqrt{5}} \\ \frac{1}{\sqrt{5}} \\ \frac{1}{\sqrt{5}} \\ \frac{1}{\sqrt{5}} \\ \frac{1}{\sqrt{5}} \end{pmatrix} \\
+						\frac{\vec{v}_2}{||\vec{v}_2||} &= \begin{pmatrix} -\frac{\sqrt{2}}{\sqrt{65}} \\ \frac{4\sqrt{2}}{\sqrt{65}} \\ \frac{3}{\sqrt{130}} \\ -\frac{\sqrt{2}}{\sqrt{65}} \\ -\frac{7}{\sqrt{130}}\end{pmatrix}\\
+				\frac{\vec{v}_3}{||\vec{v}_3||} &= \begin{pmatrix} \frac{2\sqrt{2}}{\sqrt{195}} \\ -\frac{3\sqrt{3}}{\sqrt{130}} \\ \frac{4\sqrt{2}}{\sqrt{195}} \\ -\frac{1}{\sqrt{390}} \\ -\frac{\sqrt{10}}{\sqrt{39}}\end{pmatrix} 
+		\end{align*}
+}{% comments
+}

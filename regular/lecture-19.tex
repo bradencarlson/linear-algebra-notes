@@ -1,0 +1,145 @@
+\subsection{Coordinate Systems}
+
+\content{
+\begin{theorem} Let $V$ be a vector space and let $B=\{\vec{v}_1,\dots,\vec{v}_n\}$ be a basis for $V$, then for 
+each vector $\vec{v}\in V$, there exist unique scalars $a_1,\dots,a_n$ such that  
+$$ \vec{v} = a_1\vec{v}_1+a_2\vec{v}_2+\cdots+a_n\vec{v}_n .$$
+\end{theorem}
+
+}{% presentation
+}{% nopresentation
+This was proved in the last lecture.
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be a vector space and let $B=\{\vec{v}_1,\dots,\vec{v}_n\}$ be a basis for $V$, then for each vector 
+$\vec{v}\in V$, we 
+call the unique scalars $a_1,a_2,\dots,a_n$ such that 
+$$\vec{v} = a_1\vec{v}_1+a_2\vec{v}_2+\cdots +a_n\vec{v}_n $$
+the coordinates of $\vec{v}$ with respect to the basis $B$.
+\end{definition}
+Note that if $a_1,a_2,\dots,a_n$ are the coordinates of $\vec{v}$ with respect to the basis $B$, then we often write
+$$ [\vec{v}]_B = \begin{pmatrix} a_1\\a_2\\\vdots\\a_n\end{pmatrix}. $$
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} The set $B=\left\{\begin{pmatrix} 1\\1\end{pmatrix} ,\begin{pmatrix} -1\\1\end{pmatrix}\right\}$ forms a basis 
+for $\R^2$. If $\vec{x} = \begin{pmatrix} 4\\5\end{pmatrix}$, compute $[\vec{x}]_B$.  
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+We wish to compute numbers $a_1,a_2$ such that 
+$$ \begin{pmatrix} 4\\5\end{pmatrix} = a_1\begin{pmatrix}1\\1\end{pmatrix}+a_2\begin{pmatrix}-1\\1\end{pmatrix} $$
+which yields $a_1=\frac{9}{2}$ and $a_2=\frac{1}{2}$.
+}{% comments
+}
+
+\content{
+\begin{example} If $\vec{x}\in \R^2$, and $[\vec{x}]_B = \begin{pmatrix} \frac{1}{2}\\\frac{1}{2}\end{pmatrix}$, what is $\vec{x}$?
+\end{example}
+
+}{% presentation
+\vspace{4em}
+}{% nopresentation
+By definition, we have that 
+$$\vec{x} = \frac{1}{2}\begin{pmatrix} 1\\1\end{pmatrix}+\frac{1}{2}\begin{pmatrix} -1\\1\end{pmatrix} = \begin{pmatrix} 0\\1\end{pmatrix}. $$
+}{% comments
+}
+
+\content{
+\begin{example} We have seen that the set $B=\{1,t,t^2,t^3\}$ forms a basis for $\mathbb{P}_3$. Compute $[1+(1-t)^2]_B$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% no presentation
+Since $1+(1-t)^2 = 2-2t+t^2$, we have that 
+$$[1+(1-t)^2]_B =\begin{pmatrix} 2\\-2\\1\\0\end{pmatrix}.$$
+}{% comments
+}
+
+\content{
+\begin{example} A graphical approach to bases and coordinates.
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation 
+Picking the standard basis $B=\left\{\begin{pmatrix} 1\\0\end{pmatrix},\begin{pmatrix} 0\\1\end{pmatrix}\right\}$ for $\R^2$, we obtain the following 
+diagram.
+\begin{center}
+\begin{tikzpicture}
+		\foreach \x in {-2,-1,0,1,2} {
+				\draw[dashed] (-2,\x)--(2,\x);
+				\draw[dashed] (\x,-2)--(\x,2);
+		}
+		\draw[->,thick,red] (0,0)--(1,0);
+		\draw[->,thick,red] (0,0)--(0,1);
+
+\end{tikzpicture}
+\end{center}
+
+If we choose some other basis for $\R^2$, such as $B=\left\{\begin{pmatrix} 1\\1\end{pmatrix},\begin{pmatrix} 0\\1\end{pmatrix}\right\}$, then 
+our coordinates change to look like this
+\begin{center}
+		\begin{tikzpicture}
+			\foreach \y in {-2,-1,0,1,2} {
+					\draw[dashed] (\y,-2)--(\y,2);
+			}
+				\draw[dashed] (-1,2)--(-2,1);
+				\draw[dashed] (0,2)--(-2,0);
+				\draw[dashed] (1,2)--(-2,-1);
+				\draw[dashed] (2,2)--(-2,-2);
+				\draw[dashed] (2,1)--(-1,-2);
+				\draw[dashed] (2,0)--(0,-2);
+				\draw[dashed] (2,-1)--(1,-2);
+				\draw[->,thick,red] (0,0)--(1,1);
+				\draw[->,thick,red] (0,0)--(0,1);
+
+				
+		\end{tikzpicture}
+\end{center}
+}{% comments
+Notice that choosing a basis $B=\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ for a vector space $V$ introduces a sort of coordinate system on $V$. 
+In fact, the function $f:V\rightarrow \R^n$ defined by $\vec{v}\rightarrow [v]_B$ links the (potentially unfamiliar) vector space $V$ to the very 
+familiar vector space $\R^n$. This function is called the \textbf{coordinate map}.
+}
+
+
+\content{
+\begin{theorem} Let $B=\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ be a basis for the vector space $V$, then the coordinate mapping $\vec{v}\mapsto [\vec{v}]_B$ is a 
+one-to-one linear transformation from $V$ onto $\R^n$.
+\end{theorem}
+Such a map in algebra is called an \textbf{isomorphism}.  When such a map between vector spaces exists we say that the vector spaces are \textbf{isomorphic}. This 
+essentially means that they are same, just are labelled differently.  What the above theorem states is that every $n$-dimensional vector space is essentially the 
+same as $\R^n$.
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Use the coordinate map to show that the vectors $(1-t)^2$, $1-t$ and 1 are linearly independent in $\mathbb{P}_3$.
+\end{example}
+
+}{% presentation 
+\vspace{2in}
+}{% nopresentation
+We compute 
+\begin{align*}
+		[(1-t)^2]_B&=\begin{pmatrix} 1\\-2\\1\\0\end{pmatrix} \\
+		[(1-t)]_B&=\begin{pmatrix} 1\\-1\\0\\0\end{pmatrix} \\
+		[1]_B &=\begin{pmatrix} 1\\0\\0\\0\end{pmatrix}
+\end{align*}
+So, these three polynomials are linearly independent in $\mathbb{P}_3$ if and only if the corresponding coordinate vectors are linearly independent in $\R^4$. This 
+is easy to check, and we find that these three vectors are indeed linearly independent.
+}{% comments
+}
+
+

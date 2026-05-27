@@ -1,0 +1,260 @@
+\subsection{Dimension}
+
+\content{
+\begin{definition} If $V$ is a vector space and $B$ is a basis for $V$, then if $B$ has $n$ elements as a set, 
+then we say the dimension of $V$ is $n$.
+\end{definition} 
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $V$ is a vector space, and $\mathcal{B}=\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ is a basis for $V$, then any set 
+in $V$ with more than $n$ vectors must be linearly dependent.
+\end{theorem}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Recall that the coordinate map $T: V\rightarrow \R^n$ given by $T(\vec{v}) =
+[\vec{v}]_\mathcal{B}$ is both one-to-one and onto, which means that a set of
+vectors $\{\vec{v}_1,\vec{v}_2, \dots, \vec{v}_m\}$ in $V$ is linearly independent if
+and only if the set $\{[\vec{v}_1]_\mathcal{B},[\vec{v}_2]_\mathcal{B},\dots, 
+[\vec{v}_m]_\mathcal{B}\}$ is linearly independent in $\R^n$. Thus to verify a
+set is linearly independent in $V$, we can apply the coordinate map and check if
+their coordinates are linearly independent in $\R^n$.
+
+So, suppose that we have a set $\{\vec{v}_1, \vec{v}_2,\dots, \vec{v}_m\}$ in
+$V$, where $m$ is larger than $v$. We wish to show that these vectors are
+linearly dependent. To do so, let's apply the coordinate map and see if their
+coordinates are linearly dependent. So we need to check to see if the set 
+$\{[\vec{v}_1]_\mathcal{B},[\vec{v}_2]_\mathcal{B},\dots, 
+[\vec{v}_m]_\mathcal{B}\}$ is linearly dependent in $\R^n$ or not.  But notice
+that this is a set of $m$ vectors in $\R^n$, where $m>n$, we have already
+discussed this case, where there are more columns than rows, so this set is
+linearly dependent.  Thus the original set we were interested in is also
+linearly dependent. 
+}{% comments
+Use the coordinate map to transfer this to a problem in $\R^n$. Then ``more
+columns than rows...''
+}
+
+
+\content{
+\begin{theorem} If $V$ is a vector space, and $B$ is a basis with $n$ vectors, then every basis of $V$ has $n$ vectors.
+\end{theorem}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+Take a basis of size $n$, and a second basis, apply the previous theorem in two
+different ways. 
+}
+
+
+\content{
+\begin{example} The standard basis for $\R^n$ contains $n$ vectors, so $\R^n$ is an $n$-dimensional vector space. 
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} The standard basis for $\mathbb{P}_n$ is $\{1,t,t^2,\dots,t^n\}$, so $\mathbb{P}_n$ is an $(n+1)$-dimensional 
+vector space.
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Recall the vector space $\Z_2^\infty$, defined by 
+$$ \Z_2^\infty = \{(a_1,a_2,a_3,\dots): a_i\in \{0,1\}\} $$
+This set is not spanned by a finite set, so it is infinite dimensional.
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Find the dimension of $\text{Nul}\,A$, where 
+$$ A=\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix} .$$
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+We can write the homogeneous system of equations as 
+\begin{align*}
+		x_1+_2 &= 0\\ 
+		x_3+2x_4 &= 0
+\end{align*}
+And if we let $x_2 = s$, and $x_4 = t$, then the parametric vector equation becomes
+$$ \begin{pmatrix} x_1\\x_2\\x_3\\x_4\end{pmatrix} s\begin{pmatrix} -1\\1\\0\\0\end{pmatrix} +t\begin{pmatrix} 0\\0\\-2\\1\end{pmatrix} .$$
+It is easily shown that these two vectors are linearly independent, so they form a basis for $\text{Nul}\,A$, so the dimension of $\text{Nul}\,A$ is 2.
+}{% comment
+}
+
+\content{
+\begin{example} Classify every subspace of $\R^3$. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		0-dimensional subspaces: Only the subspace $\{\vec{0}\}$.
+
+		1-dimensional subspaces: lines through the origin.
+
+		2-dimensional subspaces: planes through the origin.
+
+		3-dimensional subspaces: only $\R^3$ itself.
+}{% comments
+}
+
+\content{
+\begin{theorem} If $V$ is a vector space and $H$ is a subspace of $V$, then we have that if $V$ is finite dimensional, then 
+$H$ is also finite dimensional, and 
+$$ \text{dim}\,H\leq\text{dim}\,V. $$
+Also, any set of linearly independent vectors of $H$ can be expanded to a basis of $H$, if neccessary.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} Let $V$ be a $p$-dimensional vector space ($p\geq 1$). Then any linearly independent set of $p$ vectors must 
+be a basis for $V$. Also, any set of $p$ vectors that spans $V$ must be a basis for $V$.
+\end{theorem}
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+This theorem provides us with a way to reduce the amount of computations we need
+to perform if we are in possesion of the right information.  For example,
+suppose that we are given the set 
+$$\left\{ \left(\begin{matrix} 1\\0\\1\end{matrix}\right), 
+\left(\begin{matrix} 1\\-1\\1\end{matrix}\right),
+\left(\begin{matrix} 0\\0\\1\end{matrix}\right)\right\}, $$
+and we are asked to determine if this set is a basis for $\R^3$. Since we know
+that the dimension of $\R^3$ is $3$, and the above set has 3 elements in it, the
+above theorem tells us that we only need to check to see if the set is linearly
+independent (or we could check to see if the set is a spanning set). If it is,
+since the above set is a linearly independent set with the right number of
+elements for a basis, it would be a basis by the above theorem. 
+}{% comments
+}
+
+\content{
+\begin{definition} Let $A$ be an $m\times n$ matrix, then we define the \textbf{rank} of $A$ to be the dimension of $\text{Col}\,A$, and 
+the \textbf{nullity} of $A$ to be the dimension of $\text{Nul}\,A$.
+\end{definition}
+Note that the pivot columns of $A$ form a basis for $\text{Col}\,A$, so the rank of a matrix is precisely the number of pivot columns it has. 
+}{% presentation
+}{% nopresentation
+Thus to compute a basis for the column space of a matrix $A$, all that is needed
+is to row reduce the matrix, identify the pivot columns, and take those columns
+from the \textbf{original} matrix. 
+}{% comments
+}
+
+\content{
+\begin{theorem} (The Rank Theorem) If $A$ is an $m\times n$ matrix, then 
+$$ \text{rank}\,A+\text{nullity}\,A=n. $$
+\end{theorem}
+
+}{% presentation
+\vspace{4em}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Find the nullity and rank of the matrix 
+$$ A=\begin{pmatrix} -3 & 6 & -1 & 1 & -7 \\ 1 & -2 & 2 & 3 & -1 \\ 2 & -4 & 5 & 8 & -4\end{pmatrix}.$$
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+It is easiest to row reduce to count the pivot columns, so we compute 
+$$ A\sim \begin{pmatrix} 1 & -2 & 0 & -1 & 3 \\ 0 & 0 & 1 & 2 & -2 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix} $$
+so the pivot columns of $A$ are columns 1 and 3. Hence the rank of $A$ is 2, and thus the nullity of $A$ must be 3.  Notice that the 
+reduced row echelon form of $A$ above also tells us that if $A=\begin{pmatrix} \vec{c}_1 & \vec{c}_2 & \cdots & \vec{c}_n\end{pmatrix}$ are 
+the columns of $A$, then $\vec{c}_2 = -2\vec{c}_1$, $\vec{c}_4 = -\vec{c}_1+2\vec{c}_3$, and $\vec{v}_5 = 3\vec{c}_1-2\vec{c}_3$.
+}{% comments
+}
+
+\content{
+\begin{example} Answer the following:
+\begin{enumerate}
+		\item If $A$ is a $3\times 5$ matrix with nullity $3$, find the rank of $A$. 
+		\item If $A$ is a $6\times 9$ matrix, can $A$ have nullity 2? 
+				is a subspace of $\R^6$, so this is impossible.
+\end{enumerate}
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+\begin{enumerate}
+    \item $\text{rk}\,A = 2$.
+    \item This is impossible. If this were the case, that is if the nullity of
+    $A$ was 2, then by the Rank Theorem, since there are 9 columns, this would
+    show that the rank of $A$ is $9-2=7$. So the dimension of the column space,
+    which is a subspace of $\R^6$, must have dimension 7.  This is not possible,
+    so it is not possible for the nullity of $A$ to be 2. 
+\end{enumerate}
+}{% comments
+For the second of these, the answer is no. 
+}
+
+\content{
+\begin{example} Suppose that we have a large system of equations, say 20 equations in 23 variables, and we have found a basis of 3 vectors to the associated 
+homogeneous system (the same coefficients, but set each equation equal to zero), given random vector in $\R^{20}$, can we be sure that the associated nonhomogeneous 
+system has a solution? 
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		Yes, in the above situation, the nullity of the coefficient matrix is 3, so the rank is 20.  Thus the column space is all of $\R^{20}$, so given any vector $\vec{b}\in\R^{20}$, the 
+		system of equations will have a solution.
+}{% comments
+}
+
+\content{
+\begin{theorem} If $A$ is an $n\times n$ matrix, then the following are equivalent
+\begin{enumerate}
+\item $A$ is an invertible matrix
+\item $A$ is row equivalent to the $n\times n$ identity
+\item $A$ has $n$ pivot columns
+\item The equation $A\vec{x}=0$ has only the trivial solution
+\item The equation $A\vec{x}=\vec{b}$ has at least one solution for each $\vec{b}$ in $\R^n$
+\item The columns of $A$ span $\R^n$ 
+\item There is an $n\times n$ matrix $C$ such that $AC=I$
+\item There is an $n\times n$ matrix $D$ such that $DA=I$
+\item $A^T$ is invertible
+\item The columns of $A$ are linearly independent
+\item The columns of $A$ form basis for $\R^n$
+\item $\text{Col}\,A=\R^n$
+\item $\text{rank}\,A=n$
+\item $\text{nullity}\,A=0$
+\item $\text{Nul}\,A=\{\vec{0}\}$
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+

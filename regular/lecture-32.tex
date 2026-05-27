@@ -1,0 +1,128 @@
+\content{
+\begin{example} Find the line of best fit for the following data: 
+$$ \{(-2,1), (0,1.5), (.75,2), (1, 1.9), (3,4.5)\}. $$
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+Just as in the previous lecture, we assume that we have a line $y=mx+b$ and each
+one of our points lie on that line. This gives rise to the system of equations 
+\begin{align*}
+    -2m+b&= 1\\
+    0m+b&=1.5\\
+    .75m+b&=2\\
+    1m+b&=1.9\\
+    3m+b&=4.5
+\end{align*}
+Which can be written as the matrix equation 
+$$ \left(\begin{matrix} -2 & 1 \\ 0 & 1 \\ 0.75 & 1 \\
+1 & 1 \\ 3 & 1 \end{matrix}\right)\left(\begin{matrix} m\\b\end{matrix}\right) =
+\left(\begin{matrix} 1\\1.5\\2\\1.9\\4.5\end{matrix}\right). $$
+When we compute the normal equation, by multiplying both sides of the above
+equation by the transpose of the coefficient matrix, we get
+$$\left(\begin{matrix} 14.5625 & 2.75 \\ 2.75 & 5\end{matrix}\right) 
+\left(\begin{matrix} m\\b\end{matrix}\right) = \left(\begin{matrix}
+14.9\\10.9\end{matrix}\right). $$
+Row reduction yeilds that $m=0.682375$ and $b=1.80469$. So the line of best fit
+is given by 
+$$ y = 0.682x+1.805. $$
+}{% comments
+}
+\subsection{One Final Note on Inner Product Spaces}
+
+\content{
+\begin{theorem} (Cauchy-Schwarz Inequality) Let $V$ be an inner product space, and let $\vec{x},\vec{y}\in V$, then 
+$$ |\langle \vec{x},\vec{y}\rangle|\leq ||\vec{x}||||\vec{y}||. $$
+\end{theorem}
+}{% presentation
+}{% nopresentation
+\begin{proof} Let $W=\text{Span}\{\vec{y}\}$. Then $\vec{x}$ can be uniquely written in the form 
+        $$ \vec{x}= \text{prod}_W\vec{x}+\vec{z} $$
+        where $\vec{z}\in W^\perp$. Since these vectors are orthogonal to each other, we have by 
+        the Pythagorean Theorem 
+        $$ ||\vec{x}||^2 = ||\text{proj}_W\vec{x}||^2+||\vec{z}||^2 \geq ||\text{proj}_W\vec{x}||^2 $$
+        Now, since 
+        $$ \text{proj}_W\vec{x} = \frac{\langle \vec{x},\vec{y}\rangle}{||\vec{y}||^2} \vec{y} $$
+        we have 
+        $$ ||\text{proj}_E\vec{x}||^2 = \frac{\langle \vec{x},\vec{y}\rangle^2}{||\vec{y}||^2} \leq ||\vec{x}||^2 $$
+        which gives 
+        $$ |\langle \vec{x},\vec{y}\rangle| \leq ||\vec{x}||||\vec{y}|| . $$
+\end{proof}
+}{% comments
+}
+
+
+\content{
+\begin{theorem} (Triangle Inequality) Let $V$ be an inner product space, and let $\vec{x},\vec{y}\in V$, 
+then 
+$$ ||\vec{x}+\vec{y}||\leq ||\vec{x}||+||\vec{y}|| $$
+\end{theorem}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+\begin{proof} We have 
+        \begin{align*} 
+                ||\vec{x}+\vec{y}||^2 &= \langle \vec{x}+\vec{y},\vec{x}+\vec{y}\rangle \\
+                    &= ||\vec{x}||^2+2\langle \vec{x},\vec{y}\rangle +||\vec{y}||^2 \\
+                    &\leq ||\vec{x}||^2 + 2||\vec{x}||||\vec{y}||+ ||\vec{y}||^2 \quad\text{By Cauchy-Schwarz}\\
+                    &= (||\vec{x}||+||\vec{y}||)^2
+        \end{align*}
+        Since all quantities involved are positive, taking the square root of both sides gives the result.
+\end{proof}
+}{% comments
+}
+
+\subsubsection{Fourier Series}
+
+
+\content{
+Consider the partial differential equation 
+$$ \begin{cases}\frac{\partial f}{\partial t} = c^2 \frac{\partial^2 f}{\partial
+x^2} & \\
+f(x,0) = \cos (x) & \text{for all $x\in [0,2\pi]$}\end{cases}
+$$
+and let $f=e^{-t}\cos(x)$.  The function $f$ is a solution to this partial
+differential equation.  The difficulty arrises when the initial conditions 
+are not in terms of sines and cosines. In this case,
+we wish to rewrite the given function as a series of sines and cosines, so we
+are able to solve the differential equation. 
+Let us consider the inner product space $C[0,2\pi]$, with inner product 
+$$ \langle f,g\rangle = \int_0^{2\pi} fg \,dx . $$
+Then we wish to consider the subspace, call it $W$, of $C[0,2\pi]$ spanned by the set 
+$$\{1,\cos x, \sin x, \cos 2x, \sin 2x, \dots, \cos nx, \sin nx\}.$$
+Is this set linearly independent? In fact, yes it is! So the set above is a basis for the subspace $W$.
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+It can be shown, that if you pick $n$ large enough, you can approximate any function $f\in C[0,2\pi]$ to any 
+degree of accuracy that you would like.  Once an $n$ value has been chosen, you simply calculate the projection of $f$ 
+onto $W$, and that is the approximating function. Let's see a few examples. We have that 
+    $$ ||1||^2 = \int_0^{2\pi} 1^2\,dx = 2\pi $$
+    $$ ||\sin mx||^2 = \int_0^{2\pi} \sin^2 mx\,dx = \pi $$
+    and 
+    $$ ||\cos mx||^2 = \int_0^{2\pi} \cos^2 mx\,dx = \pi $$
+    for all values of $m$. So the projection of some function $f\in C[0,2\pi]$ is given by 
+    \begin{align*}
+    \text{proj}_W f &= \frac{\langle f, 1\rangle}{2\pi} \cdot 1 + 
+			\frac{\langle f, \sin x\rangle}{\pi}\sin x+\frac{\langle f,\cos x\rangle}{\pi}\cos x+
+			\cdots +
+            \frac{\langle f, \sin nx\rangle}{\pi}\sin xn +\frac{\langle f,\cos nx\rangle}{\pi}\cos nx \\
+            &= \frac{a_0}{2} +\sum_{k=1}^n \left( a_k \sin kx + b_k \cos kx \right) 
+    \end{align*}
+    where 
+    $$ a_0 = \frac{1}{\pi}\int_0^{2\pi} f\,dx,\quad a_k = \frac{1}{\pi}\int_0^{2\pi} f(x)\sin kx\, dx,\quad b_k = \frac{1}{\pi}\int_0^{2\pi} f(x)\cos kx\,dx $$
+
+If we let $f(x) = x^2$, then if we let $n=10$, we obtain the following projection
+\begin{align*} 
+		\text{proj}_W f &=  \frac{4}{3} \, \pi^{2} - \frac{2}{5} \, \pi \sin\left(10 \, x\right) - \frac{4}{9} \, \pi \sin\left(9 \, x\right) - \frac{1}{2} \, \pi \sin\left(8 \, x\right) -  \\ 
+		&\qquad\frac{4}{7} \, \pi \sin\left(7 \, x\right) - \frac{2}{3} \, \pi \sin\left(6 \, x\right) - \frac{4}{5} \, \pi \sin\left(5 \, x\right) - \pi \sin\left(4 \, x\right) - \\
+		&\qquad \frac{4}{3} \, \pi \sin\left(3 \, x\right) - 2 \, \pi \sin\left(2 \, x\right) - 4 \, \pi \sin\left(x\right) + \frac{1}{25} \, \cos\left(10 \, x\right) +  \\ 
+		&\qquad \frac{4}{81} \, \cos\left(9 \, x\right) + \frac{1}{16} \, \cos\left(8 \, x\right) + \frac{4}{49} \, \cos\left(7 \, x\right) + \frac{1}{9} \, \cos\left(6 \, x\right) + \\ 
+		&\qquad \frac{4}{25} \, \cos\left(5 \, x\right) + \frac{1}{4} \, \cos\left(4 \, x\right) + \frac{4}{9} \, \cos\left(3 \, x\right) + \cos\left(2 \, x\right) + \\ 
+		&\qquad 4 \, \cos\left(x\right)
+\end{align*}
+}{% comments
+$\sin(mx)\cos(nx) = \frac{1}{2}(\sin((m+n)x) + \sin((m-n)x)). $
+}
+

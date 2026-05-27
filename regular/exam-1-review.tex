@@ -1,0 +1,202 @@
+\content{
+    \begin{example}
+    Find the solution set to the following linear system. 
+    \begin{align*}
+        -3x_2-6x_3+4x_4 &= 9 \\
+        -x_1-2x_2-x_3+3x_4 &= 1 \\
+        -2x_1-3x_2+3x_4 &= -1 \\
+        x_1+4x_2+5x_3-9x_4 &= -7
+    \end{align*}
+    \end{example}
+}{% presentation
+\vspace{5in}
+}{% nopresentation
+We form the augmented matrix: 
+$$ 
+\left(\begin{matrix} 0 & -3 & -6 & 4 & 9 \\
+    -1 & -2 & -1 & 3 & 1 \\
+    -2  & -3 & 0 & 3 & -1 \\
+    1 & 4 & 5 & -9 & -7
+\end{matrix}\right). $$
+After row reducing, we obtain 
+$$ \left(\begin{matrix} 
+    1 & 0 & -3 & 0 & 5 \\
+    0 & 1 & 2 & 0 & -3 \\
+    0 & 0 & 0 & 1 & 0 \\
+    0 & 0 & 0 & 0 & 0 
+\end{matrix}\right). $$
+From this matrix, we can see that since columns 1,2 and 4 are pivot columns,
+$x_1$, $x_2$, and $x_4$ are basic variables, and $x_3$ is a free variable.
+Reading off the linear system corresponding to the reduced matrix, we have that 
+$$ \begin{cases}
+x_1 = 5+3x_3 &\\
+x_2 = -3-2x_3 &\\
+x_3 = x_3 &\\
+x_4 = 0.
+\end{cases}$$
+Replacing the free variable on the right hand side with another parameter, $t$,
+we have that 
+$$ \begin{cases}
+x_1 = 5+3t &\\
+x_2 = -3-2t &\\
+x_3 = t &\\
+x_4 = 0.
+\end{cases}$$
+Rewriting this as a parametric vector equation we have that 
+$$ 
+\left(\begin{matrix} x_1\\x_2\\x_3\\x_4\end{matrix}\right) = 
+    \left(\begin{matrix} 5\\-3\\0\\0\end{matrix}\right) + 
+    t\left(\begin{matrix} 3\\-2\\1\\0\end{matrix}\right). $$
+}{% comments
+Interchange rows 1 and 4 first to avoid fractions. 
+}
+
+\content{
+\begin{definition}
+    A set of vectors $\{\vec{v}_1,\vec{v}_2,\dots, \vec{v}_n\}$ in $\R^m$ is said to be \textbf{linearly independent}
+    if the only solution to the equation 
+            $$ x_1\vec{v}_1+ x_2\vec{v}_2 + \cdots + x_n\vec{v}_n = \vec{0} $$
+    is the trivial solution $x_1=x_2=\cdots =x_n=0$. If there exists a nontrivial solution to the above equation, 
+    we say the these vectors are \textbf{linearly dependent}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example}
+Determine if the following vectors are linearly independent or not. 
+$$ \vec{v}_1 = \left(\begin{matrix} 1\\0\\1\end{matrix}\right) ,\quad
+\vec{v}_2 = \left(\begin{matrix} 1\\0\\2\end{matrix}\right), \quad
+\vec{v}_3 = \left(\begin{matrix} 0\\1\\1\end{matrix}\right) $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+We wish to determine if there are any nontrivial solutions to the vector equation 
+$$ x_1\vec{v}_1 + x_2\vec{v}_2 +x_3 \vec{v}_3 = 0. $$
+To do so, we form the augmented matrix
+$$ \left(\begin{matrix} 1 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    1 & 2 & 1  & 0
+    \end{matrix}\right).
+$$
+After reducing this matrix to reduced row echelon form, we see that 
+$$ \left(\begin{matrix} 1 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 \\
+    1 & 2 & 1  & 0
+    \end{matrix}\right) \sim 
+    \left(\begin{matrix} 
+        1 & 0 & 0 & 0 \\
+        0 & 1 & 0 & 0 \\
+        0 & 0 & 1 & 0
+    \end{matrix}\right).
+$$
+Thus $x_1=x_2=x_3=0$ is the only solution. Thus these three vectors are linearly independent. 
+
+}{% comments 
+}
+
+\content{
+\begin{theorem}
+    If $\{\vec{v}_1,\vec{v}_2,\dots, \vec{v}_n\}$ are vectors in $\R^m$, and $n>m$, the set is linearly dependent. 
+\end{theorem}
+
+\begin{theorem}
+    Any collection of vectors in $\R^m$ which contains the zero vector 
+    is linearly dependent. 
+\end{theorem}
+}{% presentation
+\newpage
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{theorem} (The Invertible Matrix Theorem)
+Let $A$ be a square $n\times n$ matrix. Then the following statements are 
+equivalent. 
+\begin{enumerate}
+    \item $A$ is an invertible matrix. 
+    \item $A$ is row equivalent to the $n\times n$ identity matrix. 
+    \item $A$ has $n$ pivot columns.
+    \item The equation $A\vec{x}=\vec{0}$ has only the trivial solution. 
+    \item THe columns of $A$ form a linearly independent set. 
+    \item The linear transformation $\vec{x}\mapsto A\vec{x}$ is one-to-one. 
+    \item The equation $A\vec{x}=\vec{b}$ has at least one solution for each
+    $\vec{b}$ in $\R^n$. 
+    \item The columns of $A$ span $\R^n$.
+    \item The linear transformation $\vec{x}\mapsto A\vec{x}$ maps $\R^n$ onto
+    $\R^n$.
+    \item There is an $n\times n$ matrix $C$ such that $CA=I_n$. 
+    \item There is an $n\times n$ matrix $D$ such that $AD=I_n$.
+    \item $A^T$ is an invertible matrix. 
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+We can actually add on to this theorem now, since we now know that $A$ is
+invertible if and only if $\det(A)  \neq 0$.
+}
+
+\content{
+\begin{example} Determine if the following matrix is invertible or not. 
+$$ A =\left(\begin{matrix} 1 & 3 \\ -1 & 4 \end{matrix}\right).$$
+\end{example}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+Since $\det(A) = 4+3\neq 0$, $A$ is invertible. 
+}{% comments
+}
+
+
+\content{
+\begin{example} Determine if the following matrix is invertible or not. 
+$$ A =\left(\begin{matrix} 
+    1 & -1 & 3 \\
+    0 & -4 & 5 \\
+    0 & 0 & 0 
+\end{matrix}\right).$$
+\end{example}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+Notice that $A$ only has 2 pivot columns and is a $3\times 3$ matrix, so $A$ is not invertible. 
+}{% comments
+}
+
+\content{
+\begin{example} Compute the determinant of the matrix $A=\begin{pmatrix} 1 & 4 & 0 \\ 3 & 2 & 0 \\ 8 & 1 & 2 \end{pmatrix}$.
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Since $\det(A) = 2C_{33}$, and 
+$$ C_{33} = \det\left(\begin{matrix} 1 & 4 \\ 3 & 2 \end{matrix}\right) = -10,
+$$
+we have that $\det(A) = 2(-10) = -20\neq 0$. So $A$ is invertible. 
+}{% comments
+}
+
+\content{
+\begin{example} Compute the determinant of the given matrix.
+$$ A = \left(\begin{matrix} 
+    1 & 0 & -1 & 1 \\
+    3 & 0 & 2 & -5 \\
+    3 & -1 & 0 & 4 \\
+    0 & -1 & 0 & -2
+\end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Performing a cofactor expansion along column 2, we have that 
+$$ \det(A) = 0C_{12} + 0C_{22} + (-1)C_{32} + (-1)C_{42}. $$
+Also $C_{32} = 10$ and $C_{42} = -29$. So 
+$$ \det(A) = -10-29=-39.$$
+}{% comments
+}

@@ -1,0 +1,108 @@
+% Lecture 22 - Section 6.5 and some of 6.6
+
+\subsection{Least-Squares Problems}
+
+\content{
+\begin{definition} If $A$ is an $m\times n$ matrix and $\vec{b}\in\R^m$, a \textbf{least-squares solution} of $A\vec{x}=\vec{b}$ is an $\hat{x}$ in $\R^n$ 
+such that 
+$$ ||\vec{b}-A\hat{x}||\leq ||\vec{b}-A\vec{x}|| $$
+for all $\vec{x}\in \R^n$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\subsubsection{Solution to the General Least-Squares Problem}
+
+\content{
+Let $\hat{b} = \text{proj}_{\text{Col}\,A}\vec{b}$. This equation is consistent, so there exists some $\hat{x}\in \R^n$ such that 
+$$ A\hat{x} = \hat{b}. $$
+Since $\hat{b}$ is the orthogonal projection of $\vec{b}$ onto $\text{Col}\,A$, we have that the vector $\vec{b}-\hat{b}\in (\text{Col}\,A)^\perp$. Recall that 
+$(\text{Col}\,A)^\perp = \text{Nul}\,A^T$, so we have that $\vec{b}-\hat{b} = \vec{b}-A\hat{x}\in \text{Nul}\,A^T$, so 
+$$ A^T (\vec{b}-A\hat{x}) = \vec{0}. $$
+This can be written as 
+$$(A^TA)\hat{x} = A^T\vec{b}. $$
+What these calculations show is that if $\hat{x}$ is a solution to the least-squares problem $A\vec{x}=\vec{b}$, then $\hat{x}$ is a solution to the equation 
+$$ (A^TA)\hat{x} = A^T\vec{b} . $$
+This equation is called the \textbf{normal equation}
+
+\begin{theorem} The set of least-squares solutions of $A\vec{x}=\vec{b}$ coincides with the nonempty set of solutions of the normal equations $A^TA\vec{x}=A^T\vec{b}$.
+\end{theorem}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $A$ be an $m\times n$ matrix. The following statements are logically equivalent. 
+\begin{enumerate}
+\item The equation $A\vec{x}=\vec{b}$ has a unique least-squares solution for each $\vec{b}\in \R^m$.
+\item The columns of $A$ are linearly independent.
+\item The matrix $A^TA$ is invertible.
+\end{enumerate}
+When any (and thus all) of these statements are true, the unique least-squares solution $\hat{x}$ is given by 
+$$ \hat{x} = (A^TA)^{-1}A^T\vec{b} $$
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+
+\content{
+\begin{definition} Given $A$ and $\vec{b}$ as in the previous theorem, we call the distance $||\vec{b}-A\hat{x}||$ the \textbf{least-squares error} of this approximation. 
+\end{definition}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Find the line of best find (least-squares line) for the data 
+$$ \{(2,1),(5,2),(7,3),(8,3)\} $$
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+
+\content{
+\begin{example} Find an exponential function to model the following data
+$$ \{(-2,1/4),(1,1),(2,5)\} $$
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+
+\content{
+\begin{example} Find a parametric function that models the following data:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline & & & & & \\
+\hline 
+$x$ & -2 & 0 & -1 & 1 & 0 \\
+\hline
+$y$ & 2 & 1 & 1.5 & 0 & -1\\
+\hline
+\end{tabular}
+\end{center}
+
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+

@@ -1,0 +1,147 @@
+\subsection{Inner Product Spaces}
+
+\content{Consider the vector space $\R^2$, and let $\vec{v}_1,\vec{v}_2\in
+\R^2$. How can we tell if $\vec{v}_1$ and $\vec{v}_2$ are perpendicular?
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Two vectors are orthogonal in $\R^2$ if and only their dot product is zero. That
+is, if 
+$$ \vec{v}_1 = \left(\begin{matrix} x_1\\y_1\end{matrix}\right),\quad 
+\vec{v}_y = \left(\begin{matrix} x_2\\y_2\end{matrix}\right)$$
+then $\vec{v}_1$ and $\vec{v}_2$ are perpendicular if and only if 
+$$ x_1x_2+y_2y_2 = 0. $$
+This is the regular dot product in $\R^2$. This number does not tell us the
+angle between vectors, but it is used in the calculation to find the angle
+between vectors.  In this chapter, we wish to be able to use this idea of a dot
+product in any vector space, not just $\R^n$. THe next theorem outlines the
+important properties of the dot product that we want in an arbitrary vector
+space $V$.
+}{% comments
+Use Pythagorean Theorem\\
+
+Note that the dot product does not give us the angle between vectors, but is
+used in the calculations to find the angle. 
+}
+
+\content{
+\begin{definition} An \textbf{Inner Product} on a vector space $V$ is a function that assigns a scalar to every pair of vectors in $V$.
+The image under this map of two vectors $\vec{v}$ and $\vec{u}$ is denoted $\left<\vec{v},\vec{u}\right>$, and the map must have the 
+following properties:
+\begin{enumerate}
+\item $\left<\vec{v},\vec{u}\right> = \left<\vec{u},\vec{v}\right>$ for all $\vec{v},\vec{u}\in V$.
+\item $\left<\vec{v}+\vec{u},\vec{w}\right> = \left<\vec{v},\vec{w}\right>+\left<\vec{u},\vec{w}\right>$ for all $\vec{v},\vec{u},\vec{w}\in V$.
+\item $\left<c\vec{v},\vec{u}\right> = c\left<\vec{v},\vec{u}\right>$ for all $\vec{v},\vec{u}\in V$ and all scalars $c$.
+\item $\left<\vec{v},\vec{v}\right> \geq 0$ for all $\vec{v}\in V$, where equality holds if and only if $\vec{v}=0$.
+\end{enumerate}
+We shall often say ``Let $V$ be an inner product space", by this we mean that $V$ is a vector space, and that $\langle \vec{u},\vec{v}\rangle$ 
+is an inner product on $V$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $V$ is an inner product space, and $\vec{u},\vec{v},\vec{w}\in V$, then 
+$$\langle \vec{u},\vec{v}+\vec{w}\rangle = \langle \vec{u},\vec{v}\rangle +
+\langle \vec{u},\vec{w}\rangle.$$
+\end{theorem}
+
+}{% presentation
+}{% nopresentation
+		\begin{proof}
+				We compute 
+				\begin{align*}
+						\langle \vec{u},\vec{v}+\vec{w}\rangle &= \langle \vec{v}+\vec{w},\vec{u}\rangle \quad\text{By property (1)}\\
+							&= \langle \vec{v},\vec{u}\rangle +\langle \vec{w},\vec{u}\rangle \quad\text{By property (2)}\\
+							&= \langle \vec{u},\vec{v}\rangle+\langle\vec{u},\vec{w}\rangle \quad\text{By property (1)}
+				\end{align*}
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Consider the \textbf{dot product}, $\vec{y}^T\vec{x}$ for two vectors $\vec{y},\vec{x}\in \R^n$, with the map 
+$ (\vec{y},\vec{x})\rightarrow \vec{y}^T\vec{x}$, $\R^n$ is an inner product space.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+The idea of an inner product is extremely useful in vector space other than
+$\R^n$.
+}
+
+\content{
+\begin{example} Consider the set 
+$$ C[0,1] = \{f:[0,1]\rightarrow \R: \text{$f$ is continuous on [0,1]}\}. $$
+It can be shown that $C(0,1)$ is a (infinite dimensional) vector space.  Now, if $f,g\in C(0,1)$, define
+$$ \langle f,g\rangle  = \int_0^1 f(x)g(x)\,dx $$
+this is an inner product on $C[0,1]$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		\begin{proof} The proof of these properties are left as exercises to the reader.\end{proof}
+        Work out the details and convince yourself that the inner product
+        defined above really does satisfy the 4 conditions needed to be an inner
+        product. 
+}{% comments
+}
+
+\content{
+\begin{example} Consider the vector space $\mathbb{P}_2$ and define
+$$ \langle p,q\rangle = p(-1)q(-1)+p(0)q(0)+p(1)q(1). $$
+Then $\langle p,q\rangle$ is an inner product. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Once again, you should work out the details to see that this really does satisfy
+the conditions of an inner product, we do the second condition here. 
+\begin{proof} (Condition two for an inner product) We wish to show that 
+$$ \langle p_1+p_2,q\rangle = \langle p_1,q\rangle +\langle p_2,q\rangle. $$
+Starting with the left hand side, we have that 
+\begin{align*}
+\langle p_1+p_2,q\rangle &= (p_1+p_2)(-1)p(-1)+(p_1+p_2)(0)q(0) +
+(p_1+p_2)(1)q(1) \\
+&= p_1(-1)q(-1) + p_1(0)q(0) + p_1(1)q(1) 
++ p_2(-1)q(-1) + p_2(0)q(0) + p_2(1)q(1)  \\
+&= \langle p_1,q\rangle + \langle p_1,q\rangle. 
+\end{align*}
+\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Consider the inner product space $\R^n$, with the dot product as
+it's inner product. Let's recall the formula for the length of a vector $\vec{v}$.
+$$ \vec{v} = \begin{pmatrix} x_1\\x_2\\\vdots\\x_n\end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+Using the definition, we have that 
+$$||\vec{v}|| = \sqrt{x_1^2+x_2^2+\cdots +x_n^2} $$
+Notice that this can be written as 
+$$ ||\vec{v}|| = \sqrt{\langle \vec{v},\vec{v} \rangle }. $$
+This leads us to the following definition. 
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be an inner product space, for any vector $\vec{v}\in V$, we define the \textbf{length} of $\vec{v}$ to be 
+the number 
+$$ ||\vec{v}|| =\sqrt{\langle \vec{v},\vec{v}\rangle} $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+

@@ -1,0 +1,273 @@
+% Lecture 8 - Vector Spaces and subspaces
+
+\subsection{Vector Spaces}
+
+\content{
+\begin{example} Consider the set 
+$$ \R^n = \{(x_1,x_2,\dots,x_n): x_i\in \R\}.$$
+Notice that if $\vec{x}$ and $\vec{y}$ are in $\R^n$, and if $a\in \R$, then we can perform two operations, vector addition and 
+scalar multiplication, like so
+$$ \vec{x}+\vec{y} = \begin{pmatrix} x_1+y_1\\x_2+y_2\\\vdots\\x_n+y_n\end{pmatrix} $$
+and 
+$$ a\vec{x} = \begin{pmatrix} ax_1\\ax_2\\\vdots\\ax_n\end{pmatrix}. $$
+But we do not have a way to multiply two vectors together. Sets with these properties (subject to a few rules) are called \textbf{vector spaces}.
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} A \textbf{vector space} is a nonempty set $V$ along with two operations, vector addition and scalar multiplication, such that the following 
+\textbf{axioms} hold:
+\begin{enumerate}
+\item If $\vec{x}$ and $\vec{y}$ are in $V$, then $\vec{x}+\vec{y}$ is in $V$.
+\item $\vec{x}+\vec{y} = \vec{y}+\vec{x}$ for all $\vec{x}$ and $\vec{y}$ in $V$.
+\item $(\vec{x}+\vec{y})+\vec{z} = \vec{x}+(\vec{y}+\vec{z})$ for all $\vec{x}$, $\vec{y}$, and $\vec{z}$ in $V$.
+\item There exists a vector $\vec{0}$ in $V$ such that for all $\vec{x}$ in $V$, $\vec{x}+\vec{0}=\vec{x}$.
+\item If $\vec{x}$ is in $V$, then there exists some vector $\vec{y}$ in $V$ such that $\vec{x}+\vec{y}=\vec{0}$.
+\item If $a$ is a real number, then $a\vec{x}$ is in $V$ if $\vec{x}$ is in $V$.
+\item If $a$ is a real number, then $a(\vec{x}+\vec{y}) = a\vec{x}+a\vec{y}$.
+\item If $a$ and $b$ are real numbers, then $(a+b)\vec{x}=a\vec{x}+b\vec{x}$.
+\item If $a$ and $b$ are real numbers, then $a(a\vec{x})= (ab)\vec{x}$.
+\item $1\vec{x}=\vec{x}$.
+\end{enumerate}
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} $\R^n$ is a vector space.
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Let $\R^\infty$ denote the set of all sequences of real numbers,
+$$\R^\infty = \{(x_0,x_1,x_2,x_3,\dots): x_i\in \R \text{ for all $i$}\}. $$
+Define, for $\vec{x} = (x_0,x_1,\dots)$ and $\vec{y}=(y_0,y_1,\dots)$ in $\R^\infty$, vector addition by 
+$$ \vec{x}+\vec{y} = (x_0+y_0,x_1+y_1,\dots) $$
+and scalar multiplication by a real number $a$ by 
+$$ a\vec{x} = (ax_0,ax_1,ax_2,\dots). $$
+Then $\R^\infty$ is a vector space. 
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Consider $V=\R\setminus \{0\}$, the set of all real numbers except zero, and define the following two operations on $V$
+\begin{align*}
+a\oplus b &= ab\\
+a\odot b &= b^a
+\end{align*}
+Then $V$ is a vector space.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+We will prove properties 1 and 7, and leave the rest to the reader. 
+
+\begin{proof} (1) Let $\vec{x},\vec{y}\in V$.  Then since $x\neq 0$ and $y\neq 0$, we have that 
+		$$ \vec{x}\oplus \vec{y} =xy\neq 0. $$
+		So $\vec{x}\oplus\vec{y}\in V$. \\
+		(7) Let $a\in \R$ (that is, $a$ is a scalar), and let $\vec{x},\vec{y}\in V$, then we have that 
+		\begin{align*}
+				a\odot(\vec{x}\oplus\vec{y}) &= a\odot (xy)\\
+					&= (xy)^a \\
+					&= x^ay^a\\
+					&= (x^a)\oplus(y^a) \quad\text{by definition}\\
+					&= (a\odot x)\oplus (a\odot y) 
+		\end{align*}
+		as desired.
+\end{proof}
+Notice that the number $1\in V$ is the zero vector in this vector space, for any $a\in V$:
+\begin{align*}
+		a\oplus 1 &= 1a = a
+\end{align*}
+So $\vec{0}=1$.  Also notice that if $a\in V$, then $\frac{1}{a}\in V$ as well and we have that 
+\begin{align*}
+		a\oplus \frac{1}{a} &= a\frac{1}{a}\\
+				&= 1 \\
+				&=\vec{0}.
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{example} Consider $\mathbb{P}_n$, the set of all polynomials of degree at most $n$.  That is, all polynomials of the form 
+$$ p(x) = a_0+a_1x+a_2x^2+\cdots +a_nx^n. $$
+Then $\mathbb{P}_n$ is a vector space with the obvious definition of vector addition and scalar multiplication.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+The zero vector in this vector space is the polynomial 
+$$ \vec{0} = 0+0x+0x^2+\cdots +0x^n .$$
+}{% comments
+}
+
+\content{
+\begin{example} Let $M_{mn}(\R)$ denote the set of all $m\times n$ matrices with real entries, then with the usual definition of matrix addition and
+scalar multiplication, $M_{mn}(\R)$ is a vector space.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{definition} A \textbf{subspace} of a vector space $V$ is a subset $H$ of $V$ with the following properties:
+\begin{enumerate}
+\item $\vec{0}$ is in $H$
+\item If $\vec{x}$ and $\vec{y}$ are in $H$, then so is $\vec{x}+\vec{y}$.
+\item If $\vec{x}$ is in $H$, and $a$ is a scalar, then $a\vec{x}$ is in $H$.
+\end{enumerate}
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} If $V$ is any vector space, and $H$ is the set containing only the zero vector, then $H$ is a subspace of $V$, called the \textbf{zero subspace}.
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Define $H$ as the set 
+$$ H = \{ \vec{x}\in \R^3: \vec{x} = \begin{pmatrix} x\\y\\0\end{pmatrix}, x,y\in\R\}. $$
+Then $H$ is a subspace of $\R^3$.  Notice that this space ``looks'' and ``acts'' like $\R^2$, but is not the same set as $\R^2$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		\begin{proof} Note that 
+				$$ \vec{0} = \begin{pmatrix} 0\\0\\0\end{pmatrix},$$
+		so $\vec{0}\in H$. Now if $\vec{x},\vec{y}\in H$, then we have that 
+		$$ \vec{x} = \begin{pmatrix} x_1\\x_2\\0\end{pmatrix},\quad\vec{y} = \begin{pmatrix}y_1\\y_2\\0\end{pmatrix}. $$
+		So, 
+		$$ \vec{x}+\vec{y} = \begin{pmatrix} x_1+y_1\\x_2+y_2\\0\end{pmatrix}, $$
+		so $\vec{x}+\vec{y}\in H$. The proof that $a\vec{x}\in H$ for any scalar $a$ is left as an exercise to the reader.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Consider the set $\Z_2^\infty$, defined by 
+$$ \Z_2^\infty = \{(x_0,x_1,x_2,\dots) : x_i=1,\text{ or }0\}. $$
+Then $\Z_2^\infty$ is a vector space with vector addition and multiplication defined for $\vec{x} = (x_0,x_1,x_2,\dots)$ and $\vec{y} = (y_0,y_1,y_2,\dots)$, 
+		$$\vec{x}+\vec{y} = (x_0+y_0,x_1+y_1,x_2+y_2,\dots), $$
+where addition $x_i+y_i$ is defined by the following table 
+
+		\begin{center}
+				\begin{tabular}{c|c|c}
+						$+$ & 0 & 1 \\
+						\hline
+						0 & 0 & 1 \\
+						\hline
+						1 & 1 & 0 
+				\end{tabular}
+		\end{center}
+
+The set of scalars is the set $\Z_2=\{0,1\}$, and we define scalar mutiplication for $\vec{x}=(x_0,x_1,x_2,\dots)$ by 
+		$$ a\vec{x}= (ax_0,ax_1,ax_2,\dots) $$
+where the multiplication $ax_i$ is given by 
+
+		\begin{center}
+				\begin{tabular}{c|c|c}
+						$\cdot $ & 0 & 1 \\
+						\hline
+						0 & 0 & 0 \\
+						\hline
+						1 & 0 & 1 
+				\end{tabular}
+		\end{center}
+
+
+Define $\mathbb{T}$ to be the set 
+$$ \mathbb{T} =\{\vec{x}=(x_0,x_1,x_2,\dots) \in \Z_2^\infty: \text{ only finitly many ones appear in $\vec{x}$}\}.$$
+Then $\mathbb{T} $ is a subspace of $\Z_2^\infty$. \end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		Let us look at an example. We can see that $\vec{x} = (1,0,1,0,1,0,\dots)\in \Z_2^\infty$, and $\vec{y} = (1,1,0,0,1,1,0,0,\dots)\in \Z_2^\infty$, so 
+		we have that 
+		$$\vec{x}+\vec{y} = (1+1,0+1,1+0,0+0,1+1,0+1,\dots) = (0,1,1,0,0,1,\dots). $$
+		But in this example neither $\vec{x}$ nor $\vec{y}$ are in $\mathbb{T}$. We can think of the subspace $\mathbb{T}$ as space as the set of all binary messages that can be sent from one computer to 
+another, where each message is a finite string in binary, and zeros are added to the end of any message. 
+
+}{% comments
+}
+
+\content{
+\begin{theorem} If $V$ is a vector space, and $\{\vec{x}_1,\vec{x}_2,\dots,\vec{x}_n\}$ is a set of vectors in $V$, then 
+$H=\text{Span}\{\vec{x}_1,\vec{x}_2,\dots,\vec{x}_n\}$ (recall: the set of all linear combinations of the vectors $\vec{x}_1,\dots,\vec{x}_n$) is a subspace of $V$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} Given a set $\{\vec{x}_1,\vec{x}_2,\dots,\vec{x}_n\}$ of vectors in a vector space $V$, we say that the set $H=\text{Span}\{\vec{x}_1,\vec{x}_2,\dots,\vec{x}_n\}$ is the 
+\textbf{subspace spanned by $\{\vec{x}_1,\vec{x}_2,\dots,\vec{x}_n\}$}.
+\end{definition}
+
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Let's prove the above theorem. 
+
+\begin{proof} Let $\vec{x}_1,\dots,\vec{x}_n\in V$, and let $H=\text{Span}\{\vec{x}_1,\dots,\vec{x}_n$. Notice that 
+		$$ \vec{0} = 0\vec{x}_1+0\vec{x}_2+\cdots +0\vec{x}_n,$$
+		so $\vec{0}\in V$. Now let $\vec{x},\vec{y}\in H$, then we must have that there exists $a_1,\dots a_n\in \R$ and $b_1,\dots,b_n\in R$ such that 
+		$$ \vec{x} = a_1\vec{x}_1+a_2\vec{x}_2+\cdots +a_n\vec{x}_n $$ 
+		and 
+		$$ \vec{y} = b_1\vec{x}_1+b_2\vec{x}_2+\cdots +b_n\vec{x}_n. $$
+		So we have that 
+		$$ \vec{x}+\vec{y} = (a_1+b_1)\vec{x}_1+(a_2+b_2)\vec{x}_2+\cdots +(a_n+b_n)\vec{x}_n, $$
+		which gives us that $\vec{x}+\vec{y}\in H$. The proof that $a\vec{x}\in H$ for any scalar $a$ and any vector $\vec{x}\in H$ is left as an exercise.
+\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Let $H$ be the set of all vectors of the form 
+$$ \begin{pmatrix} b\\a-2b\\a\\b+a\end{pmatrix}. $$
+where $a$ and $b$ are any scalars. Show that $H$ is a subspace of $\R^4$. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+We can write 
+$$ \begin{pmatrix} b\\a-2b\\a\\b+a\end{pmatrix} = \begin{pmatrix} 0\\a\\a\\a\end{pmatrix}+\begin{pmatrix}b\\-2b\\0\\b\end{pmatrix} 
+		= a\begin{pmatrix} 0\\1\\1\\1\end{pmatrix} +b\begin{pmatrix} 1\\-2\\0\\1\end{pmatrix} $$
+so $H$ is simply the set of all linear combinations of the vectors $\begin{pmatrix}0\\1\\1\\1\end{pmatrix}$ and $\begin{pmatrix}1\\-2\\0\\1\end{pmatrix}$, thus by the 
+previous theorem, $H$ is a subspace of $\R^4$, as desired.
+}{% comments
+}
+

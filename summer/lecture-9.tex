@@ -1,0 +1,265 @@
+% Lecture 9 - Section 4.2
+
+\subsection{Null Space, Row and Column Spaces, and Linear Transformations}
+
+\content{
+\begin{example} Consider the homogeneous linear system of equations:
+\begin{align*} 
+	x_1-2x_2 &= 0\\ x_1+x_2+3x_3 &=0
+\end{align*}
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+Row reducing the augmented matrix for this system, we obtain the general solution 
+$$ \begin{pmatrix} x_1\\x_2\\x_3\end{pmatrix} = t\begin{pmatrix} -2\\-1\\1\end{pmatrix} $$
+where $t\in \R$. So we see that the set of all solutions to the homogeneous equation given above could actually be thought of as a subspace of $\R^3$.
+}{% comments
+}
+
+\content{
+\begin{definition} If $A$ is the coefficient matrix of the above system, we call the solution set to the homogeneous equation $A\vec{x}=\vec{0}$ the \textbf{null space} of $A$.  
+This set is denoted $\text{Nul}\,A$. Another way of writing this is 
+$$ \text{Nul}\,A = \{\vec{x}\in \R^n: A\vec{x}=\vec{0}\} $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{theorem} If $A$ is an $m\times n$ matrix, then $\text{Nul}\,A$ is a subspace of $\R^n$.
+\end{theorem}
+
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+		\begin{proof} Let $\vec{x}=\vec{0}$, then $A\vec{x}=\vec{0}$. So $\vec{0}\in\text{Nul}\,A$. Now we will show that if $\vec{x},\vec{y}\in\text{Nul}\,A$, then $\vec{x}+\vec{y}\in\text{Nul}\,A$. 
+				To see this, let $\vec{x},\vec{y}\in\text{Nul}\,A$. Then we compute 
+				$$ A(\vec{x}+\vec{y}) = A\vec{x}+A\vec{y} = \vec{0}+\vec{0} = \vec{0}. $$
+				So, $\vec{x}+\vec{y}\in \text{Nul}\,A$. Also, if $c$ is any scalar, then we have that 
+				$$ A(c\vec{x}) = c(A\vec{x}) = c\vec{0}=\vec{0}. $$
+				So $c\vec{x}\in \text{Nul}\,A$. Hence, $\text{Nul}\,A$ is a subspace of $\R^n$, as desired.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Find the null space of the matrix 
+$$ A = \begin{pmatrix} 1 & 2 & -1 & 1 & -1 \\ 2 & 4 & -1 & 1 & -2 \\ 3 & 6 & -2 & 2 & -3 \end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+augmenting with the zero vector and row reducing, we obtain 
+$$ A = \begin{pmatrix} 1 & 2 & -1 & 1 & -1 & 0\\ 2 & 4 & -1 & 1 & -2& 0 \\ 3 & 6 & -2 & 2 & -3& 0 \end{pmatrix}\sim \begin{pmatrix} 1 & 2 & -1 & 1 & -1 & 0 \\ 0 & 0 & 1 & -1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0\end{pmatrix} $$
+which gives the general solution 
+$$\begin{pmatrix} x_1\\x_2\\x_3\\x_4\\x_5\end{pmatrix} = t\begin{pmatrix} -2\\1\\0\\0\\0\end{pmatrix}+s\begin{pmatrix} 0\\0\\1\\1\\0\end{pmatrix}+u\begin{pmatrix} 1\\0\\0\\0\\1\end{pmatrix}, $$
+where $t,s,u\in\R$. The span of these three vectors is the null space of $A$.
+}{% comments
+}
+
+\content{
+\begin{definition} The \textbf{column space} of an $m\times n$ matrix $A$, denoted $\text{Col}\,A$, is the set of all linear combinations of the columns of $A$, that is, if 
+$A=\begin{pmatrix} \vec{a}_1 & \vec{a}_2 & \cdots & \vec{a}_n\end{pmatrix}$, then 
+$$ \text{Col}\,A = \text{Span}\{\vec{a}_1,\dots,\vec{a}_n\} $$
+\end{definition} 
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} The column space of an $m\times n$ matrix is a subspace of $\R^m$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Find the column space of the following matrix 
+$$ A=\begin{pmatrix} 4 & 1 & 0 \\ 0 & 2 & 1\end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+		Since the column space of $A$ is the span of the columns of $A$, we notice that if $\vec{a}_1,\vec{a}_2,$ and $\vec{a}_3$ denote the columns 
+		of $A$, then $\vec{a}_2 = \frac{1}{4}\vec{a}_1+2\vec{a}_3$, so any vector in $\text{Span}\{\vec{a}_1,\vec{a}_2,\vec{a}_3\}$ is also in 
+		$\text{Span}\{\vec{a}_1,\vec{a}_3\}$, so we have that the column space of $A$ is 
+		$$ \text{Span}\{\vec{a}_1,\vec{a}_3\}. $$
+
+}{% comments
+}
+
+\content{
+\begin{definition} The \textbf{row space} of a matrix $A$ is the set of all linear combinations of the rows of $A$. It is denoted $\text{Row}\,A$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Find a matrix $A$ whose row space is the subspace $W$ of $R^3$ given 
+$$ W = \left\{\begin{pmatrix} a+b\\a\\b\end{pmatrix}: a,b\in \R\right\} $$
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+	We can write 
+	$$ \begin{pmatrix} a+b\\a\\b\end{pmatrix} = a\begin{pmatrix} 1\\1\\0\end{pmatrix}+b\begin{pmatrix}1\\0\\1\end{pmatrix} $$
+	where $a,b\in\R$, so we have that $W=\text{Span}\left\{\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}1\\0\\1\end{pmatrix}\right\}.$ So we can choose the matrix $A$ given by 
+	$$ A = \begin{pmatrix} 1 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix} .$$
+}{% comments
+}
+
+\content{
+\begin{example} Let $A$ be an $m\times n$ matrix, where $m\neq n$, and let $\vec{x}\in \R^m$ and let $\vec{y}\in \R^n$. Answer the following:
+\begin{enumerate}
+\item Is it possible for $\vec{x}\in \text{Nul}\,A$? No.
+\item Is it possible for $\vec{x}\in \text{Col}\,A$? Yes.
+\item Is it possible for $\vec{y}\in \text{Nul}\,A$? Yes. 
+\item Is it possible for $\vec{y}\in \text{Col}\,A$? No.
+\end{enumerate}
+\end{example}
+
+}{% presentation
+\newpage
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{definition} If $f$ is a function with domain $X$, and for each $x\in X$, $f(x)\in Y$, then we write $f:X\rightarrow Y$, and we say that $Y$ is the \textbf{codomain} of $f$. Note that $Y$ may or may not 
+be the range of $f$, but the range of $f$ is contained in $Y$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} Let $T:V\rightarrow W$ be a function from the vector space $V$ to another vector space $W$.  We say that $T$ is a linear transformation if the following two properties hold 
+\begin{enumerate}
+\item $T(\vec{u}+\vec{v}) = T(\vec{u}+T(\vec{v})$ for all $\vec{u},\vec{v}\in V$
+\item $T(c\vec{u}) = cT(\vec{u})$ for all $\vec{u}\in V$ and all scalars $c$.
+\end{enumerate}
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $T:V\rightarrow W$ is a linear transformation, then $T(\vec{0})=\vec{0}$.\end{theorem}
+
+}{% presentation
+\vspace{4em}
+}{% nopresentation
+		\begin{proof} It is easily seen that 
+				$$ T(\vec{0}) = T(0\vec{u}) =0 T(\vec{u}) =\vec{0}$$
+		for any $\vec{u}\in V$.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Let $T:\mathbb{P}_n\rightarrow \R$ be defined by 
+$$ T(\vec{p}) = \vec{p}(0) $$
+Show that $T$ is a linear transformation.
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+		\begin{proof} We must prove that if $\vec{p}_1$ and $\vec{p}_2$ are vectors in $\mathbb{P}_n$, then 
+	$$ T(\vec{p}_1+\vec{p}_2) = T(\vec{p}_1)+T(\vec{p}_2), $$
+	and if $a\in \R$, then 
+	$$ T(a\vec{p}_1) = aT(\vec{p}_1). $$
+	So, notice that 
+	$$ T(\vec{p}_1+\vec{p}_2) = (\vec{p}_1+\vec{p}_2)(0) = \vec{p}_1(0)+\vec{p}_2(0) = T(\vec{p}_1)+T(\vec{p}_2), $$ 
+	and 
+	$$ T(a\vec{p}_1) = (a\vec{p}_1)(0) = a(\vec{p}_1(0)) = aT(\vec{p}_1). $$
+	Thus $T$ is a linear transformation.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Let $T:\R^n\rightarrow \R^m$ be defined by 
+$$ T(\vec{x}) = A\vec{x} $$
+Where $A$ is any $m\times n$ matrix. Show that $T$ is a linear transformation. 
+\end{example}
+
+}{% presentation
+\vfill\newpage
+}{% nopresentation
+	This is left as an exercise for the students. 
+}{% comments
+}
+
+\content{
+\begin{definition} Let $T:V\rightarrow W$ be a linear transformation. We define the kernel of $T$, denoted $\text{Ker}\,T$ to be the set 
+$$ \text{Ker}\,A=\{\vec{x}\in V: T(\vec{x})=\vec{0}\}. $$
+We define the range of $T$ to be the set 
+$$ \{\vec{x}\in W: \text{ there exists some $\vec{u}\in V$ with $T(\vec{u})=\vec{x}$}\} . $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Let $T:\mathbb{P}_n\rightarrow \R$ be defined by 
+$$ T(\vec{p}) = \vec{p}(0) $$
+By previous calculation, we know that $T$ is a linear transformation.  Find the kernel of $T$.
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+By definition, 
+\begin{align*}
+		\text{Ker}\,T &= \{\vec{p}\in\mathbb{P}_n: T(\vec{p})=0\}\\
+			&= \{\vec{p}\in\mathbb{P}_n: \vec{p}(0) = a_0+a_1(0)+a_2(0)^2+\cdots +a_n(0)^n = 0 \}\\
+			&= \{\vec{p}\in\mathbb{P}_n: a_0 = 0 \}\\
+\end{align*}
+where $\vec{p} =a_0+a_1x+\cdots a_nx^n$.
+
+}{% comments
+}
+
+\content{
+\begin{example} Let $T:\R^n\rightarrow \R^m$ be defined by 
+$$ T(\vec{x}) = A\vec{x} $$
+Where $A$ is any $m\times n$ matrix. Describe $\text{Nul}\,A$ and $\text{Col}\,A$.
+\end{example}
+
+}{% presentation
+\vfill
+}{% nopresentation
+By definition
+\begin{align*}
+		\text{Nul}\,A &= \{\vec{x}\in \R^n: A\vec{x}=\vec{0}\}\\
+			&= \{\vec{x}\in\R^n: T(\vec{x})=\vec{0}\}\\
+			&= \text{Ker}\,T
+\end{align*}
+and 
+\begin{align*}
+		\text{Col}\,A &= \{\vec{y}\in\R^m: A\vec{x}=\vec{y}\text{ for some $\vec{x}\in\R^n$}\}\\
+			&= \{\vec{y}\in\R^m: T(\vec{x})=\vec{y}\text{ for some $\vec{x}\in\R^n$}\}\\
+			&= \text{Range}\,T
+\end{align*}
+}{% comments
+}

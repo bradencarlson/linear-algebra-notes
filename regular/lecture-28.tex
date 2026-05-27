@@ -1,0 +1,213 @@
+\subsection{Orthogonal Compliments and Orthogonal Sets}
+
+\content{
+\begin{definition} Let $V$ be an inner product space, and let $W$ be a subspace of $V$. If $\vec{v}\in V$ is 
+such that 
+$$ \langle \vec{v},\vec{w}\rangle = 0 $$
+for all $\vec{w}\in W$, then we say that \textbf{$\vec{v}$ is orthogonal to $W$}. The set of all vectors that are 
+orthogonal to $W$ is called the \textbf{orthogonal compliment} of $W$, and is denoted $W^\perp$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} In the inner product space $\R^n$ with the dot product as it's inner product, consider the subspace $W$ 
+defined by 
+$$ W = \text{Span}\,\left\{\begin{pmatrix} 1 \\ 2 \\ 1\end{pmatrix}\right\}, $$
+find $W^\perp$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		Let $\vec{v} =\begin{pmatrix} 1\\2\\1\end{pmatrix}$.
+		We have that 
+		\begin{align*}
+				W^\perp &=\{\vec{x}\in\R^3 : \langle \vec{x},\vec{w}\rangle = 0\text{ for all $\vec{w}\in W$}\}\\
+					&= \{\vec{x}\in\R^3 : \langle \vec{x},\vec{v}\rangle = 0\}\\
+					&= \{\vec{x}\in\R^3 : x_1+2x_2+x_3=0\}
+		\end{align*}
+		Solving the linear equation, we obtain the parametric vector equation. 
+		$$ \vec{x} = x\begin{pmatrix} -2\\1\\0\end{pmatrix}+t\begin{pmatrix} -1\\0\\1\end{pmatrix} . $$
+		So we have that 
+		$$ W^\perp  =\text{Span}\left\{\begin{pmatrix} -2\\1\\0\end{pmatrix},\begin{pmatrix}-1\\0\\1\end{pmatrix}\right\}. $$
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $A$ be an $m\times n$ matrix with real entries, then in $\R^n$ with the standard inner product \normalfont
+		$$ (\text{Row}\,A)^\perp = \text{Nul}\, A.\quad\text{\it and}\quad (\text{Col}\,A)^\perp = \text{Nul}\,A^T $$
+\end{theorem}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+        \begin{proof}
+               Proof ommited. 
+        \end{proof}
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be an inner product space, and let $\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_k\}$ be a set of 
+vectors in $V$, we say that this is an \textbf{orthogonal set} if $\langle \vec{v}_i,\vec{v}_j\rangle = 0$ whenever $i\neq j$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+As an example, consider the standard basis in $\R^3$ with the dot product as
+it's inner product:
+$$ \left\{\left(\begin{matrix} 1\\0\\0\end{matrix}\right), 
+\left(\begin{matrix} 0\\1\\0\end{matrix}\right), 
+\left(\begin{matrix} 0\\0\\1\end{matrix}\right)\right\}. $$
+This is an orthogonal set, since the dot product of any pair of these vectors is
+zero. 
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $S=\{\vec{v}_1,\dots,\vec{v}_k\}$ is an orthogonal set of nonzero vectors in an inner product space $V$, then $S$ is 
+a linearly independent set. 
+\end{theorem}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		\begin{proof}
+				Assume that there exists some coefficients $c_1,\dots,c_n$ such that 
+				$$ 0 = c_1\vec{v}_1+\cdots+c_n\vec{v}_n$$
+				If we take the inner product of both sides of this equation with the vector $\vec{v}_i$, since the set $S$ is orthogonal, 
+				we obtain the equation 
+				$$ 0 = c_i||\vec{v}_i||^2 $$
+				and since $\vec{v}_i\neq \vec{0}$, we have that $||\vec{v}_i||^2\neq 0$, so we must have that $c_i=0$. Since this holds for all $i$, 
+				we have that the set $S$ is linearly independent.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Show that the set 
+$$ \left\{\begin{pmatrix} 3\\1\\1\end{pmatrix},\begin{pmatrix} -1\\2\\1\end{pmatrix},\begin{pmatrix} -\frac{1}{2}\\-2\\\frac{7}{2}\end{pmatrix}\right\} $$
+is an orthogonal set in $\R^3$ with the standard inner product. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Computing the inner product of all pairs of vectors from this set gives zero, so this set is an orthogonal set.
+}{% comments
+}
+
+\content{
+\begin{definition} An orthogonal set that is also a basis for an inner product space $V$ is called an \textbf{orthogonal basis}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} Let $\{\vec{v}_1,\dots,\vec{v}_n\}$ be an orthogonal basis for an inner product space $V$, then for every 
+$\vec{x}\in V$, we have that 
+$$ \vec{x} = c_1\vec{v}_1+c_2\vec{v}_2+\cdots +c_n\vec{v}_n $$
+where
+$$ c_i = \frac{\langle \vec{x},\vec{v}_i\rangle}{||\vec{v}_i||^2}. $$
+\end{theorem}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		\begin{proof}
+				Since this must be a spanning set, we have that there exist scalars $c_1,\dots,c_n$ such that 
+				$$ \vec{x}  = c_1\vec{v}_1+\cdots +v_n\vec{v}_n. $$
+				Taking the inner product with respect to $\vec{v}_i$ on both sides of this equation gives
+				$$ \langle \vec{x},\vec{v}_i\rangle  = c_i||\vec{v}_i||^2 $$
+				and since $\vec{v}_i\neq \vec{0}$, dividing by $||\vec{v}_i||^2$ gives 
+				$$ c_i =\frac{\langle \vec{x},\vec{v}_i\rangle }{||\vec{v}_i||^2} $$
+				as desired.
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Since the set 
+$$ \left\{\begin{pmatrix} 3\\1\\1\end{pmatrix},\begin{pmatrix} -1\\2\\1\end{pmatrix},\begin{pmatrix} -\frac{1}{2}\\\-2\\\frac{7}{2}\end{pmatrix}\right\} $$
+is an orthogonal set in $\R^3$, it must form a basis, so this set is an orthogonal basis.  Express the vector 
+$$ \vec{x}=\begin{pmatrix} 1\\1\\1\end{pmatrix} $$
+as a linear combination of the basis vectors.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+	Denote the vectors in the set above by $\vec{v}_1,\vec{v}_2,\vec{v}_3$. Then we can compute 
+	\begin{align*}
+			c_1 &=\frac{\langle \vec{x},\vec{v}_1\rangle}{||\vec{v}_1||^2} = \frac{5}{11}\\
+			c_2 &= \frac{\langle \vec{x},\vec{v}_2\rangle}{||\vec{v}_2||^2} = \frac{1}{3}\\
+			c_3 &= \frac{\langle \vec{x},\vec{v}_3\rangle}{||\vec{v}_3||^2} = \frac{2}{33}\\
+	\end{align*}
+	Then 
+	$$\vec{x} = \frac{5}{11}\vec{v}_1+\frac{1}{3}\vec{v}_2+\frac{2}{33}\vec{v}_3 $$
+}{% comments
+}
+
+\content{
+\begin{example} Does the set 
+$$ B=\left\{\begin{pmatrix} 1\\1\end{pmatrix} ,\begin{pmatrix} -1\\1\end{pmatrix}\right\} $$
+form an orthogonal set? If so, is it an orthogonal basis for $\R^2$? If both of these statements are true, then find 
+$[\vec{x}]_B$, where $\vec{x}=\begin{pmatrix} 4\\-2\end{pmatrix}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		This set does form an orthonormal basis (check this), and following the same process as above, we compute that 
+		$$ \vec{x} = 1\begin{pmatrix} 1\\1\end{pmatrix} -3\begin{pmatrix} -1\\1\end{pmatrix} $$
+				So $[\vec{x}]_B = \begin{pmatrix} 1\\-3\end{pmatrix}$.
+}{% comments
+}
+
+
+\content{
+\begin{definition} A set $\{\vec{v}_1,\dots,\vec{v}_n\}$ is said to be an \textbf{orthonormal set}, if it is an orthogonal set of unit vectors. 
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} The standard basis of $\R^n$ is an orthonormal set (in fact, an orthonormal basis!).
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Can the set 
+		$$ B=\left\{\begin{pmatrix} 1\\1\end{pmatrix} ,\begin{pmatrix} -1\\1\end{pmatrix}\right\} $$
+				be made into an orthonormal basis? If so, find that basis.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		We can turn any orthogonal set into an orthonormal set by \textbf{normalizing} each of the vectors, that is, dividing each of the vectors
+		in the set by their length.  Let $\vec{v}_1 = \begin{pmatrix}1\\1\end{pmatrix}$, and $\vec{v}_2=\begin{pmatrix} -1\\1\end{pmatrix}$, then let
+				\begin{align*}
+						\vec{v}_1' &= \frac{1}{||\vec{v}_1||}\vec{v}_1= \begin{pmatrix} \frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}}\end{pmatrix} \\
+						\vec{x}_2' &=  \frac{1}{||\vec{v}_2||}\vec{v}_1= \begin{pmatrix}- \frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}}\end{pmatrix} \\
+				\end{align*}
+		Then the set $B'=\{\vec{v}_1',\vec{v}_2'\}$ is an orthonormal set (and an orthonormal basis).
+
+}{% comments
+}
+
+
+

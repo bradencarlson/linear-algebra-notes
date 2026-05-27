@@ -1,0 +1,396 @@
+%% Lecture 2 Notes
+
+
+\subsection{Echelon Forms}
+
+\content{
+\begin{definition} A \textbf{leading entry} of a row of a matrix is the first non-zero entry in 
+that row.
+\end{definition}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+With this, we introduce the concept of echelon form of a matrix.\\
+}{% comments
+\begin{itemize}
+\item we wanted a triangular form last time
+\item will formalize this time
+\item review elementary row operations
+\end{itemize}
+}
+
+\content{
+\begin{definition} A matrix is said to be in \textbf{row echelon form} if 
+\begin{enumerate}
+		\item Any rows of zeros appear as the last rows of the matrix
+		\item Each leading entry is in a column to the right of the leading entry in the row above it
+		\item Each entry beneath an leading entry is zero
+\end{enumerate}
+A matrix is said to be in \textbf{reduced row echelon} form if in addition
+\begin{enumerate}
+		\item[4.] All nonzero leading entries are 1
+		\item[5.] Each leading 1 is the only nonzero entry in it's column
+\end{enumerate}
+\end{definition}
+If $A$ and $U$ are row equivalent matrices, and $U$ is in (reduced) row echelon form, we say that 
+$U$ is a (reduced) row echelon form of $A$. \\
+}{% presentation
+}{% nopresentation
+}{% comments
+This definition applies to \textbf{any} matrix, not just augmented matrices. \\
+
+\textit{Property 2 means that the leading entries form a sort of step pattern going down and to the 
+right of the matrix. } \\
+
+}
+
+\content{
+\begin{example} A matrix in row echelon form:
+		$$\left(\begin{array}{rrrrr}
+				2 & 0 & 1 & 4 & 2 \\
+				0 & 1 & 0 & 0 & 5 \\
+				0 & 0 & 0 & 1 & 2 \\
+				0 & 0 & 0 & 0 & 0 
+		\end{array}\right)
+		$$
+
+A matrix that is not in row echelon form:
+$$
+		\left(\begin{array}{rrr}
+			4 & 5 & 1 \\
+			0 & 3 & 0 \\
+			1 & 2 & 1
+		\end{array}\right)
+		$$
+
+A matrix that is in reduced row echelon form:
+		$$\left(\begin{array}{rrrr}
+				1 & 0 & 0 & 2 \\
+				0 & 1 & 2 & 3 \\
+				0 & 0 & 0 & 0 
+		\end{array}\right)
+$$
+\end{example}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+Any matrix can be \textbf{row reduced} to more than one matrix in echelon form, via elementary 
+row operations. But the reduced row echelon form of a matrix is unique. 
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{theorem} 
+		Each matrix is row equivalent to exactly one reduced echelon matrix.
+\end{theorem}
+
+\begin{definition} A \textbf{pivot position} in a matrix is a position corresponding to a leading 1 in it's 
+reduced echelon form.  A \textbf{pivot column} is a column containing a pivot position. A number in a pivot 
+position is called a \textbf{pivot}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Find the reduced row echelon form of the following matrix, identify each pivot column.
+$$		\begin{pmatrix}
+				2 & 4 & 8 \\ 0 & 1 & 6 \\ 2 & 7 & 1 
+		\end{pmatrix}
+$$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation 
+The general process for finding the reduced row echelon form of a matrix is as follows: 
+\begin{enumerate}
+    \item Obtain a leading 1 in the first entry of the first row. 
+    \item Use that 1 to kill everything else in the first column. 
+    \item Go to next row, and find leading entry. Make that leading entry 
+    a 1. 
+    \item Use this 1 to kill everything else in the column. 
+    \item go back to 3. and repeat until on last row.
+    \item Perform any row swaps as needed. 
+\end{enumerate}
+Thus using this process to find the reduced row echelon form of the given matrix looks like the following: 
+\begin{align*}
+\left(\begin{matrix}
+	2 & 4 & 8 \\ 0 & 1 & 6 \\ 2 & 7 & 1 
+\end{matrix}\right) &\quad \frac{1}{2}R_1\rightarrow R_1 \\
+\left(\begin{matrix}
+	1 & 2 & 4 \\ 0 & 1 & 6 \\ 2 & 7 & 1 
+\end{matrix}\right) &
+\end{align*}
+Now we have a leading 1 in row 1, we use it to kill everything else in column 1. 
+\begin{align*}
+\left(\begin{matrix}
+	1 & 2 & 4 \\ 0 & 1 & 6 \\ 2 & 7 & 1 
+\end{matrix}\right) &\quad -2R_1 + R_3 \rightarrow R_3 \\
+\left(\begin{matrix}
+	1 & 2 & 4 \\ 0 & 1 & 6 \\ 0 & 3 & -7 
+\end{matrix}\right) &
+\end{align*}
+Now that column 1 looks good, we move on to row 2 (we found the first leading entry in row 1 in the previous step).
+There is a leading entry in column 2, and it's already a 1, so we only need to use it to kill everything else in the 
+column. 
+\begin{align*}
+\left(\begin{matrix}
+	1 & 2 & 4 \\ 0 & 1 & 6 \\ 0 & 3 & -7 
+\end{matrix}\right) &\quad -2R_2 + R_1 \rightarrow R_1 \\
+\left(\begin{matrix}
+	1 & 0 & -8 \\ 0 & 1 & 6 \\ 0 & 3 & -7 
+\end{matrix}\right) &\quad -3R_2 + R_3 \rightarrow R_3 \\
+\left(\begin{matrix}
+	1 & 0 & -8 \\ 0 & 1 & 6 \\ 0 & 0 & -25 
+\end{matrix}\right) &
+\end{align*}
+At this point, both columns 1 and 2 look great.  We now move on to row 3, and find a leading entry. It is in column 3, so we divide by 
+$-25$ to obtain a 1 in that entry. 
+\begin{align*}
+\left(\begin{matrix}
+	1 & 0 & -8 \\ 0 & 1 & 6 \\ 0 & 0 & -25 
+\end{matrix}\right) &\quad -\frac{1}{25} R_3 \rightarrow R_3 \\
+\left(\begin{matrix}
+	1 & 0 & -8 \\ 0 & 1 & 6 \\ 0 & 0 & 1 
+\end{matrix}\right) &
+\end{align*}
+Finally, we use that 1 to kill the rest of column 3, obtaining the final reduced row echelon form of the given matrix. 
+\begin{align*}
+\left(\begin{matrix}
+	1 & 0 & -8 \\ 0 & 1 & 6 \\ 0 & 0 & 1 
+\end{matrix}\right) &\quad 8R_3 + R_1\rightarrow R_1 \\
+\left(\begin{matrix}
+	1 & 0 & 0 \\ 0 & 1 & 6 \\ 0 & 0 & 1 
+\end{matrix}\right) &\quad -6R_3 + R_2\rightarrow R_2 \\
+\left(\begin{matrix}
+	1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 
+\end{matrix}\right) & 
+\end{align*}
+At this point, we can clearly see that there are leading entries in columns 1, 2, and 3. Thus all three columns of the original matrix are
+pivot columns. 
+
+}{% comments
+Reduces to the identity. \\
+Make sure to write out the general process:
+\begin{enumerate}
+    \item Obtain a pivot in first entry
+    \item use it to kill everything beneath it
+    \item go to next pivot, get a one
+    \item kill everything else in column
+    \item repeat until on last row
+\end{enumerate}
+Important to note that pivot columns are from the \textbf{original} matrix, not the 
+reduced matrix. \\
+
+This row reduction algorithm leads us to a way of finding a description of the solutions to a linear
+system, if they exist. 
+}
+
+\content{
+\begin{definition} Given a linear system, whose augmented matrix is $M$, any variable whose column in $M$ is a 
+pivot column is called a \textbf{basic variable}.  All other variables are called \textbf{free variables}.
+\end{definition}
+}{% presentation
+$$
+\begin{cases}
+x_1 - 2x_2 + x_3-x_4 = 0\\
+x_2+7x_3+4x_4 = 1 \\
+x_1+x_3+x_4 = 0
+\end{cases}\qquad 
+\left(\begin{matrix}
+    1 & -2 & 1 & -1 & 0 \\
+    0 & 1 & 7 & 4 & 1 \\
+    1 & 0 & 1 & 1 & 0
+\end{matrix}\right)\stackrel{\text{rref}}{\longrightarrow}
+\left(\begin{matrix}
+    1 & 0 & 0 & \frac{4}{7} & -\frac{1}{7} \\
+    0 & 1 & 0 & 1 & 0 \\
+    0 & 0 & 1 & \frac{3}{7} & \frac{1}{7} 
+\end{matrix}\right)
+$$
+}{% nopresentation
+In the following example, we have a linear system, it's augmented marix, as well as the reduced row echelon 
+form of the augmented matrix.  From this, we can see that variables $x_1$, $x_2$, and $x_3$ are all 
+basic, and $x_4$ is free. 
+$$
+\begin{cases}
+x_1 - 2x_2 + x_3-x_4 = 0\\
+x_2+7x_3+4x_4 = 1 \\
+x_1+x_3+x_4 = 0
+\end{cases}\qquad 
+\left(\begin{matrix}
+    1 & -2 & 1 & -1 & 0 \\
+    0 & 1 & 7 & 4 & 1 \\
+    1 & 0 & 1 & 1 & 0
+\end{matrix}\right)\stackrel{\text{rref}}{\longrightarrow}
+\left(\begin{matrix}
+    1 & 0 & 0 & \frac{4}{7} & -\frac{1}{7} \\
+    0 & 1 & 0 & 1 & 0 \\
+    0 & 0 & 1 & \frac{3}{7} & \frac{1}{7} 
+\end{matrix}\right)
+$$
+}{% comments
+Variables $x_1$, $x_2$ and $x_3$ are basic, while $x_4$ is free. 
+}
+
+\content{
+\begin{theorem} 
+		A linear system is consistent if and only if the last column of the system's corresponding augmented matrix 
+		is \textbf{not} a pivot column. If the system is consistent, then either there is exactly one solution, 
+		or there are infinitely many solutions.
+\end{theorem}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+}{% comments
+give two matrices, and explain how such a column produces an inconsistent system. 
+}
+
+\content{
+\begin{example} Describe the solution set of the following linear system.
+		\begin{align*}
+				x_1+x_2+2x_3+x_4 &= 5 \\
+				x_2+2x_3-2x_4 &= 1 \\
+				x_1+2x_x+5x_3-2x_4 &= 6.
+		\end{align*}
+\end{example}
+
+}{% presentation
+\newpage
+}{% nopresentation
+		After row reducing the augmented matrix for this system, we obtain 
+		\begin{align*}
+				x_1+3x_4 &= 4 \\
+				x_2 &= 1\\
+				x_3-x_4 &= 0 
+		\end{align*}
+		So we can write this as a \textbf{parametric description} like so 
+		\begin{align*}
+				x_1 &= 4-3x_4 \\
+				x_2 &= 1 \\
+				x_3 &= x_4 \\
+				x_4 &= x_4 
+		\end{align*}
+Notice that we include the equation $x_4=x_4$, which is obviously true. This is added because we wish to have a desctiption 
+of the solution set of the system, which has four variables, thus we want four equations telling us how to construct solutions, one 
+for each variable. \\
+
+The word ``free'' is used to remind us that we are free to \textbf{choose} values for any free variables to obtain a 
+particular solution of the system. For example, if we choose $x_4=2$, we obtain the particular solution 
+$$ (x_1,x_2,x_3,x_4) = (-2, 1, 2, 2). $$
+}{% comments
+Row reduced matrix is 
+$$ \left(\begin{matrix} 
+    1 & 0 & 0 & 3 & 4 \\
+    0 & 1 & 0 & 0 & 1 \\
+    0 & 0 & 1 & -1 & 0
+    \end{matrix}\right) $$
+Variables $x_1, x_2, x_3$ are the basic variables, and $x_4$ is free.\\
+
+We can write the set of all solutions as 
+\begin{eqnarray*}
+    x_1  &=& 4-3x_4 \\
+    x_2 &=& 1 \\
+    x_3 &=& x_4 \\
+    x_4 &=& x_4
+\end{eqnarray*}
+we may also just write ``$x_4$ is free.''\\
+
+\textit{The statement ``$x_4$ is free'' just means that we can choose any value for $x_4$, and 
+upon doing so, we obtain a solution to the system.}\\
+
+This description of a solution is called a parametric equation.
+
+\textit{We can be sure we have correct solutions by substituting each of these into 
+each equation and verifying that the equations hold. }
+}
+
+
+\content{
+\begin{example} Find the general solution to the following linear system. 
+\begin{align*}
+2x_1+4x_2+2x_4 &= 6 \\
+-x_1-2x_2+x_3 &= -5 \\
+2x_3+3x_4 &= -5
+\end{align*}
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+The augmented matrix of this system and it's reduced row echelon form are as follows. 
+\begin{equation*}
+    \left(\begin{matrix} 2 & 4 & 0 & 2 & 6 \\
+        -1 & -2 & 1 & 0 & -5 \\
+        0 & 0 & 2 & 3 & -5 
+    \end{matrix}\right) \quad\stackrel{\text{rref}}{\longrightarrow}\quad
+    \left(\begin{matrix}
+        1 & 2 & 0 & 0 & 4 \\
+        0 & 0 & 1 & 0 & -1 \\
+        0 & 0 & 0 & 1 & -1
+    \end{matrix}\right)
+\end{equation*}
+So we can write this linear system as 
+$$\begin{cases}
+x_1 + 2x_2 = 4 & \\
+x_3 = -1 & \\
+x_4 = -1 & 
+\end{cases}.$$
+We also can identify the basic variables as $x_1, x_3$, and $x_4$. The only free variable is $x_2$. Thus we move $x_2$ to the right hand 
+side of the system, giving us the following system:
+\begin{equation*}
+\begin{cases}
+x_1 = 4-2x_2 & \\
+x_2 = x_2 & \\
+x_3 = -1 & \\
+x_4 = -1 & 
+\end{cases}
+\end{equation*}
+}{% comments
+Solution is given by 
+\begin{align*}
+x_1 &= 4-2x_2 \\
+x_2 &= x_2 \\
+x_3 &= -1 \\
+x_4 &= -1
+\end{align*}
+}
+
+\content{
+\begin{example} Reduce the following matrix to reduced row echelon form. Given that this matrix corresponds to 
+a linear system, describe it's solution. 
+$$ \left(\begin{matrix} 
+    3 & 1 & -1 & 3 \\
+    -1 & 2 & 0 & -5 \\
+    1 & -1 & 3 & 19 
+\end{matrix}\right)
+$$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+}{% comments
+Solution is as follows:
+$$ (x,y,z) = (3,-1,5). $$
+}
+
+\content{
+\begin{example} The following matrix is the augmented matrix of a linear system, determine if the linear system is consistent or not. 
+$$ \left(\begin{matrix}
+    1 & 0 & 1 & 3 & 4 & 2 \\
+    0 & 0 & 1 & 1 & 0 & 1 \\
+    0 & 1 & 2 & -1 & 0 & 1 \\
+    0 & 1 & 3 & 0 & 0 & 3 
+\end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+}{% comments
+System is inconsistent, since the last column of this matrix is a pivot column. 
+}

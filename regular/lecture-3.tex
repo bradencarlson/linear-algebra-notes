@@ -1,0 +1,265 @@
+\subsection{Vector Equations}
+
+
+\subsubsection{Vectors in $\R^n$}
+
+\content{
+\begin{definition} A matrix with only one column is called a \textbf{vector} or a \textbf{column vector}.
+Two vectors are \textbf{equal} if and only if each of the their entries are equal. 
+\end{definition}
+\begin{definition} The set $\R^n$ (read ``rn'') is the collection of all vectors with real entries with $n$ rows. 
+\end{definition}
+}{% presentation
+\vspace{1.5in}
+}{% nopresentation
+Some examples of vectors:
+\begin{itemize}
+\item A vector in $\R^3$: $$ \left(\begin{matrix} 1 \\ 0 \\ 1\end{matrix} \right)$$
+\item A vectro in $\R^5$: $$ \left(\begin{matrix} -1 \\ -\pi \\ 2 \\ -7 \\ 0 \end{matrix} \right)$$
+\end{itemize}
+}{% comments
+Give some examples from $\R^2$, $\R^3$, and a larger dimension. 
+}
+
+\content{
+\begin{definition}
+		Let 
+		$$ \vec{x}=\left(\begin{matrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{matrix}\right),\quad 
+				\vec{y}=\left(\begin{matrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{matrix}\right) $$
+		be two column vectors.  We say that $\vec{x}$ and $\vec{y}$ are equal if $x_1=y_1$, $x_2=y_2$, $\dots$, and $x_n=y_n$.  
+		We define $\vec{x}+\vec{y}$ by componentwise addition:
+		$$ \vec{x}+\vec{y} = \left(\begin{matrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{matrix}\right)
+				+\left(\begin{matrix} y_1 \\ y_2 \\ \vdots \\ y_n \end{matrix}\right) = \left(\begin{matrix} x_1+y_1 \\ x_2+y_2 \\ \vdots \\ x_n+y_n \end{matrix}\right). $$
+        For a real number $a$, we can also define \textbf{scalar multiplication} of $a$ and $\vec{x}$ by 
+        $$ a\vec{x} = a\left(\begin{matrix} x_1 \\ x_2 \\ \vdots \\ x_n\end{matrix}\right) = \left(\begin{matrix} ax_1\\ax_2\\\vdots \\ax_n\end{matrix}\right). $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example}
+		Let 
+		$$ \vec{x} = \left(\begin{matrix} 1 \\ 4 \\ -12 \\ 4 \end{matrix}\right),\quad \vec{y} = \left(\begin{matrix} 4 \\ 0 \\ 1 \\ -3 \end{matrix}\right), $$ 
+		and find $\vec{x}+\vec{y}$. Also find $2\vec{x}$.
+\end{example}
+
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+Clearly, 
+$$ \vec{x}+\vec{y} = \begin{pmatrix} 5 \\ 4 \\ -11 \\ 1 \end{pmatrix}, $$
+and 
+$$ 2\vec{x} = 2\left(\begin{matrix} 1 \\ 4 \\ -12 \\ 4 \end{matrix}\right) = 
+    \left(\begin{matrix} 2\\8\\-24\\8\end{matrix}\right). $$
+}{% comments
+}
+
+\content{
+\begin{theorem}
+		If $\vec{x},\vec{y}$, and $\vec{z}$ are vectors in $\R^n$, and $a$ and $b$ are real numbers, then 
+		\begin{enumerate}
+				\item $\vec{x}+\vec{y} = \vec{y}+\vec{x} $
+				\item $ (\vec{x}+\vec{y})+\vec{z} = \vec{x}+(\vec{y}+\vec{z}) $
+				\item $ \vec{x} +\vec{0} = \vec{0}+\vec{x} = \vec{x} $
+				\item $ \vec{x} + (-\vec{x}) = (-\vec{x}) +\vec{x} = \vec{0} $
+				\item $a(\vec{x}+\vec{y}) = a\vec{x}+a\vec{y} $
+				\item $ (a+b)\vec{x} = a\vec{x}+b\vec{x} $
+				\item $ a(b\vec{x})  = (ab)\vec{x} $
+				\item $ 1\vec{x} =\vec{x} $
+		\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+What we mean by $\vec{0}$ here is... \\
+
+
+}
+
+\content{
+\begin{definition}
+		Let $\vec{x}_{1},\vec{x}_{2},\dots,\vec{x}_{n}$ be vectors in $\R^n$, the vector 
+		$$ \vec{y} = a_1\vec{x}_{1}+a_2\vec{x}_{2}+\cdots +a_n\vec{x}_{n} $$ 
+		is called a \textbf{linear combination} of the vectors $\vec{x}_{1}, \vec{x}_{2},\dots, $ and $\vec{x}_{n}$. The coefficients $a_1,\dots, a_n$ are called the \textbf{weights}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} If $\vec{u}$ and $\vec{v}$ are vectors in $\R^n$, then each of the following is an example of a linear combination of $\vec{u}$ and $\vec{v}$:
+\begin{enumerate}
+\item $\sqrt{2}\vec{u} $
+\item $\frac{3}{4}\vec{v} - \vec{u}$
+\item $\pi\vec{u}+ \frac{\vec{v}}{3}$
+\end{enumerate}
+\end{example} 
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+Notice that if 
+$$ \vec{v}_1 = \left(\begin{matrix} 1 \\ 0 \\ 0 \\ 2 \end{matrix}\right),\quad
+\vec{v}_2 = \left(\begin{matrix} 0 \\ 1 \\ 1 \\ 0 \end{matrix}\right), \quad 
+\vec{v}_3 = \left(\begin{matrix} -1 \\ -1 \\ 4 \\ -2 \end{matrix}\right),\quad
+\vec{v}_4 = \left(\begin{matrix} 0 \\ 0 \\ 1 \\ 1 \end{matrix}\right) $$
+are vectors in $\R^4$, and 
+$$ \vec{b} = \left(\begin{matrix} 1 \\ 2 \\ 1 \\ 0 \end{matrix}\right), $$
+then the equation 
+$$ x_1\vec{v}_1 + x_2\vec{v}_2 + x_3\vec{v}_3 + x_4 \vec{v}_4 = \vec{b} $$ 
+is exactly the type of linear equations that we have been studying. 
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Let's set up the equation 
+$$ a_1\vec{v_1} + a_2 \vec{v}_2 + a_3\vec{v}_3 + a_4 \vec{v}_4 = \vec{b}. $$
+Writing out all the vectors, we have the equation 
+\begin{equation} \label{eqn:vector-equation}
+a_1\left(\begin{matrix} 1 \\ 0 \\ 0 \\ 2 \end{matrix}\right) + 
+    a_2 \left(\begin{matrix} 0 \\ 1 \\ 1 \\ 0 \end{matrix}\right) + 
+    a_3 \left(\begin{matrix} -1 \\ -1 \\ 4 \\ -2 \end{matrix}\right) + 
+    a_4 \left(\begin{matrix} 0 \\ 0 \\ 1 \\ 1 \end{matrix}\right) =  
+    \left(\begin{matrix} 1 \\ 2 \\ 1 \\ 0 \end{matrix}\right)
+    \end{equation}
+Applying the definitions of vector addition and scalar multiplication, we have that this system can be 
+written as. 
+$$ 
+\left(\begin{matrix} 
+    a_1-a_3 \\
+    a_2-a_3 \\
+    a_2+4a_3+a_4 \\
+    2a_1-2a_3+a_4
+\end{matrix}\right) = \left(\begin{matrix} 1\\2\\1\\0\end{matrix}\right). 
+$$
+Since two vectors are equal precisely when their entries are equal, this gives rise to the system of equations 
+\begin{align*}
+    a_1-a_3 &= 1 \\
+    a_2-a_3&= 2 \\
+    a_2+4a_3+a_4 &= 1\\
+    2a_1-2a_3+a_4 &= 0
+\end{align*}
+To solve this linear system, we write out it's augmented matrix, which is given by 
+$$ \left(\begin{matrix} 
+    1 & 0 & -1 & 0 & 1 \\
+    0 & 1 & -1 & 0 & 2 \\
+    0 & 1 & 4 & 1 & 1 \\
+    2 & 0 & -2 & 1 & 0 
+\end{matrix}\right). $$
+Notice that the columns of this matrix are the vectors that we started with! Namely $\vec{v}_1, \vec{v}_2,\vec{v}_3$ and $\vec{v}_4$, 
+in that particular order, and $\vec{b}$ in the last column.  Thus when trying to solve a vector equation like the one in (\ref{eqn:vector-equation}),  
+we can write out the augmented matrix whose columns are the given vectors and use row reduction to find a solution, if one exists. 
+}{% comments
+Determining if $\vec{b}$ is in the span of $\vec{v}_i$'s is the exact same 
+as determining if the corresponding linear system has a solution. \\
+
+\textbf{Write out the augmented matrix that corresponds to the linear system, notice that 
+the columns are the $\vec{v}_i$'s and $\vec{b}$ (in a particular order).}\\
+
+Don't bother solving this one, I never worked it out. Just go on to next page. 
+}
+
+
+\content{
+\begin{example} Let 
+		$$ \vec{x}_{1} = \left(\begin{matrix} 1 \\ 0 \\ 1 \\ 2 \end{matrix}\right),\quad \vec{x}_{2} = \left(\begin{matrix} 0 \\ 2 \\ 1 \\ 0 \end{matrix}\right)
+				,\quad \vec{b} = \left(\begin{matrix} 3 \\ -4 \\ -1 \\ 6 \end{matrix}\right). $$
+		Determine if $\vec{b}$ is a linear combination of the vectors $\vec{x}_{1}$ and $\vec{x}_{2}$.
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+We wish to determine if there exists some constants $a_1,a_2\in \R$ such that 
+$$ a_1\vec{x}_1+a_2\vec{x}_2 = \vec{b}. $$
+To do this, we set up the equation
+$$ a_1\begin{pmatrix} 1 \\ 0 \\ 1 \\ 2 \end{pmatrix}+a_2\begin{pmatrix} 0 \\ 2 \\ 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 3 \\ -4 \\ -1 \\ 6 \end{pmatrix}. $$
+The vector operations of scalar multiplication and vector addition then allow us to obtain the linear system.  That system is 
+\begin{align*}
+		a_1 &= 3 \\
+		2a_2 &=-4\\
+		a_1+a_2&=-1\\
+		2a_1&=6
+\end{align*}
+which is inconsistent (why?), so $\vec{b}$ is not a linear combination of $\vec{x}_{1}$ and $\vec{x}_{2}$.
+}{% comments
+Still write out the linear system here. \\
+
+\textbf{Note that writing the linear system could be skipped. Can just go 
+straight to matrix. }
+}
+
+\content{
+\begin{definition} If $\vec{x}_{1}, \vec{x}_{2},\dots,$ and $\vec{x}_{n}$ are vectors in $\R^n$, then we call the set of all linear combinations of $\vec{x}_{1},\vec{x}_{2},\dots,$ and $\vec{x}_{n}$ 
+		the span of $\vec{x}_{1},\vec{x}_{2},\dots,$ and $\vec{x}_{n}$.  We denote this set by Span$\{\vec{x}_{1},\vec{x}_{2},\dots,\vec{x}_{n}\}$.
+\end{definition}
+}{% presentation
+\newpage
+}{% nopresentation
+In the previous example, we can now say that $\vec{b}$ is \textbf{not} in the span of $\vec{x}_1$ and $\vec{x}_2$. It is not hard to see that the vector 
+$$ \vec{c} = \left(\begin{matrix} 3 \\ -4 \\ 1 \\ 6 \end{matrix}\right) $$ 
+does lie in the span of $\vec{x}_1$ and $\vec{x}_2$.
+}{% comment
+Make a note about some notations used with sets. For example 
+$$ a \in \{a,b\}. $$
+}
+
+
+\content{
+\begin{example} Determine if the vector 
+$$ \vec{b} = \left(\begin{matrix} -\frac{1}{3} \\ 7 \\ \frac{16}{3} \end{matrix}\right) $$
+lies in the span of the vectors 
+$$ \vec{v}_1 = \left(\begin{matrix} 1 \\ -1 \\ 0 \end{matrix}\right),\quad
+\vec{v}_2 = \left(\begin{matrix} 2 \\ 3 \\ 4 \end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+We already know that to determine this, we need to find solutions to the linear system corresponding to the augmented matrix given by 
+$$ \left(\begin{matrix} 1 & 2 & -\frac{1}{3} \\ -1 & 3 & 7 \\ 0 & 4 & \frac{16}{3} \end{matrix}\right). $$
+After performing the row reduction, we obtain the matrix 
+$$ \left(\begin{matrix} 1 & 0 & 3 \\ 0 & 1 & \frac{4}{3} \\ 0 & 0 & 0 \end{matrix}\right). $$
+So we see that $a_3 = -3$ and $a_2 = \frac{4}{3}$. Thus $\vec{b}$ \textbf{does} lie in the span of 
+$\vec{v}_1$ and $\vec{v}_2$, since we were able to find a solution to the vector equation we started with. 
+}{% comments
+Weights are $-3$ and $\frac{4}{3}$.
+}
+
+
+\content{
+\begin{example} For what values of $h$ does the vector 
+$$ \vec{b} = \left(\begin{matrix} h \\ 0 \\ 1 \\ 2 \end{matrix}\right) $$
+lie in the span of 
+$$\left\{
+    \left(\begin{matrix} 2 \\ 1 \\ 0 \\ 1\end{matrix}\right), 
+    \left(\begin{matrix} 0 \\ -2 \\ 1 \\ 1 \end{matrix}\right), 
+    \left(\begin{matrix} 1 \\ -1 \\ -1 \\ 0\end{matrix}\right)
+\right\}?$$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+After row reducing, we obtain the matrix
+$$ \left(\begin{matrix} 
+1 & 0 & 0 & \frac{5}{4} \\
+0 & 1 & 0 & \frac{3}{4} \\
+0 & 0 & 1 & -\frac{1}{4} \\
+0 & 0 & 0 & h-\frac{9}{4}
+\end{matrix}\right). $$
+In order for the linear system to have a solution, the last column must not be a pivot column. So we must have that 
+$h-\frac{9}{4}=0$, or $h=\frac{9}{4}$. Thus if $h=\frac{9}{4}$, the vector $\vec{b}$ lies in the span of the collection 
+of vectors above. 
+}{% comments
+For $h\neq \frac{9}{4}$. \\
+
+Reduced matrix is 
+$$ \left(\begin{matrix} 
+1 & 0 & 0 & \frac{5}{4} \\
+0 & 1 & 0 & \frac{3}{4} \\
+0 & 0 & 1 & -\frac{1}{4} \\
+0 & 0 & 0 & h-\frac{9}{4}
+\end{matrix}\right). $$
+}

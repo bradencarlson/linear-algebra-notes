@@ -1,0 +1,285 @@
+\subsection{The Matrix of a Linear Transformation}
+
+\content{
+\begin{example}
+Suppose that $T:\R^3\rightarrow \R^3$ is a linear tranformation such that if 
+$$ \vec{e}_1 = \left(\begin{matrix} 1\\0\\0\end{matrix}\right), \quad 
+\vec{e}_2 = \left(\begin{matrix} 0\\1\\0\end{matrix}\right),\quad
+\vec{e}_3 = \left(\begin{matrix} 0\\0\\1\end{matrix}\right),$$
+and 
+$$ T(\vec{e}_1) = \left(\begin{matrix} 2\\-1\\3\end{matrix}\right), \quad 
+T(\vec{e}_2 )= \left(\begin{matrix} 0\\3\\-9\end{matrix}\right),\quad
+T(\vec{e}_3) = \left(\begin{matrix} 3\\7\\1\end{matrix}\right),$$
+Find a formula for $T$.
+\end{example} 
+}{% presentation
+Given an arbitrary vector $\vec{x}$ in $\R^3$, we can write 
+$$ \vec{x} = \left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right), $$
+then 
+\begin{align*}
+    T\left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right) &= 
+        T\left(x_1 \vec{e}_1 + x_2\vec{e}_2 + x_3\vec{e}_3\right) \\
+    &= T(x_1\vec{e}_1) + T(x_2\vec{e}_2) + T(x_3\vec{e}_3) \\
+    &= x_1T(\vec{e}_1) + x_2 T(\vec{e}_2) + x_3 T(\vec{e}_3) \\
+    &= x_1\left(\begin{matrix} 2\\-1\\3\end{matrix}\right) + 
+        x_2 \left(\begin{matrix} 0\\3\\-9\end{matrix}\right) + 
+        x_3 \left(\begin{matrix} 3\\7\\1\end{matrix}\right) \\
+    &= \left(\begin{matrix} 2 & 0 & 3 \\ 
+        -1 & 3 & 7 \\
+        3 & -9 & 1 
+        \end{matrix}\right) \left(\begin{matrix} x_1\\x_2\\x_3 
+        \end{matrix}\right). 
+\end{align*}
+}{% nopresentation
+Given an arbitrary vector $\vec{x}$ in $\R^3$, we can write 
+$$ \vec{x} = \left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right), $$
+then 
+\begin{align*}
+    T\left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right) &= 
+        T\left(x_1 \vec{e}_1 + x_2\vec{e}_2 + x_3\vec{e}_3\right) \\
+    &= T(x_1\vec{e}_1) + T(x_2\vec{e}_2) + T(x_3\vec{e}_3) \\
+    &= x_1T(\vec{e}_1) + x_2 T(\vec{e}_2) + x_3 T(\vec{e}_3) \\
+    &= x_1\left(\begin{matrix} 2\\-1\\3\end{matrix}\right) + 
+        x_2 \left(\begin{matrix} 0\\3\\-9\end{matrix}\right) + 
+        x_3 \left(\begin{matrix} 3\\7\\1\end{matrix}\right) \\
+    &= \left(\begin{matrix} 2 & 0 & 3 \\ 
+        -1 & 3 & 7 \\
+        3 & -9 & 1 
+        \end{matrix}\right) \left(\begin{matrix} x_1\\x_2\\x_3 
+        \end{matrix}\right). 
+\end{align*}
+}{% comments
+Last time, we performed this calculation, and saw that $T$ can be written as a
+multiplication between a matrix and the input vector. 
+}
+
+\content{
+\begin{theorem} If $T:\R^n\rightarrow \R^m$ is a linear transformation, then there exists a
+matrix $A$ such that $T(\vec{x}) = A\vec{x}$. The columns of $A$ are given by $T(\vec{e}_j)$, where
+$\vec{e}_j$ has a 1 in entry $j$, and zeros elsewhere. 
+The matrix $A$ is called the \textbf{standard matrix of $T$}.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+Notice that 
+$$ \vec{e}_1 = \left(\begin{matrix} 1\\0\\0\\\vdots\\0\end{matrix}\right),\quad
+ \vec{e}_2 = \left(\begin{matrix}
+ 0\\1\\0\\\vdots\\0\end{matrix}\right),\dots\quad
+ \vec{e}_n = \left(\begin{matrix} 0\\0\\0\\\vdots\\1\end{matrix}\right).
+$$
+So the standard matrix of $A$ is given by 
+$$ A =\left(\begin{matrix} T(\vec{e}_1) & T(\vec{e}_2) & \cdots & T(\vec{e}_n)
+\end{matrix}\right).  $$
+}{% comments
+What size of matrix should $A$ be?
+}
+
+\content{
+\begin{example}
+    Consider the transformation $T:\R^3\rightarrow \R^3$ given by $T(\vec{x}) =
+    4\vec{x}$. Show that $T$ is a linear transformation, and find it's standard
+    matrix. 
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+To show that $T$ is a linear transformation, we only need to show two things:
+\begin{enumerate}
+\item $T(\vec{x}+ \vec{y}) = T(\vec{x}) + T(\vec{y})$ for all vectors
+$\vec{x},\vec{y}$.
+\item $T(a\vec{x}) = aT(\vec{x})$ for all vectors $\vec{x}$ and all scalars $a$.
+\end{enumerate}
+For the first of these, let $\vec{x},\vec{y}\in \R^3$. Then we have that 
+$$ T(\vec{x}+ \vec{y}) = 4(\vec{x}+ \vec{y}) = 4\vec{x}+4\vec{y} = T(\vec{x}) +
+T(\vec{y}). $$
+Now for the second:
+$$ T(a\vec{x}) = 4(a\vec{x}) = a(4\vec{x}) = aT(\vec{x}). $$
+So $T$ is a linear transformation.  To find it's standard matrix, we only need
+to find $T(\vec{e}_1)$, $T(\vec{e}_2)$, and $T(\vec{e}_3)$ where 
+$$ \vec{e}_1 = \left(\begin{matrix}1\\0\\0\end{matrix}\right),\quad \vec{e}_2 =
+\left(\begin{matrix} 0\\0\\1\end{matrix}\right),\quad
+\vec{e}_3 = \left(\begin{matrix}0\\0\\1\end{matrix}\right).$$
+Now notice that 
+$$ T(\vec{e}_1) = \left(\begin{matrix}4\\0\\0\end{matrix}\right)
+T(\vec{e}_2) = \left(\begin{matrix}0\\4\\0\end{matrix}\right),\quad
+T(\vec{e}_3) = \left(\begin{matrix}0\\0\\4\end{matrix}\right). $$
+So the standard matrix $A$ of the linear transformation $T$ is given by 
+$$ A = \left(\begin{matrix} 4 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 &
+4\end{matrix}\right), $$
+and we can write $T(\vec{x})$ as $T(\vec{x}) = A\vec{x}$.
+}{% comments
+}
+
+\content{
+\begin{example} Consider the transformation $T:\R^2\rightarrow \R^2$ which
+rotates the input counterclockwise around the origin by an angle of
+$\frac{\pi}{6}$. Is $T$ a linear transformation? What is it's standard matrix?
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+We can see geometrically that $T$ is a linear transformation. 
+
+Notice that 
+$$ T(\vec{e}_1) = \left(\begin{matrix} \cos\frac{\pi}{6} \\
+\sin\frac{\pi}{6}\end{matrix}\right), $$ 
+and 
+$$ T(\vec{e}_2) = \left(\begin{matrix} -\sin\frac{\pi}{6} \\
+\cos\frac{\pi}{6}\end{matrix}\right). $$ 
+So the standard matrix of $T$ is given by 
+$$ A = \left(\begin{matrix} \cos\frac{\pi}{6} & -\sin\frac{\pi}{6} \\ 
+    \sin\frac{\pi}{6} & \cos\frac{\pi}{6} \end{matrix}\right) = 
+    \left(\begin{matrix} \frac{\sqrt{3}}{2} & -\frac{1}{2} \\ \frac{1}{2} &
+    \frac{\sqrt{3}}{2}\end{matrix}\right). $$
+}{% comments
+}
+
+\content{
+\begin{example} Consider the transformation $T:\R^2\rightarrow \R^2$ which
+rotates the input counterclockwise around the origin by an angle of
+$\varphi$. Is $T$ a linear transformation? What is it's standard matrix?
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Just as in the last problem, we can see geometrically that $T$ is a linear
+transformation. Similarly, the standard matrix of $T$ is given by 
+$$ 
+A = \left(\begin{matrix} \cos\varphi & -\sin\varphi \\ \cos\varphi &
+\sin\varphi\end{matrix}\right). $$
+}{% comments
+}
+
+\content{
+\begin{example} Consider the linear transformation $T:\R^2\rightarrow \R^2$
+which takes a vector $\vec{x}$ and reflects it accross the line $y=-x$. Find the
+standard matrix of $T$.
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+To find the standard matrix, we only need to compute $T(\vec{e}_1)$ and
+$T(\vec{e}_2)$, where 
+$$ \vec{e}_1 = \left(\begin{matrix} 1\\0\end{matrix}\right) ,\quad
+\vec{e}_2 = \left(\begin{matrix} 0\\1\end{matrix}\right). $$
+Graphically, it is easy to see that 
+$$ T(\vec{e}_1) = \left(\begin{matrix}0\\-1\end{matrix}\right),\quad
+T(\vec{e}_1) = \left(\begin{matrix}-1\\0\end{matrix}\right). $$
+Thus the standard matrix of $T$ is given by 
+$$ A = \left(\begin{matrix}0 & -1 \\ -1 & 0 \end{matrix}\right).$$
+}{% comments
+}
+
+\content{
+\begin{definition} Let $T:\R^n\rightarrow \R^m$ be a linear transformation. We
+say that $T$ is \textbf{one-to-one} if whenever $T(\vec{x})=T(\vec{y})$, we have
+that $\vec{x}=\vec{y}$. We say that $T$ is \textbf{onto} if for every
+$\vec{b}\in\R^m$, the equation $T(\vec{x})=\vec{b}$ has a solution. 
+\end{definition}
+}{% presentation
+}{% no presentation
+}{% comments
+How can we tell a transformation is onto?\\
+
+How can we tell a transformation if one-to-one?
+}
+
+\content{
+\begin{theorem}\label{thm:one-to-one} A linear transformation $T:\R^n\rightarrow \R^m$ is one-to-one
+if and only if the equation $T(\vec{x}) = \vec{0}$ has only one solution,
+$\vec{x}=\vec{0}$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+This theorem tells us that in order to check if a linear transformation $T$ is
+one-to-one or not, all we need to do is take the standard matrix $A$ of $T$, and
+set up the equation $A\vec{x} = \vec{0}$. If this equation only has the trivial
+solution, $T$ is one-to-one. If this equation has more than one solution, $T$ is
+not one-to-one. 
+}{% comments
+}
+
+\content{
+\begin{theorem}\label{thm:onto} Let $T:\R^n\rightarrow \R^m$ be a linear transformation, and let
+$A$ be it's standard matrix. Then 
+\begin{enumerate}
+    \item $T$ is onto if and only the columns of $T$ span $\R^m$. 
+    \item $T$ is one-to-one if and only if the columns of $A$ are linearly
+    independent. 
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+This theorem gives us another method of determining if $T$ is one to one, and
+also tells us how to check if a linear transformation is onto.  To determine if
+$T$ is onto, we take an arbitrary vector $\vec{b}\in\R^m$ (from the codomain of
+$T$), and set up the equation $A\vec{x} = \vec{b}$. If this equation has a
+solution, with \textbf{no} conditions on the vector $\vec{b}$, then $T$ is onto.
+Otherwise, $T$ is not onto. 
+}{% comments
+}
+
+
+\content{
+\begin{example}
+Let $T:\R^2\rightarrow \R^3$ be the linear transformation 
+$$ T(x_1,x_2) = (3x_1+x_2,5x_1+7x_2, x_1+3x_2). $$
+Is $T$ one-to-one? Is $T$ onto?
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Let us use Theorem \ref{thm:one-to-one} to determine if $T$ is one-to-one or
+not. To do this, as noted above, we need to find the standard matrix of $T$. The
+standard matrix $A$ of $T$ is given by 
+$$ A = \left(\begin{matrix} 3 & 1 \\ 5 & 7 \\ 1 & 3 \end{matrix}\right). $$
+Then we set up the equation $A\vec{x} = \vec{0}$ and determine if the zero
+vector is the only solution or not. Let's put a pin in this process for a
+moment. 
+
+To determine if $T$ is onto, by Theorem \ref{thm:onto} we need only check that
+the columns of $A$ span $\R^3$. To do this, we need to pick an
+\textbf{arbitrary} vector in $\R^3$, say $\vec{b}$, and determine if the
+equation $A\vec{x} = \vec{b}$ has a solution. So let 
+$$ \vec{b} = \left(\begin{matrix}b_1\\b_2\\b_3\end{matrix}\right).$$
+Then the augmented matrix of the system $A\vec{x} = \vec{b}$ is 
+\begin{equation}\label{eqn:one} \left(\begin{matrix}3 & 1 & b_1 \\ 5 & 7 & b_2 \\ 1 & 3 & b_3
+\end{matrix}\right).
+\end{equation}
+
+Let's go back to the pinned portion of this example, the augmented matrix of the
+system $A\vec{x} = \vec{0}$ is given by 
+\begin{equation}\label{eqn:two} \left(\begin{matrix}3 & 1 & 0 \\ 5 & 7 & 0 \\ 1 & 3 & 0 
+\end{matrix}\right).
+\end{equation}
+We need to row reduce both matrices in (\ref{eqn:one}) and (\ref{eqn:two}). we
+can actually do this at the same time, by writting \textbf{both} augmented
+columns with $A$ at the same time, like so.
+$$ \left(\begin{matrix}3 & 1 & 0 & b_1 \\ 
+    5 & 7 & 0 & b_2 \\
+    1 & 3 & 0 & b_3 \end{matrix}\right). $$
+Now column 3 contains information from (\ref{eqn:one}), and column 4 contains
+information from (\ref{eqn:two}).
+If we row reduce this matrix, we obtain 
+$$ \left(\begin{matrix} 1 & 3 & 0 & b_3 \\
+    0 & -8 & 0 & b_2-5b_3 \\
+    0 & 0 & 0 & b_1-b_2+2b_3 \end{matrix}\right).
+$$
+Let's just look at columns 1,2, and 3. These were the columns from the equation
+$A\vec{x}=\vec{0}$. Row 2 tells us that $x_2=0$, and then row 1 shows that
+$x_1=0$. Thus we see that the only solution to the equation $A\vec{x} = \vec{0}$
+is the trivial solution, so by Theorem \ref{thm:one-to-one}, $T$ is one-to-one.
+
+Now let's consider columns 1,2, and 4. These were the columns from the equation
+$A\vec{x} = \vec{b}$. the third row tells us that we must have 
+\begin{equation}\label{eqn:condition} b_1-b_2+2b_3 = 0. 
+\end{equation}
+Notice that to see if the columns of $A$ spanned $\R^3$, what we wanted was to
+be able to pick \textbf{any} vector 
+$$\vec{b} = \left(\begin{matrix}b_1\\b_2\\b_3\end{matrix}\right)$$
+and to be able to find a solution to the equation $A\vec{x} = \vec{b}$. But
+(\ref{eqn:condition}) tells us that in order for $A\vec{x} = \vec{b}$ to have a
+solution, $b_1-b_2+2b_3 = 0$ must be true, which restricts our choice of the
+vector $\vec{b}$, thus $T$ cannot be onto. 
+}{% comments
+}

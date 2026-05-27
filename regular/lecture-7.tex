@@ -1,0 +1,139 @@
+\subsection{Linear Transformations}
+
+\content{Recall the properties of multiplication of a matrix and a vector:
+\begin{theorem} If $A$ is an $n\times m$ matrix, $\vec{x},\vec{y}\in\R^m$, and $c$ is a
+scalar, then
+\begin{enumerate}
+\item $A(\vec{x}+\vec{y}) = A\vec{x} +A\vec{y}$
+\item $A(c\vec{x}) = c(A\vec{x})$
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} A transformation $T$ is \textbf{linear} if for any $u$ and $v$ in the domain 
+of $T$, and any scalar $a$, we have 
+\begin{enumerate}
+\item $T(u+v) = T(u) + T(v)$.
+\item $T(au) = aT(u)$.
+\end{enumerate}
+\end{definition}
+}{% presentation
+\vspace{.5in}
+}{% nopresentation
+These linear transformations will often take in vectors, and spit out other vectors (potentially of different size). For example, 
+consider the linear transformation $T$ defined by 
+\begin{equation*}
+T\left(\begin{matrix} x_1\\ x_2\end{matrix}\right) = x_1 + x_2.
+\end{equation*}
+Since $T$ takes in a vector in $\R^2$ and returns a vector (really just a scalar) in $\R^1$, we can write $T:\R^2\rightarrow \R^1$ to 
+mean that the domain of $T$ is $\R^2$ and the codomain (where $T$ sends things from the domain) is $\R^1$.
+}{% comments
+Linear transformations preserve addition and scalar mutliplication. \\
+
+Make a note on the function notation $T:\R^n\rightarrow \R^m$ after this definition.
+}
+
+\content{
+\begin{theorem} If $T: \R^n\rightarrow \R^m $ is a linear transformation, then 
+$T(\vec{0}) = \vec{0}$.
+\end{theorem}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+\begin{proof}
+We want to show that $T$ (which is a function that takes in a vector in $\R^n$, and spits out 
+a vector in $\R^m$) sends the zero vector $\vec{0}$ from $\R^n$ to the zero vector in $\R^m$. 
+Notice that if $\vec{v}\in\R^n$, then we can write the zero vector as 
+$$ \vec{0} = 0\vec{v}, $$
+where the zero on the right hand side of the equation is the scalar zero, not a vector. Then 
+$$ T(\vec{0}) = T(0\vec{v}) = 0T(\vec{v}) = \vec{0}.$$
+The zero can be moved from inside $T$, to the outside, by property 2 in the definition of linear transformations 
+above, since it is a scalar. On the last step, notice that even though we don't know the value of $T(\vec{v})$, 
+since this vector is multiplied by the scalar zero, the result is the zero vector in $\R^m$.
+\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example}
+Consider the transformation $T:\R^3\rightarrow \R^4$ given by $T(\vec{x}) = A\vec{x}$, where
+$$ A = \left(\begin{matrix} 1 & 0 & 0 \\
+        2 & -1 & 1 \\
+        0 & 1 & 0 \\
+        0 & 0 & -3
+        \end{matrix}\right). $$
+Let 
+$$ \vec{x} = \left(\begin{matrix} 1 \\ 0 \\ 1\end{matrix}\right). $$
+\begin{enumerate}
+    \item Compute $T(\vec{x})$.
+    \item Determine if $\vec{b} = \left(\begin{matrix} 0 \\ 1 \\ -1 \\ 0 \end{matrix}\right)$ lies in 
+    the range of $T$. 
+\end{enumerate}
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+
+\begin{enumerate}
+\item We have that 
+\begin{equation*}
+T(\vec{x}) = A\vec{x} = \left(\begin{matrix} 1 & 0 & 0 \\ 
+        2 & -1 & 1 \\ 
+        0 & 1 & 0 \\
+        0 & 0 & -3 \end{matrix}\right)\left(\begin{matrix} 1\\0\\1\end{matrix}\right) = 
+        \left(\begin{matrix} 1\\3\\0\\-3\end{matrix}\right).
+\end{equation*}
+\end{enumerate}
+}{% comments
+}
+
+\content{
+\begin{example} Describe (in words) the linear transformation $T:\R^2\rightarrow \R^2$ defined by 
+$T(\vec{x}) = A\vec{x}$, where 
+$$ A  = \left(\begin{matrix} 1 & -1 \\ 0 & 1 \end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+}{% comments
+}
+
+\subsection{The Matrix of a Linear Transformation}
+
+\content{
+\begin{example}
+Suppose that $T:\R^3\rightarrow \R^2$ is a linear tranformation such that if 
+$$ \vec{e}_1 = \left(\begin{matrix} 1\\0\\0\end{matrix}\right), \quad 
+\vec{e}_2 = \left(\begin{matrix} 0\\1\\0\end{matrix}\right),\quad
+\vec{e}_3 = \left(\begin{matrix} 0\\0\\1\end{matrix}\right),$$
+and 
+$$ T\vec{e}_1) = \left(\begin{matrix} 2\\-1\\3\end{matrix}\right), \quad 
+T\vec{e}_2 )= \left(\begin{matrix} 0\\3\\-9\end{matrix}\right),\quad
+T(\vec{e}_3) = \left(\begin{matrix} 3\\7\\1\end{matrix}\right),$$
+Find a formula for $T$.
+\end{example} 
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+}{% comments
+Expand an arbitrary vector into it's components in the standard basis, then 
+apply $T$. Notice that this can be written as a matrix equation. 
+}
+
+
+\content{
+\begin{theorem} If $T:\R^n\rightarrow \R^m$ is a linear transformation, then there exists a
+matrix $A$ such that $T(\vec{x}) = A\vec{x}$. The columns of $A$ are given by $T(\vec{e}_j)$, where
+$\vec{e}_j$ has a 1 in entry $j$, and zeros elsewhere. 
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+

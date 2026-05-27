@@ -1,0 +1,271 @@
+% Lecture 5 - Sections 2.2 and 2.3
+
+\subsection{Invertible Matrices}
+
+\content{
+\begin{definition} A square matrix $A$ is said to be \textbf{invertible} if there is a matrix $C$ such 
+that 
+$$ AC=CA=I_n$$
+where $A$ is an $n\times n$ matrix. Such a matrix $C$ is unique and denoted $A^{-1}$. If $A$ is a matrix 
+that is not invertible, then we call $A$ a \textbf{singular matrix}, and an invertible matrix is called a 
+\textbf{nonsingular matrix}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+We don't usually write $\frac{1}{A}$ for $A^{-1}$
+}
+
+
+\content{
+\begin{example} If $A=\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, then $A^{-1}=\begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		To check this, we need only compute $AA^{-1}$ and $A^{-1}A$. This gives 
+		$$ AA^{-1} = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix}1 & -1 \\-1 & 2 \end{pmatrix} = \begin{pmatrix} 1 &0 \\ 0 & 1 \end{pmatrix}$$
+		and 
+		$$ A^{-1}A = \begin{pmatrix}1 & -1 \\-1 & 2 \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}= \begin{pmatrix} 1 &0 \\ 0 & 1 \end{pmatrix}.$$
+}{% comments
+}
+
+\content{
+\begin{theorem}\label{thm:det-2-2} Let 
+$$ A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, $$
+then $A$ is invertible if and only if $ad-bc\neq 0$, and $A^{-1}$ is given by 
+$$ A^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}. $$
+\end{theorem}
+Note: $ad-bc$ is called the \textbf{determinant} of the matrix $A$.
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		We denote the determinant of $A$ by $\det(A)$.
+}{% comments
+Upon setting up the equation 
+$$ A\left(\begin{matrix} x_1 & x_3 \\ x_2 & x_4 \end{matrix}\right) = I_2. $$
+Can consider each column separately, and arrive at the condition shown 
+in the theorem. We get (if $a\neq 0$)
+$$ \left(\begin{matrix} a & b & 1 \\ c & d & 0 \end{matrix}\right) \sim 
+    \left(\begin{matrix} a & b & 1 \\ 0 & ad-bc & -c \end{matrix}\right) $$
+and 
+$$ \left(\begin{matrix} a & b & 0 \\ c & d & 1 \end{matrix}\right) \sim 
+    \left(\begin{matrix} a & b & 0 \\ 0 & ad-bc & a \end{matrix}\right) $$
+Now depending on if $c=0$ or not, we obtain some cases, and in either case we 
+have to have $ad-bc=0$.
+}
+
+\content{
+\begin{example} Find the inverse matrix of 
+$A=\begin{pmatrix} 3 & 1 \\ -2 & 2 \end{pmatrix}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		Note that $\det(A)=6-(-2) = 8\neq 0$, so by the previous theorem, we have $A$
+        is ivertible, and 
+		$$ A^{-1} = \frac{1}{8}\begin{pmatrix} 2 & -1 \\ 2 & 3\end{pmatrix} = \begin{pmatrix} \frac{1}{4} & -\frac{1}{8} \\ \frac{1}{4} & \frac{3}{8}\end{pmatrix}.$$
+
+        At this point, one might be tempted to simply multiply $A^{-1}$ by $8$
+        to clear the fractions that are present in $A^{-1}$. Doing so actually
+        gives a matrix that is \textbf{not} the inverse of $A$. Remember that
+        $A^{-1}$ is \textbf{unique} (when it exists), so it is the only matrix
+        with the properties of an inverse. 
+}{% comments
+$$ A^{-1} = \frac{1}{8}\begin{pmatrix} 2 & -1 \\ 2 & 3\end{pmatrix} = 
+    \begin{pmatrix} \frac{1}{4} & -\frac{1}{8} \\ \frac{1}{4} & \frac{3}{8}\end{pmatrix}$$
+}
+
+\content{
+\begin{theorem} If $A$ is an invertible matrix, and if $\vec{b}$ is in $\R^n$, then the matrix equation 
+$ A\vec{x} = \vec{b}$ has a unique solution.
+\end{theorem}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% no presentation
+		\begin{proof} Let $\vec{x} = A^{-1}\vec{b}$, then we have that 
+				$$ A\vec{x} = A(A^{-1}\vec{b}) = (AA^{-1})\vec{b} = I_n\vec{b} = \vec{b}, $$
+		so $\vec{x}$ is a solution to $A\vec{x}=\vec{b}$. We will now prove that the solution is unique. Let $\vec{y}$ be such that $A\vec{y}=\vec{b}$.  Then, 
+		multiplying both sides of this equation on the left by $A^{-1}$, we have that 
+		$$ A^{-1}(A\vec{y}) = A^{-1}\vec{b} = \vec{x}. $$
+		But the left hand side of this equation gives $\vec{y}$, so $\vec{y} = \vec{x}$.  Thus $\vec{x}$ is the unique solution.
+		\end{proof}
+}{% comments
+Two things to show here, the vector $A^{-1}b$ \textit{is} a solution, and 
+that the solution is unique. 
+}
+
+\content{
+\begin{theorem} If $A$ and $B$ are both $n\times n$ matrices, and $A$ and $B$ are both invertible, then 
+\begin{enumerate}
+\item $A^{-1}$ is invertible, and $(A^{-1})^{-1} = A$.
+\item $AB$ is invertible, and $(AB)^{-1} = B^{-1}A^{-1}$.
+\item $A^T$ is invertible, and $(A^T)^{-1} = (A^{-1})^T$.
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\subsubsection{Elementary Matrices}
+
+\content{
+\begin{definition} An \textbf{elementary matrix} is a matrix that is the result of performing a single 
+elementary row operation on the identity matrix.
+\end{definition}
+}{% presentation
+}{% nopresentation
+For example, take the $2\times 2$ identity and apply the row operation
+$2R_1+ R_2 \rightarrow R_2$. This gives us the matrix 
+$$
+\left(\begin{matrix} 1 & 0 \\ 0 & 1 \end{matrix}\right) \longrightarrow 
+\left(\begin{matrix} 1 & 0 \\ 2 & 1 \end{matrix}\right).
+$$
+This is an example of an elementary matrix. Another can be obtained by taking
+the $4\times 4$ identity and performing the elementary row operation 
+$\frac{1}{4}R_3 \rightarrow R_3$, this gives us 
+$$ 
+\left(\begin{matrix} 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & \frac{1}{4} & 0
+\\ 0 & 0 & 0 & 1 \end{matrix}\right).
+$$
+}{% comments
+}
+
+
+\content{
+\begin{example} Let $A = \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$, and let 
+$E=\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$. Find $EA$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+Using the definition of matrix multiplication, we have that 
+$$ EA =\begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix} \begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}= \begin{pmatrix} 2 & 1 \\ 4 & 5 \end{pmatrix}. $$
+Notice that $E$ is the elementary matrix corresponding to the elementary row operation of $2R_1+R_2\rightarrow R_2$, and the matrix $EA$ is the result of 
+performing this same elementary row operation on the matrix $A$.  Thus multiplying on the left by an elementary matrix gives the result of performing that 
+row operation on the matrix $A$. 
+
+Also note that since each of the elementary row operations are reversible, that
+each elementary matrix is nonsingular. This means that for each elementary
+matrix, we can find it's inverse.  To do this, we simply need to know how to
+undo the elementary row operations.  Let's look at an example. Take $E$ from the
+previous computation, and recall that the elementary matrix $E$ corresponds to
+the elementary row operation $2R_1+R_2\rightarrow R_2$. If we wish to undo this
+row operation, we simply \textit{subtract} $2R_1$ from $R_2$, that is, we take 
+$ -2R_1+R_2\rightarrow R_2$. The corresponding elementary matrix is given by 
+$$ 
+\left(\begin{matrix} 1 & 0 \\ -2 & 1 \end{matrix}\right), 
+$$
+and you can check that this is the inverse of $E$. So inverting an elementary
+matrix amounts to finding an inverse elementary row operation. 
+}{% comments
+Notice that the result is precisely what we get when performing 
+the row operation that corresponds to $E$ on $A$.
+}
+
+\content{
+\begin{example} Let $E = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 2 & 1 \end{pmatrix}$, find $E^{-1}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		Since $E$ is the elementary matrix corresponding to the row operation $2R_2+R_3\rightarrow R_3$, we have that the inverse row operation (the row operation that would 
+		undo that row operation) is $-2R_2+R_3\rightarrow R_3$. Thus $E^{-1}$ is given by 
+		$$ E^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -2 & 1 \end{pmatrix}. $$
+}{% comments
+}
+
+\content{
+\begin{theorem} If $A$ is an $n\times n$ matrix, then $A$ is invertible if and only if $A$ if row 
+equivalent to $I_n$. In this case, any sequence of elementary row operations transforming $A$ into $I_n$ 
+also transforms $I_n$ into $A^{-1}$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+We have seen that performing elemenary row operations on a matrix $A$ is the
+same as mutliplying on the left by an elementary matrix. So let us suppose that
+a given square matrix $A$ can be reduced to the identity matrix $I_n$, so let's
+pretend that we are row reducing the matrix $A$. We start by writing 
+$$ A. $$
+We then perform our first elementary row operation on $A$, which has a
+corresponding elementary matrix, call it $E_1$. The result of this operation is 
+$$ E_1A. $$
+We can then perform the second elementary row operation, whose elementary matrix
+is $E_2$ on $E_1A$ and we obtain 
+$$ E_2E_1A.$$
+Continuing in this way, we have a sequence of row operations which when applied
+to $A$, give us the identity matrix. 
+$$ E_rE_{r-1} \cdots E_2E_1A = I_n. $$
+This looks a bit like our definition of an inverse matrix, in fact, if we take
+the matrix $B = E_rE_{r-1}\cdots E_2E_1I_n$, then $BA=I_n$ by the equation
+above. Thus this theorem tells us how to find the inverse of a matrix when it
+exists: keep track of the elementary row operations that we used to row reduce
+$A$, and apply those same row operations to the identity matrix. The easiest way
+to do this is to take $A$ and augment it with the entire identity matrix, then
+row reduce.  Let's see an example. 
+}{% comments
+}
+
+
+\content{
+\begin{example} Find the inverse of $A=\begin{pmatrix}1&2&1\\0&2&1\\1&-1&-2\end{pmatrix}$, if it exists.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+By previous discussion, we simply augment $A$ with the identity and row reduce.
+So, row reducing the following matrix
+$$ \begin{pmatrix} 1 & 2 & 1 & 1 & 0 & 0 \\ 0 & 2 & 1 & 0 & 1 & 0 \\ 1 & -1 & -2 & 0 & 0 & 1 \end{pmatrix}, $$
+we get
+$$ \begin{pmatrix} 1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & -\frac{1}{3} & 1 & \frac{1}{3} \\ 0 & 0 & 1 & \frac{2}{3} & -1 & -\frac{2}{3}\end{pmatrix}. $$
+Thus 
+$$ A^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ -\frac{1}{3} & 1 & \frac{1}{3} \\ \frac{2}{3} & -1 & -\frac{2}{3}\end{pmatrix}. $$
+}{% comments
+The inverse should be 
+$$ A^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ -\frac{1}{3} & 1 & \frac{1}{3} \\ \frac{2}{3} & -1 & -\frac{2}{3}\end{pmatrix}. $$
+}
+
+\subsubsection{Properties of Invertible Matrices}
+
+\content{
+\begin{theorem} If $A$ is an $n\times n$ matrix, then the following are equivalent
+\begin{enumerate}
+\item $A$ is an invertible matrix
+\item $A$ is row equivalent to the $n\times n$ identity
+\item $A$ has $n$ pivot columns
+\item The equation $A\vec{x}=0$ has only the trivial solution
+\item The equation $A\vec{x}=\vec{b}$ has at least one solution for each $\vec{b}$ in $\R^n$
+\item The columns of $A$ span $\R^n$ 
+\item There is an $n\times n$ matrix $C$ such that $AC=I$
+\item There is an $n\times n$ matrix $D$ such that $DA=I$
+\item $A^T$ is invertible
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Determine if the matrix $A=\begin{pmatrix}1&0&-2\\3 & 1 & -2\\-5 & -1&9\end{pmatrix}$ is invertible.
+\end{example}
+
+}{% presentation
+}{% nopresentation
+By the preceding theorem, we can determine if $A$ is invertible if $A$ has 3 pivot columns, so let us compute the echelon form of $A$, we have 
+$$ A =\begin{pmatrix} = 1 & 0 & -2 \\ 3 & 1 & -2 \\ -5 & -1 & 9\end{pmatrix} \sim \begin{pmatrix} 1 & 0 & -2 \\ 0 & 1 & 4 \\ 0 & 0 & 3\end{pmatrix}. $$
+(Here $\sim$ means row equivalent) So as there are 3 pivot columns, $A$ is invertible, by the previous theorem.
+}{% comments
+}
+
+

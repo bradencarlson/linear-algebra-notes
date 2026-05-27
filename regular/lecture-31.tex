@@ -1,0 +1,143 @@
+% Lecture 22 - Section 6.5 and some of 6.6
+
+\subsection{Least-Squares Problems}
+
+\content{
+\begin{definition} If $A$ is an $m\times n$ matrix and $\vec{b}\in\R^m$, a \textbf{least-squares solution} of $A\vec{x}=\vec{b}$ is an $\hat{x}$ in $\R^n$ 
+such that 
+$$ ||\vec{b}-A\hat{x}||\leq ||\vec{b}-A\vec{x}|| $$
+for all $\vec{x}\in \R^n$.
+\end{definition}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+}{% comments
+}
+\subsubsection{Solution to the General Least-Squares Problem}
+
+\content{
+\begin{theorem} The set of least-squares solutions of $A\vec{x}=\vec{b}$ coincides with the nonempty set of solutions of the normal equations $A^TA\vec{x}=A^T\vec{b}$.
+\end{theorem}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+Let $\hat{b} = \text{proj}_{\text{Col}\,A}\vec{b}$. This equation is consistent, so there exists some $\hat{x}\in \R^n$ such that 
+$$ A\hat{x} = \hat{b}. $$
+Since $\hat{b}$ is the orthogonal projection of $\vec{b}$ onto $\text{Col}\,A$, we have that the vector $\vec{b}-\hat{b}\in (\text{Col}\,A)^\perp$. Recall that 
+$(\text{Col}\,A)^\perp = \text{Nul}\,A^T$, so we have that $\vec{b}-\hat{b} = \vec{b}-A\hat{x}\in \text{Nul}\,A^T$, so 
+$$ A^T (\vec{b}-A\hat{x}) = \vec{0}. $$
+This can be written as 
+$$(A^TA)\hat{x} = A^T\vec{b}. $$
+What these calculations show is that if $\hat{x}$ is a solution to the least-squares problem $A\vec{x}=\vec{b}$, then $\hat{x}$ is a solution to the equation 
+$$ (A^TA)\hat{x} = A^T\vec{b} . $$
+This equation is called the \textbf{normal equation}
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $A$ be an $m\times n$ matrix. The following statements are logically equivalent. 
+\begin{enumerate}
+\item The equation $A\vec{x}=\vec{b}$ has a unique least-squares solution for each $\vec{b}\in \R^m$.
+\item The columns of $A$ are linearly independent.
+\item The matrix $A^TA$ is invertible.
+\end{enumerate}
+When any (and thus all) of these statements are true, the unique least-squares solution $\hat{x}$ is given by 
+$$ \hat{x} = (A^TA)^{-1}A^T\vec{b} $$
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+
+\content{
+\begin{definition} Given $A$ and $\vec{b}$ as in the previous theorem, we call the distance $||\vec{b}-A\hat{x}||$ the \textbf{least-squares error} of this approximation. 
+\end{definition}
+
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Find the line of best find (least-squares line) for the data 
+$$ \{(2,1),(5,2),(7,3),(8,3)\} $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+The ideal situation here would be that these four points all lie on the same
+line, say $y=mx+b$ for some $m,b\in \R$. If this was the case, then if we plug
+in each of the four pairs of values above, we obtain a linear equation:
+\begin{align*}
+2m+b &= 1 \\
+5m+b &= 2 \\
+7m+b &= 3\\
+8m+b &= 3
+\end{align*}
+This can be written as 
+$$ \left(\begin{matrix} 
+2 & 1 \\ 5 & 1 \\ 7 & 1 \\ 8 & 1 \end{matrix}\right)\left(\begin{matrix} 
+m\\b\end{matrix}\right) = \left(\begin{matrix} 
+1\\2\\3\\3\end{matrix}\right). $$
+Since these points do not lie on a single line, this linear system has no
+solution, what we want is the closest thing possible to a solution: a
+least-squares solution.  So if
+$$ A = \left(\begin{matrix} 
+2 & 1 \\ 5 & 1 \\ 7 & 1 \\ 8 & 1 \end{matrix}\right),\quad 
+\vec{b} = \left(\begin{matrix} 1\\2\\3\\3\end{matrix}\right), $$
+we can set up the normal equation $A^TA\vec{x} = A^T\vec{b}$.
+Multiplying each side of the equation above by $A^T$ gives us 
+$$ \left(\begin{matrix} 142 & 22 \\ 22 & 4 \end{matrix}\right)
+\left(\begin{matrix} m\\b\end{matrix}\right) = 
+\left(\begin{matrix} 57 \\ 9\end{matrix}\right). $$
+Solving this system gives us that 
+$$ m = \frac{5}{14} \,\quad b=\frac{2}{7}. $$
+So the line of best fit for this data is 
+$$ y = \frac{5}{14}x + \frac{2}{7}. $$
+}{% comments
+$$ 0.357x+0.286. $$
+}
+
+
+
+\content{
+\begin{example} Find an exponential function to model the following data
+$$ \{(-2,1/4),(1,1),(2,5)\} $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+We wish to find a function 
+$$ y = ae^{bx} $$
+which models the data above, but simply plugging in the data in this example
+does not give us a linear system like it did in the previous example, so we must
+modify our function first.  Let us take the natural logarithm of both sides of
+this equation:
+$$ \ln(y) = \ln(a) + bx . $$
+This will provide us with a linear system, so just as before, we plug in all of
+our points to obtain a matrix equation:
+\begin{align*}
+\ln(a) +b(-2) &= \ln\left(\frac{1}{4}\right) \\
+\ln(a) +b(1) &= \ln(1) \\
+\ln(a)+b(2) &= \ln(5)
+\end{align*}
+This can be written as 
+$$
+\left(\begin{matrix} 
+1 & -2 \\ 1 & 1 \\ 1 & 2 
+\end{matrix}\right)\left(\begin{matrix} \ln(a)\\b\end{matrix}\right) =
+\left(\begin{matrix} \ln\left(\frac{1}{4}\right) \\ 0\\
+\ln(5)\end{matrix}\right). $$
+Since this has no solution, we mutliply both sides by the transpose of the
+coefficient matrix to find the normal equation:
+$$ \left(\begin{matrix} 
+3 & 1 \\ 1 & 9 
+\end{matrix}\right)\left(\begin{matrix} \ln(a)\\b\end{matrix}\right) =
+\left(\begin{matrix} \ln(5/4) \\ 2\ln(20)\end{matrix}\right). $$
+}{% comments
+$$0.203 e^{1.6013 x}$$.
+}
+
+

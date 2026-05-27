@@ -1,0 +1,138 @@
+% Lecture 17 - Section 5.4
+
+\subsection{Eigenvectors and Linear Transformations}
+
+\content{
+\begin{definition} Let $V$ be a vector space, and let $T:V\rightarrow V$ be a linear transformation. 
+An \textbf{eigenvalue} of $T$ is a scalar $\lambda$ such that there exists some nonzero $\vec{x}\in V$ with 
+$T(\vec{x}=\lambda \vec{x}$. Such an $\vec{x}$ is called an \textbf{eigenvector} corresponding to $lambda$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+Recall that, given a linear transformation $T:V\rightarrow W$, where $V$ is a $n$-dimensional vector space 
+and $W$ is an $m$-dimensional vector space, that we defined the matrix of the linear transformation $T$ 
+with respect to bases $B$ for $V$ and $C$ for $W$ by 
+$$ \mathcal{M}(T,B,C) = \begin{pmatrix} [T(\vec{b}_1)]_C & [T(\vec{b}_2)]_C & \cdots & [T(\vec{b}_n)]_C \end{pmatrix}, $$
+where 
+$$ B=\{\vec{b}_1,\vec{b}_2,\dots,\vec{b}_n\}, \quad C=\{\vec{c}_1,\vec{c}_2,\dots,\vec{c}_m\}. $$
+This matrix has the property that 
+$$ [T(\vec{v})]_C = \mathcal{M}(T,B,C)[\vec{v}]_B $$
+for each vector $\vec{v}\in V$.
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Consider the linear transformation $T: \mathbb{P}_2\rightarrow \R^3$ given by 
+$$ T(\vec{p}(t)) = \begin{pmatrix} \vec{p}(-1)\\\vec{p}(0) \\\vec{p}(1)\end{pmatrix} $$
+and let $B = \{1,t,t^2\}$ be a basis for $\mathbb{P}_2$ and let $C$ be the standard basis on $\R^3$. Find 
+$\mathcal{M}(T,B,C)$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Since 
+$$ T(1) = \begin{pmatrix} 1\\1\\1\end{pmatrix},\quad T(t) = \begin{pmatrix} -1\\0\\1\end{pmatrix},\quad T(t^2) =\begin{pmatrix} 1\\0\\1\end{pmatrix} $$
+		we have that 
+		$$ \mathcal{M}(T,B,C) = \begin{pmatrix} 1 & -1 & 1 \\ 1 & 0 & 0 \\ 1 & 1 & 1 \end{pmatrix} $$
+}{% comments
+}
+
+\content{
+\begin{theorem} If $T:V\rightarrow V$ is a linear transformation, and $V$ is a finite dimensional vector 
+space with basis $B$, then $\lambda$ is an eigenvalue of $T$ if and only if $\lambda$ is an eigenvalue 
+of $\mathcal{M}(T,B,B)=\mathcal{M}(T,B)$.
+\end{theorem}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		\begin{proof} Let $\lambda$ be an eigenvalue of $T$. Then there exists some nonzero vector $\vec{v}\in V$ such that 
+				$ T(\vec{v}) = \lambda \vec{v}$. Since the coordinate map $\vec{v}\mapsto [\vec{v}]_B$ is linear, we 
+				have that $[\lambda \vec{v}]_B = \lambda [\vec{v}]_B$. We also have by definition 
+				$$ [T(\vec{v})_B = \mathcal{M}(T,B) [\vec{v}]_B $$
+				Now, since $T(\vec{v}) = \lambda \vec{v}$, we must have $\mathcal{M}(T,B)[\vec{v}]_B = \lambda [\vec{v}]_B$, and 
+				since $[\vec{v}]_B\neq 0$, $\lambda$ is an eigenvalue of $\mathcal{M}(T,B)$. The reverse direction is just as straightforward.
+		\end{proof}
+}{% comments
+}
+
+\subsubsection{Approximation of Eigenvalues: Power Method}
+
+\content{
+Before we can describe the power method, we need a notion of the ``size'' of a vector. With this in 
+mind we make the following definition.
+
+\begin{definition} Given a vector $\vec{x}\in\R^n$, we define the $l^\infty$ (read ``ell infinity'') norm of $\vec{x}$, 
+denoted $||\vec{x}||_\infty$, by 
+		$$ ||\vec{x}||_\infty = \text{max}\,\{|x_1|,|x_2|,\dots,|x_n|\}$$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+We will not explore this norm further in this course, but will encounter other norms later on in (\ref{section:inner-product-spaces}).\\
+
+The \textbf{Power Method} is an iterative method that is used to approximate the largest (in magnitude) 
+eigenvalue of a matrix. For this method, we assume that an $n\times n$ matrix $A$ with complex entries has $n$ distinct 
+eigenvalues, and that the eigenvalues $\lambda_1,\lambda_2,\dots,\lambda_n$ of $A$ are such 
+that 
+$$ |\lambda_1|>|\lambda_2|> |\lambda_3|> \cdots> |\lambda_n|\geq 0. $$
+
+Let $\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ be a set of linearly independent eigenvectors of $A$, which is 
+guaranteed since $A$ has $n$ distinct eigenvalues. 
+Then, let $\vec{x}_0\in \C^n$. It can be shown that for almost all\footnote{} choices of $\vec{x}_0$ that 
+the sequence defined by 
+
+$$ \vec{x}_{k+1} = \frac{A\vec{x}_k}{||\vec{x}_k||_\infty} \qquad\text{for all $k$.} $$ 
+
+converges to an eigenvector corresponding to $\lambda_1$.
+
+
+
+\begin{center}
+\begin{minipage}{0.5\textwidth}
+		Fix some nonzero $\vec{x}$\\
+		Set $x_0 = ||\vec{x}||_\infty$\\
+		Loop:\\
+		\hspace*{3em}Set $\vec{y}=A\vec{x}$\\
+		\hspace*{3em}Set $\mu = ||\vec{y}||_\infty$\\
+		\hspace*{3em}If $\mu=0$, then exit\\
+		\hspace*{3em}Set $\vec{x} = \vec{y}/\mu$.\\
+		Return $\mu$
+\end{minipage}
+
+\end{center}
+As an illustration of what is happening here:
+
+\begin{center}
+		\begin{tabular}{|l|c|c|r|}
+				\hline
+				Step Number & $\vec{x_i}$ & $\vec{y_i} = A\vec{x}$ & $\mu$ \\
+				\hline 
+				1 & $\vec{x}_1=\begin{pmatrix} 1\\-1\\2\end{pmatrix}$ & $\vec{y}_1=A\vec{x}_1=\begin{pmatrix} 5\\12\\3\end{pmatrix}$ & $\frac{12}{2} = 6$ \\
+				\hline
+				2 & $\vec{x}_2=\begin{pmatrix} 5\\12\\3\end{pmatrix}$ & $\vec{y}_2=A\vec{x_2}=\begin{pmatrix} 38 \\93\\42\end{pmatrix}$& $\frac{93}{12}=7.75$ \\
+				\hline
+				3 & $\vec{x}_3=\begin{pmatrix} 38\\93\\42\end{pmatrix}$ & $\vec{y}_3=A\vec{x_3}=\begin{pmatrix}350\\810\\342 \end{pmatrix}$& $\frac{810}{93}=8.709$ \\
+				\hline
+				4 & $\vec{x}_4=\begin{pmatrix} 350\\810\\342\end{pmatrix}$ & $\vec{y}_4=A\vec{x_4}=\begin{pmatrix}2996\\7050\\3012 \end{pmatrix}$& $\frac{7050}{810}=8.704$ \\
+				\hline
+				$\vdots$ & $\vdots$ & $\vdots $ & $\vdots$ \\
+				\hline
+		\end{tabular}
+
+		
+\end{center}
+}{% presentation
+}{% nopresentation
+}{% comments
+}

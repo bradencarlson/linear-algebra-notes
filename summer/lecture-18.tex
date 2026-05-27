@@ -1,0 +1,196 @@
+% Lecture 18 - Section 6.7
+
+\subsection{Inner Product Spaces}\label{section:inner-product-spaces}
+
+\content{
+\begin{definition} An \textbf{Inner Product} on a vector space $V$ is a function that assigns a scalar to every pair of vectors in $V$.
+The image under this map of two vectors $\vec{v}$ and $\vec{u}$ is denoted $\left<\vec{v},\vec{u}\right>$, and the map must have the 
+following properties:
+\begin{enumerate}
+\item $\left<\vec{v},\vec{u}\right> = \left<\vec{u},\vec{v}\right>$ for all $\vec{v},\vec{u}\in V$.
+\item $\left<\vec{v}+\vec{u},\vec{w}\right> = \left<\vec{v},\vec{w}\right>+\left<\vec{u},\vec{w}\right>$ for all $\vec{v},\vec{u},\vec{w}\in V$.
+\item $\left<c\vec{v},\vec{u}\right> = c\left<\vec{v},\vec{u}\right>$ for all $\vec{v},\vec{u}\in V$ and all scalars $c$.
+\item $\left<\vec{v},\vec{v}\right> \geq 0$ for all $\vec{v}\in V$, where equality holds if and only if $\vec{v}=0$.
+\end{enumerate}
+We shall often say ``Let $V$ be an inner product space", by this we mean that $V$ is a vector space, and that $\langle \vec{u},\vec{v}\rangle$ 
+is an inner product on $V$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $V$ is an inner product space, and $\vec{u},\vec{v},\vec{w}\in V$, then $\langle \vec{u},\vec{v}+\vec{w}\rangle$.
+\end{theorem}
+
+}{% presentation
+}{% nopresentation
+		\begin{proof}
+				We compute 
+				\begin{align*}
+						\langle \vec{u},\vec{v}+\vec{w}\rangle &= \langle \vec{v}+\vec{w},\vec{u}\rangle \quad\text{By property (1)}\\
+							&= \langle \vec{v},\vec{u}\rangle +\langle \vec{w},\vec{u}\rangle \quad\text{By property (2)}\\
+							&= \langle \vec{u},\vec{v}\rangle+\langle\vec{u},\vec{w}\rangle \quad\text{By property (1)}
+				\end{align*}
+		\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Consider the \textbf{dot product}, $\vec{y}^T\vec{x}$ for two vectors $\vec{y},\vec{x}\in \R^n$, with the map 
+$ (\vec{y},\vec{x})\rightarrow \vec{y}^T\vec{x}$, $\R^n$ is an inner product space.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Consider the set 
+$$ C[0,1] = \{f:[0,1]\rightarrow \R: \text{$f$ is continuous on [0,1]}\}. $$
+It can be shown that $C(0,1)$ is a (infinite dimensional) vector space.  Now, if $f,g\in C(0,1)$, define
+$$ \langle f,g\rangle  = \int_0^1 f(x)g(x)\,dx $$
+this is an inner product on $C[0,1]$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		\begin{proof} The proof of these properties are left as exercises to the reader.\end{proof}
+}{% comments
+}
+
+\content{
+\begin{example} Consider the vector space $\mathbb{P}_3$, and let $p(t)$ and $q(t)$ be vectors in $\mathbb{P}_3$. 
+If $t_0,t_1,t_2,t_3$ are four fixed real numbers, define 
+$$\langle p,q\rangle = p(t_0)q(t_0)+p(t_1)q(t_1)+p(t_2)q(t_2)+p(t_3)q(t_3) ,$$ 
+then $\langle p,q\rangle$ is an inner product on $\mathbb{P}_3$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Consider the vector space $\R^n$, and let $w_1,w_2,\dots, w_n$ be fixed positive real numbers. Then for $\vec{x},\vec{y}\in \R^n$, 
+define 
+$$\langle \vec{x},\vec{y}\rangle = w_1x_1y_1+w_2x_2y_2+\cdots +w_nx_ny_n, $$
+then $\langle \vec{x},\vec{y}\rangle$ is an inner product for $\R^n$. This is a generalization of the dot product shown before.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be an inner product space, for any vector $\vec{v}\in V$, we define the \textbf{length} of $\vec{v}$ to be 
+the number 
+$$ ||\vec{v}|| =\sqrt{\langle \vec{v},\vec{v}\rangle} $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the inner product space $\R^n$, with the dot product as it's inner product, compute the length of the vector 
+$$ \vec{v} = \begin{pmatrix} x_1\\x_2\\\vdots\\x_n\end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+Using the definition, we have that 
+$$||\vec{v}||=\left(\begin{pmatrix} x_1 & x_2 & \cdots & x_n\end{pmatrix}\begin{pmatrix} x_1\\x_2\\\vdots\\x_n\end{pmatrix}\right)^{\frac{1}{2}} $$
+		which simplifies to 
+		$$||\vec{v}|| = \sqrt{x_1^1+x_2^2+\cdots +x_n^2} $$
+
+}{% comments
+}
+
+\content{
+\begin{example} Consider the inner product space $\mathbb{P}_2$ with inner product defined by 
+$$ \langle p,q\rangle = p(-1)q(-1)+p(0)q(0)+p(1)q(1), $$
+compute the length of the vector $p(t) = -1+t-t^2$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Using the definition, we have 
+\begin{align*}
+		||p|| &= \sqrt{p(-1)p(-1)+p(0)p(0)+p(1)p(1)}\\
+			&= \sqrt{11}
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be an inner product space, and let $\vec{v},\vec{u}\in V$, we define the \textbf{distance} between $\vec{v}$ and 
+$\vec{u}$ to be the number $||\vec{v}-\vec{u}||$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Considering the inner product space $\mathbb{P}_2$ with the inner product defined by 
+$$ \langle p,q\rangle = p(-1)q(-1)+p(0)q(0)+p(1)q(1), $$
+find the distance between the two polynomials $p(t) = 1-t^2$ and $q(t)=t+2t^2$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Once again, by definition, we have that 
+\begin{align*}
+		||p-q|| &= \sqrt{\langle p-q,p-q\rangle}\\
+			&= \sqrt{\langle 1-t-3t^2,1-t-3t^2\rangle}\\
+			&= \sqrt{1+1+9}\\
+			&= \sqrt{11}
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{definition} Let $V$ be an inner product space, we say that $\vec{u}$ is \textbf{orthogonal} to $\vec{v}$ ($\vec{v},\vec{u}\in V$) if 
+$\langle \vec{v},\vec{u}\rangle = 0$.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} (Pythagorean Theorem) Let $V$ be an inner product space, and let $\vec{v},\vec{u}\in V$, if $\vec{v}$ and $\vec{u}$ are 
+		orthogonal, then 
+		$$ ||\vec{v}+\vec{u}||^2 = ||\vec{v}||^2+||\vec{u}||^2. $$
+\end{theorem}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		\begin{proof} We have
+				\begin{align*}
+						||\vec{u}+\vec{v}||^2 &= \langle \vec{u}+\vec{v},\vec{u}+\vec{v}\rangle \\
+							&= \langle \vec{u},\vec{u}\rangle +2\langle \vec{u},\vec{v}\rangle +\langle \vec{v},\vec{v}\rangle\\
+							&= ||\vec{u}||^2+||\vec{v}||^2
+				\end{align*}
+				since $\vec{u}$ and $\vec{v}$ are orthogonal.
+		\end{proof}
+
+}{% comments
+}
+

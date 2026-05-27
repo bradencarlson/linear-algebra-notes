@@ -1,0 +1,108 @@
+\subsection{The Characteristic Equation}
+
+\content{
+Let $A$ be an $n\times n$ matrix, how do we go about finding the eigenvalues of $A$? Recall that we want to 
+find $\lambda$ and $\vec{x}$ such that $\vec{x}\neq \vec{0}$, and $A\vec{x}=\lambda\vec{x}$, or 
+rather $(A-\lambda I_n)\vec{x}=\vec{0}$.  So we wish to find nonzero vectors in the null space of 
+$A-\lambda I_n$. This is only possible if $A-\lambda I_n$ is \textbf{not} invertible.
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Recall that an $n\times n$ matrix is invertible if and only if it's determinant is nonzero, so $A-\lambda I_n$ 
+is invertible if and only if $\text{det}(A-\lambda I_n)=0$, and in turn, this will guarantee that $A-\lambda I_n$ 
+has nonzero vectors in it's null space. 
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $A$ be an $n\times n$ matrix, then $A$ is invertible if and only if 0 is not 
+an eigenvalue of $A$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} Given an $n\times n$ matrix $A$, we call the equation 
+$$ \text{det}(A-\lambda I_n) = 0 $$
+the \textbf{characteristic equation} of $A$.
+\end{definition}
+A scalar $\lambda$ is an eigenvalue of $A$ if and only if $\lambda$ satisfies the characteristic equation 
+of $A$.
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Find the characteristic equation of the matrix 
+$$ A=\begin{pmatrix} 1 & 2 & 1 \\ 0 & -3 & 1 \\ 0 & 0 & 4\end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+We compute 
+\begin{align*} 
+		\text{det}(A-\lambda I_3) &= \left|\begin{matrix} 1-\lambda & 2 & 1 \\ 0 & -3-\lambda & 1 \\ 0 & 0 & 4-\lambda \end{matrix}\right|\\
+				&= (1-\lambda)\left|\begin{matrix} -3-\lambda & 1 \\ 0 & 4-\lambda \end{matrix}\right| \\
+				&= (1-\lambda)(-3-\lambda)(4-\lambda ) = 0
+\end{align*}
+Notice that, just as expected, the eigenvalues $1,-3,4$ of $A$ satisfy this equation.
+}{% comments
+}
+
+\content{
+\begin{example} Find all of the eigenvalues of the matrix 
+		$$ A = \begin{pmatrix} 2 & 7 \\ 7 & 2 \end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+We compute 
+$$	\left|\begin{matrix} 2-\lambda & 7 \\ 7 & 2-\lambda \end{matrix}\right| = (2-\lambda)^2-49 = 0 $$
+which yields the solutions $\lambda=-5,9$.  Notice that we can now find the eigenvalues of this matrix by substituting in an eigenvalue 
+and solving for the null space of the resulting matrix. For example, if $\lambda =9$, then we obtain 
+$$\begin{pmatrix} -7 & 7 \\ 7 & -7 \end{pmatrix} $$
+So since this reduces to 
+$$\begin{pmatrix} -1 & 1 \\ 0 & 0 \end{pmatrix}$$
+it is easily seen that the null space of this matrix is the span of the vector $\begin{pmatrix} 1\\1\end{pmatrix}$. So any nonzero multiple 
+of this vector is an eigenvector corresponding to the eigenvalue $\lambda =9$.
+}{% comments
+}
+
+\content{
+\begin{definition} If $A$ and $B$ are $n\times n$ matrices, and there exists some invertible $n\times n$ 
+matrix $P$ such that $A = PBP^{-1}$, then we say that $A$ and $B$ are \textbf{similar}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $n\times n$ matrices $A$ and $B$ are similar, then they have the same characteristic 
+polynomial and hence the same eigenvalues (with the same multiplicities).
+\end{theorem}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		\begin{proof} Notice that 
+				\begin{align*} 
+						A-\lambda I_n &= PBP^{-1}-\lambda PI_nP^{-1} \\
+						 &= P(BP^{-1}-\lambda I_nP^{-1}) \\
+						 &= P(B-\lambda I_n)P^{-1} 
+				\end{align*}
+				So, taking determinants, we obtain 
+				$$ \text{det}(A-\lambda I_n) = \text{det}\,P\,\text{det}(B-\lambda I_n)\,\text{det}\,P^{-1}  = \text{det}\,(B-\lambda I_n) $$
+				So $A$ and $B$ have the same characteristic equation, and thus the same eigenvalues, as desired.
+		\end{proof}
+}{% comments
+}
+

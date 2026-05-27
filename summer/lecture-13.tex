@@ -1,0 +1,195 @@
+% Lecture 13 - Section 4.6
+
+\subsection{Change of Basis}
+
+\content{
+Recall that if $V$ is a vector space, and if $B=\{\vec{v}_1,\dots,\vec{v}_n\}$ is a basis for 
+$V$, then for any $\vec{v}\in V$, there exist unique scalars $a_1,\dots,a_n$ such that 
+$$ \vec{v} = a_1\vec{v}_1+a_2\vec{v}_2+\dots+a_n\vec{v}_n. $$
+We denote this by 
+$$ [\vec{v}]_B = \begin{pmatrix} a_1\\a_2\\\vdots\\a_n\end{pmatrix}. $$
+
+Now suppose that we have two bases, $B=\vec{v}_1,\dots,\vec{v}_n\}$ and $C=\{\vec{p}_1,\dots,\vec{p}_n\}$, 
+for a vector space $V$. If we have some vector $\vec{v}\in V$, and we know $[\vec{v}]_B$, how can 
+we use this to find $[\vec{v}]_C$?
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Notice that 
+\begin{align*}
+		[\vec{v}]_C&=[a_1\vec{v}_1+a_2\vec{v}_2+\cdots+a_n\vec{v}_n]_C\\
+			&= a_1[\vec{v}_1]_C+a_2[\vec{v}_2]_C+\cdots+a_n[\vec{v}_n]_C\\
+			&= \begin{pmatrix} [\vec{v}_1]_C & [\vec{v}_2]_C & \cdots & [\vec{v}_n]_C\end{pmatrix}\begin{pmatrix} a_1\\a_2\\\vdots\\a_n\end{pmatrix}\\
+					&= \begin{pmatrix} [\vec{v}_1]_C & [\vec{v}_2]_C & \cdots & [\vec{v}_n]_C\end{pmatrix}[\vec{v}]_B
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $B=\{\vec{b}_1,\dots,\vec{b}_n\}$ and $C=\{\vec{c}_1,\dots,\vec{c}_n\}$ be bases of a 
+vector space $V$. Then there is a unique $n\times n$ matrix $\underset{C\leftarrow B}{P}$ such that 
+$$ [\vec{x}]_C = \underset{C\leftarrow B}{P} [\vec{x}]_B $$
+for every vector $\vec{x}\in V$. The columns of the matrix $\underset{C\leftarrow B}{P}$ are given by 
+the coordinate vectors of the vectors in basis $B$ with respect to the basis $C$.
+\end{theorem}
+This matrix is called the \textbf{change of basis matrix} (or \textbf{change of coordinates matrix}) 
+from $B$ to $C$.
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the bases $B=\left\{\begin{pmatrix} 1\\0\end{pmatrix},\begin{pmatrix} 0\\1\end{pmatrix}\right\}$ 
+and $C=\left\{\begin{pmatrix} 1\\1\end{pmatrix},\begin{pmatrix} -1\\1\end{pmatrix}\right\}$ for $\R^2$. 
+Compute the change of basis matrix from $B$ to $C$.  Then use that matrix to compute the coordinates of the 
+vector $\vec{x}=\begin{pmatrix} 2\\3\end{pmatrix}$ with respect to $C$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		We wish to compute $[\begin{pmatrix} 1\\0\end{pmatrix}]_C$ and $[\begin{pmatrix}0\\1\end{pmatrix}]_C$. To do so we set up the systems 
+				of equations 
+		\begin{align*}
+				x_1\begin{pmatrix} 1\\1\end{pmatrix}+x_2\begin{pmatrix}-1\\1\end{pmatrix} &= \begin{pmatrix} 1\\0\end{pmatrix} \\
+				x_1'\begin{pmatrix} 1\\1\end{pmatrix}+x_2'\begin{pmatrix}-1\\1\end{pmatrix} &= \begin{pmatrix} 0\\1\end{pmatrix} \\
+		\end{align*}
+		Which yield the solutions $x_1=\frac{1}{2}$, $x_2=-\frac{1}{2}$, $x_1'=\frac{1}{2}$, and $x_2'=\frac{1}{2}$. So the change of basis matrix 
+		is given by 
+		$$ \underset{C\leftarrow B}{P} = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \\ -\frac{1}{2} & \frac{1}{2}\end{pmatrix} . $$
+		Using this we can compute 
+		$$ [\vec{x}]_C = \underset{C\leftarrow B}{P}[\vec{x}]_B = \underset{C\leftarrow B}{P}\vec{x} = \begin{pmatrix} \frac{5}{2}\\\frac{1}{2}\end{pmatrix}. $$
+}{% comments
+}
+
+\content{
+\begin{example} (Another way to compute the change of basis matrix) Let $B=\{\vec{b}_1,\dots,\vec{b}_n\}$ and $C=\{\vec{c}_1,\dots,\vec{c}_n\}$ be bases of the 
+vector space $\R^n$. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		By the theorem above, the $i^{th}$ column of $\underset{C\leftarrow B}{P}$ is obtained by solving the equation 
+		$$ \alpha_{i1} \vec{c}_1 +\alpha_{i2}\vec{c}_2+\cdots +\alpha_{in}\vec{c}_n = \vec{b}_i.$$
+		This can be viewed as a vector equation or a system of linear equations, whose augmented matrix is given by 
+		$$ \begin{pmatrix} \vec{c}_1 & \vec{c}_2 & \cdots & \vec{c}_n & \vec{b}_i \end{pmatrix}. $$
+		Now, since the set $C$ forms a basis for $\R^n$, the first $n$ columns of the augmented matrix, upon row reduction to 
+		reduced row echelon form, will produce the $n\times n$ identity matrix, which gives that the last column of the reduced row echelon 
+		matrix of the augmented system will be the column vector 
+		$$\begin{pmatrix} \alpha_{i1}\\\alpha_{i2}\\\vdots \\\alpha_{in}\end{pmatrix}. $$
+		So, we can solve each of these vector equations simultaneously, and obtain the change of basis matrix, by reducing the following matrix 
+		to reduced row echelon form.
+		$$ \begin{pmatrix} \vec{c}_1 & \vec{c}_2 & \cdots & \vec{c}_n & \vec{b}_1 & \vec{b}_2 & \cdots & \vec{b}_n\end{pmatrix} $$
+}{% comments
+}
+
+\content{
+\begin{example} Using the formula given above, compute the change of basis matrix that was calculated in the previous example. 
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Recall that we have $B=\left\{\begin{pmatrix}1\\0\end{pmatrix},\begin{pmatrix}0\\1\end{pmatrix}\right\}$, and 
+		$C=\left\{\begin{pmatrix}1\\1\end{pmatrix},\begin{pmatrix}-1\\1\end{pmatrix}\right\}$. So to compute $\underset{C\leftarrow B}{P}$, we write 
+		$$ \begin{pmatrix} 1 & -1 & 1 & 0 \\ 1 & 1 & 0 & 1 \end{pmatrix} $$
+		Reducing to reduced echelon form gives 
+		$$ \begin{pmatrix} 1 & 0 & \frac{1}{2} & \frac{1}{2}\\ 0 & 1 & -\frac{1}{2} & \frac{1}{2}\end{pmatrix}. $$
+		So we have that 
+		$$ \underset{C\leftarrow B}{P} = \begin{pmatrix} \frac{1}{2} & \frac{1}{2}\\-\frac{1}{2} & \frac{1}{2}\end{pmatrix}. $$
+}{% comments
+}
+
+\content{
+\begin{example} Using the formula given above, compute the change of basis matrix $\underset{C\leftarrow B}{P}$
+where $B=\{1,t,t^2\}$ and $C=\{1,1-t,(1-t)^2\}$ are bases for $\mathbb{P}_2$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+The idea behind performing the same calculations on vector spaces that are not $\R^n$ is to use the fact that they are isomorphic to $\R^n$. Notice that 
+If we take the standard basis on $\mathbb{P}_2$, which happens to be the basis $B$ in this example, and we compute the coordinate vectors of both bases with 
+respect to the standard basis, we obtain
+\begin{align*} \
+		[1]_B = \begin{pmatrix} 1\\0\\0\end{pmatrix} &\quad [1]_B = \begin{pmatrix} 1\\0\\0\end{pmatrix} \\
+		[t]_B =\begin{pmatrix}0\\1\\0\end{pmatrix} &\quad [1-t]_B = \begin{pmatrix} 1\\-1\\0\end{pmatrix}\\
+		[t^2]_B = \begin{pmatrix}0\\0\\1\end{pmatrix} &\quad [(1-t)^2]_B = \begin{pmatrix} 1\\-2\\1\end{pmatrix}
+\end{align*}
+So, \textbf{in $\R^n$}, we wish to compute the change of basis matrix $\underset{C'\leftarrow B'}{P}$ for the bases 
+$$ B' = \left\{\begin{pmatrix} 1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}\right\}, \quad
+		C' = \left\{\begin{pmatrix} 1\\0\\0\end{pmatrix},\begin{pmatrix} 1\\-1\\0\end{pmatrix},\begin{pmatrix} 1\\-2\\1\end{pmatrix}\right\}. $$
+Setting up the calculation above gives 
+$$ \begin{pmatrix} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & -1 & -2 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1\end{pmatrix}. $$
+Performing the row reduction gives 
+$$ \begin{pmatrix} 1 & 0 & 0 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 & -1 & -2\\ 0 & 0 & 1 & 0 & 0 & 1\end{pmatrix}. $$
+So the change of basis matrix is
+$$ \underset{C\leftarrow B}{P} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2  \\ 0 & 0 & 1 \end{pmatrix}. $$
+Notice that this is not only the change of basis matrix $\underset{C'\leftarrow B'}{P}$, but also that of $\underset{C\leftarrow B}{P}$!
+As an example, we can see that if $\vec{p}(t) = t+t^2$, then 
+$$[t+t^2]_B = \begin{pmatrix} 0\\1\\1\end{pmatrix}$$
+So we have that 
+$$[t+t^2]_C = \underset{C\leftarrow B}{P} [t+t^2]_B = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2 \\0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 0\\1\\1\end{pmatrix} = \begin{pmatrix} 2\\-3\\1\end{pmatrix}.$$
+Which yields
+$$\vec{p}(t) = 2-3(1-t)+(1-t)^2. $$
+}{% comments
+}
+
+\subsubsection{The Matrix of a Linear Transformation} 
+\content{
+\begin{theorem} Let $T:V\rightarrow W$ be a linear transformation, and let $B=\{\vec{b}_1,\dots\vec{b}_n\}$ be a basis for 
+$V$ and let $C = \{\vec{c}_1,\dots,\vec{c}_m\}$ be a basis for $W$. Then there exists a unique $m\times n$ 
+matrix $A$ such that 
+$$ [T(\vec{x})]_C = A[\vec{x}]_B $$
+for all $\vec{x}\in V$. 
+\end{theorem}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Notice that we can write
+\begin{align*}
+		[T(\vec{x})]_C &= [T(a_1\vec{b}_1+a_2\vec{b}_2+\cdots+a_n\vec{b}_n)]_C\\
+			&= [a_1T(\vec{b}_1)+a_2T(\vec{b}_2)+\cdots+a_nT(\vec{b}_n)]_C\\
+			&= a_1[T(\vec{b}_1)]_C+a_2[T(\vec{b}_2)]_C+\cdots+a_n[T(\vec{b}_n)]_C\\
+			&= \begin{pmatrix} [T(\vec{b}_1)]_C & [T(\vec{b}_2)]_C & \cdots & [T(\vec{b}_n)]_C\end{pmatrix}[\vec{x}]_B
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{example} Let $D:\mathbb{P}_3\rightarrow \mathbb{P}_2$ be the derivative operator, and let 
+		$\mathbb{P}_3$ and $\mathbb{P}_2$ both have the standard basis ($B=\{1,t,t^2,t^3\}$ for $\mathbb{P}_3$, and $C=\{1,t,t^2\}$ for $\mathbb{P}_2$).  Find the matrix of the map $T$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		First we compute the image of each of the basis vectors in $\mathbb{P}_3$ under $D$. 
+		\begin{align*} 
+				D(1) &= 0\\
+				D(t) &= 1\\
+				D(t^2) &= 2t\\
+				D(t^3)&=3t^2
+		\end{align*}
+		Then we compute the coordinate vectors of each of these images in $\mathbb{P}_2$, (with respect to the standard basis, since that is 
+		what is assumed in the problem):
+		\begin{align*}
+				[D(1)]_C = [0]_C &= \begin{pmatrix} 0\\0\\0\end{pmatrix}\\
+						[D(t)]_C = [1]_C &= \begin{pmatrix} 1\\0\\0\end{pmatrix}\\
+				[D(t^2)]_C = [2t]_C &= \begin{pmatrix} 0\\2\\0\end{pmatrix}\\
+				[D(t^3)]_C = [3t^2]_C &=\begin{pmatrix} 0\\0\\3\end{pmatrix}
+		\end{align*}
+		So, the matrix of the linear transformation $D$ with respect to the basis $B$ and $C$ (this is often denoted $\mathcal{M}(D,B,C)$), is given by 
+		$$\mathcal{M}(D,B,C)=\begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3\end{pmatrix}. $$
+				As an example, let us calculate $D(\vec{p})$, where $\vec{p}=15-3t^2+6t^3$. We have that $[\vec{p}]_B=\begin{pmatrix} 15\\0\\-3\\6\end{pmatrix}$. So
+						$$ [D(\vec{p})]_C = \mathcal{M}(D,B,C) \begin{pmatrix} 15\\0\\-3\\6\end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3\end{pmatrix}\begin{pmatrix} 15\\0\\-3\\6\end{pmatrix}
+								= \begin{pmatrix} 0\\-6\\18\end{pmatrix} $$
+		It is easy to see that this gives us $D(\vec{p}) = -6t+18t^2$. 
+}{% comments
+}
+

@@ -1,0 +1,196 @@
+\subsection{Linear Transformations}
+
+\content{Recall the properties of multiplication of a matrix and a vector:
+\begin{theorem} If $A$ is an $n\times m$ matrix, $\vec{x},\vec{y}\in\R^m$, and $c$ is a
+scalar, then
+\begin{enumerate}
+\item $A(\vec{x}+\vec{y}) = A\vec{x} +A\vec{y}$
+\item $A(c\vec{x}) = c(A\vec{x})$
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} A transformation $T$ is \textbf{linear} if for any $u$ and $v$ in the domain 
+of $T$, and any scalar $a$, we have 
+\begin{enumerate}
+\item $T(u+v) = T(u) + T(v)$.
+\item $T(au) = aT(u)$.
+\end{enumerate}
+\end{definition}
+}{% presentation
+A linear transformation is a special type of function, which takes in a vector, and produces another 
+vector, which may or may not be the same size as the input.  For example, we could define a function $T$ as follows
+$$ T(x_1,x_2) = (x_1+x_2, x_1-x_2). $$
+Then $T$ is a linear transformation which takes in a vector in $\R^2$ and produces another vector in $\R^2$. 
+\vspace{2in}
+}{% nopresentation
+These linear transformations will often take in vectors, and spit out other vectors (potentially of different size). For example, 
+consider the linear transformation $T$ defined by
+\begin{equation*}
+T\left(\begin{matrix} x_1\\ x_2\end{matrix}\right) = x_1 + x_2.
+\end{equation*}
+Since $T$ takes in a vector in $\R^2$ and returns a vector (really just a scalar) in $\R^1$, we can write $T:\R^2\rightarrow \R^1$ to 
+mean that the domain of $T$ is $\R^2$ and the codomain (where $T$ sends things from the domain) is $\R^1$.
+}{% comments
+Linear transformations preserve addition and scalar mutliplication. \\
+
+\textbf{The big example on computer last time was just a linear transformation.}\\
+
+Make a note on the function notation $T:\R^n\rightarrow \R^m$ after this definition.\\
+
+Do an short example of codomain and range with a simple function such as $f(x)=x^2$ after this. 
+}
+
+\content{
+\begin{example}
+    Let $T$ be the linear transformation defined by 
+    $$ T(x_1,x_2,x_3) = \left(\frac{x_1}{5},\frac{x_2}{4},\frac{x_3}{3}\right). $$
+    \begin{enumerate}
+        \item Write the definition of $T(\vec{x})$ as a matrix equation.
+        \item Find $T(15,40,15)$.
+    \end{enumerate}
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+\begin{enumerate}
+\item Let's write $T$ as 
+$$ T\left(\begin{matrix}x_1\\x_2\\x_3\end{matrix}\right)=
+\left(\begin{matrix}\frac{x_1}{5}\\\frac{x_2}{4}\\\frac{x_3}{3}\end{matrix}\right). $$
+Look at the rows of this vector, we have 
+\begin{align*}
+\frac{x_1}{5}\\\frac{x_2}{4}\\\frac{x_3}{3}
+\end{align*}
+These can be written as 
+$$ \left(\begin{matrix} \frac{1}{5} & 0 & 0 \\ 0 & \frac{1}{4} & 0 \\ 0 & 0 &
+\frac{1}{3}\end{matrix}\right)\left(\begin{matrix}
+x_1\\x_2\\x_3\end{matrix}\right). $$
+Thus we can write $T$ as 
+$$ T\left(\begin{matrix}x_1\\x_2\\x_3\end{matrix}\right)=
+\left(\begin{matrix} \frac{1}{5} & 0 & 0 \\ 0 & \frac{1}{4} & 0 \\ 0 & 0 &
+\frac{1}{3}\end{matrix}\right)\left(\begin{matrix}
+x_1\\x_2\\x_3\end{matrix}\right). $$
+
+\item 
+$$ T\left(\begin{matrix} 15\\40\\15\end{matrix}\right) = 
+\left(\begin{matrix} 3\\10\\5\end{matrix}\right). $$
+\end{enumerate}
+}{% comments
+}
+
+\content{
+\begin{example}
+Consider the transformation $T:\R^3\rightarrow \R^4$ given by $T(\vec{x}) = A\vec{x}$, where
+$$ A = \left(\begin{matrix} 1 & 0 & 0 \\
+        2 & -1 & 1 \\
+        0 & 1 & 0 \\
+        0 & 0 & -3
+        \end{matrix}\right). $$
+Let 
+$$ \vec{x} = \left(\begin{matrix} 1 \\ 0 \\ 1\end{matrix}\right). $$
+\begin{enumerate}
+    \item Compute $T(\vec{x})$.
+    \item Determine if $\vec{b} = \left(\begin{matrix} 0 \\ 1 \\ -1 \\ 0 \end{matrix}\right)$ lies in 
+    the range of $T$. 
+\end{enumerate}
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+
+\begin{enumerate}
+\item We have that 
+\begin{equation*}
+T(\vec{x}) = A\vec{x} = \left(\begin{matrix} 1 & 0 & 0 \\ 
+        2 & -1 & 1 \\ 
+        0 & 1 & 0 \\
+        0 & 0 & -3 \end{matrix}\right)\left(\begin{matrix} 1\\0\\1\end{matrix}\right) = 
+        \left(\begin{matrix} 1\\3\\0\\-3\end{matrix}\right).
+\end{equation*}
+\item If $\vec{b}$ is in the range of $T$, that means that there is a vector
+$\vec{y}$ in the domain of $T$ such that $T(\vec{y}) = \vec{b}$. Let 
+$$ \vec{y} = \left(\begin{matrix} y_1\\y_2\\_3\end{matrix}\right), $$
+Then we can write $T(\vec{y}) = \vec{b}$ as 
+$$ \left(\begin{matrix} 1 & 0 & 0 \\ 
+        2 & -1 & 1 \\ 
+        0 & 1 & 0 \\
+        0 & 0 & -3 \end{matrix}\right)
+        \left(\begin{matrix} y_1\\y_2\\y_3\end{matrix}\right) = 
+        \left(\begin{matrix} 0\\1\\-1\\0\end{matrix}\right).
+$$
+One solution is given by $\vec{y} =
+\left(\begin{matrix}0\\-1\\0\end{matrix}\right)$. So $\vec{b}$ is in the range
+of $T$. 
+\end{enumerate}
+}{% comments
+}
+
+\content{
+\begin{example} Describe (in words) the linear transformation $T:\R^2\rightarrow \R^2$ defined by 
+$T(\vec{x}) = A\vec{x}$, where 
+$$ A  = \left(\begin{matrix} 1 & -1 \\ 0 & 1 \end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+This is a shear transformation. It leaves the $x$-axis as it is, and shifts the
+$y$-axis to the left. 
+}{% comments
+}
+
+\subsection{The Matrix of a Linear Transformation}
+
+\content{
+\begin{example}
+Suppose that $T:\R^3\rightarrow \R^3$ is a linear tranformation such that if 
+$$ \vec{e}_1 = \left(\begin{matrix} 1\\0\\0\end{matrix}\right), \quad 
+\vec{e}_2 = \left(\begin{matrix} 0\\1\\0\end{matrix}\right),\quad
+\vec{e}_3 = \left(\begin{matrix} 0\\0\\1\end{matrix}\right),$$
+and 
+$$ T\vec{e}_1) = \left(\begin{matrix} 2\\-1\\3\end{matrix}\right), \quad 
+T\vec{e}_2 )= \left(\begin{matrix} 0\\3\\-9\end{matrix}\right),\quad
+T(\vec{e}_3) = \left(\begin{matrix} 3\\7\\1\end{matrix}\right),$$
+Find a formula for $T$.
+\end{example} 
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Given an arbitrary vector $\vec{x}$ in $\R^3$, we can write 
+$$ \vec{x} = \left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right), $$
+then 
+\begin{align*}
+    T\left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right) &= 
+        T\left(x_1 \vec{e}_1 + x_2\vec{e}_2 + x_3\vec{e}_3\right) \\
+    &= T(x_1\vec{e}_1) + T(x_2\vec{e}_2) + T(x_3\vec{e}_3) \\
+    &= x_1T(\vec{e}_1) + x_2 T(\vec{e}_2) + x_3 T(\vec{e}_3) \\
+    &= x_1\left(\begin{matrix} 2\\-1\\3\end{matrix}\right) + 
+        x_2 \left(\begin{matrix} 0\\3\\-9\end{matrix}\right) + 
+        x_3 \left(\begin{matrix} 3\\7\\1\end{matrix}\right) \\
+    &= \left(\begin{matrix} 2 & 0 & 3 \\ 
+        -1 & 3 & 7 \\
+        3 & -9 & 1 
+        \end{matrix}\right) \left(\begin{matrix} x_1\\x_2\\x_3 
+        \end{matrix}\right). 
+\end{align*}
+}{% comments
+Expand an arbitrary vector into it's components in the standard basis, then 
+apply $T$. Notice that this can be written as a matrix equation. 
+}
+
+
+\content{
+\begin{theorem} If $T:\R^n\rightarrow \R^m$ is a linear transformation, then there exists a
+matrix $A$ such that $T(\vec{x}) = A\vec{x}$. The columns of $A$ are given by $T(\vec{e}_j)$, where
+$\vec{e}_j$ has a 1 in entry $j$, and zeros elsewhere. 
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+

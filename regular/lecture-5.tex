@@ -1,0 +1,143 @@
+\subsection{Solution Sets of Linear Systems}
+
+\content{
+\begin{definition} A linear system is said to be \textbf{homogeneous} if it can be written in the form $A\vec{x}=\vec{0}$. This equation always has 
+$\vec{x}=\vec{0}$ as a solution, this is called the \textbf{trivial solution}, any other solution is called a \text{nontrivial solution}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example}\label{ex:homogeneous} Determine if the homogeneous equation $A\vec{x}=\vec{0}$ has a nontrivial solution, if 
+$$ A = \begin{pmatrix} 3 & 5 & -4 \\ -3 & -2 & 4 \\ 6 & 1 & -8 \end{pmatrix}. $$
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Row reducing the augmented matrix associated to the homogeneous system, we have 
+$$ \begin{pmatrix} 3 & 5 & -4 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}, $$
+		which gives the solution as 
+\begin{align*}
+		x_1 &= \frac{4}{3}x_3\\
+		x_2 &= 0\\
+		x_3 &= x_3
+\end{align*}
+
+}{% comments
+\begin{align*}
+		x_1 &= \frac{4}{3}x_3\\
+		x_2 &= 0\\
+		x_3 &= x_3
+\end{align*}
+}
+
+\content{
+\begin{example} Solve the linear equation 
+$$ 10x_1-3x_2-2x_3=0. $$
+Describe the solution set using a \textbf{parametric vector equation}.
+\end{example}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Rearranging this equation gives 
+$$ x_1 = \frac{3}{10}x_2+\frac{1}{5}x_3.$$
+This gives us the solution as 
+\begin{align*}
+		x_1 &= \frac{3}{10}x_2+\frac{1}{5}x_3\\
+		x_2 &= x_2 \\
+		x_3 &= x_3.
+\end{align*}
+Which can be written as the parametric vector equation 
+$$ \begin{pmatrix} x_1\\x_2\\x_3\end{pmatrix} = s\begin{pmatrix} \frac{3}{10}\\1\\0\end{pmatrix}+t\begin{pmatrix} \frac{1}{5}\\0\\1\end{pmatrix}.$$
+Notice that we are no longer using $x_2$ and $x_3$ on the right hand side of this equation, but 
+instead we replace them with different variables (often called parameters) $s$ and $t$. We will 
+continue to do this from now on. 
+}{% comments
+$$ \begin{pmatrix} x_1\\x_2\\x_3\end{pmatrix} = s\begin{pmatrix} \frac{3}{10}\\1\\0\end{pmatrix}+t\begin{pmatrix} \frac{1}{5}\\0\\1\end{pmatrix}.$$
+}
+
+
+
+\content{
+\begin{example} Given that 
+$$\vec{y} =\left(\begin{matrix} -1\\2\\0\end{matrix}\right) $$
+is a solution to the equation $A\vec{x}=\vec{b}$ where 
+$$ A = \begin{pmatrix} 3 & 5 & -4 \\ -3 & -2 & 4 \\ 6 & 1 & -8 \end{pmatrix},\quad \vec{b}=\begin{pmatrix}7 \\ -1 \\ -4 \end{pmatrix}, $$
+Is this the only solution? Can we find others?
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Notice that this is the same matrix from example \ref{ex:homogeneous}. Recall that we found that the solution set to the equation $A\vec{x}=\vec{0}$ is given by 
+$$ \left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right) = 
+s\left(\begin{matrix} \frac{4}{3}\\0\\1\end{matrix}\right). $$
+So let $\vec{v}$ be the vector 
+$$ \vec{v} = \left(\begin{matrix} \frac{4}{3}\\0\\1\end{matrix}\right), $$
+then notice that if we take $\vec{y} + \vec{v}$, and multiply it by $A$, we get 
+$$ A(\vec{y}+\vec{v}) = A\vec{y} + A\vec{v} = \vec{b} + \vec{0} = \vec{0}.$$
+So $\vec{y}+\vec{v}$ is another solution to the given equation! Notice that we could have taken 
+\textit{any} solution to the equation $A\vec{x} = \vec{0}$ and used it to obtain another solution to 
+$A\vec{x} = \vec{b}$. 
+
+At this point, we can answer the questions we answered: no, $\vec{y}$ 
+is not the only solution, we were able to find others. 
+We could ask this question again: now that we can construct some other solutions, do we now 
+have them all? The answer to this question is yes, and is summarized by the following theorem. 
+}{% comments
+\textbf{Don't solve this using row reduction.}
+Notice that $(-1,2,0)$ is a solution. \\
+We can add 0 to a solution,\\
+is there another way to write 0?\\
+Do there exist any vectors such that $A\vec{v}=0$?
+\begin{equation*}
+\left(\begin{matrix} x_1\\x_2\\x_3\end{matrix}\right) = 
+    \left(\begin{matrix} -1 \\ 2\\0\end{matrix} \right) + 
+    s \left(\begin{matrix} \frac{4}{3} \\ 0 \\ 1 \end{matrix}\right)
+\end{equation*}
+so this gives \textbf{some} solutions, does it give \textbf{all}?
+}
+
+\content{
+\begin{theorem} Suppose the equation $A\vec{v}=\vec{b}$ is consistent for some $\vec{b}$ in $\R^m$, and let $\vec{p}$ be a solution.  Then the solution set to the equation 
+$A\vec{x}=\vec{b}$ is the set of all vectors of the form $\vec{w}=\vec{p}+\vec{h_0}$, where $\vec{h_0}$ is a solution to the homogeneous equation $A\vec{x}=\vec{0}$.
+\end{theorem}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+\begin{proof} Suppose $\vec{p}$ is a solution to the equation $A\vec{x} = \vec{b}$, and that $\vec{h}_0$ is a solution to the 
+equation $A\vec{x} = 0$. Then 
+$$ A(\vec{p}+\vec{h}_0) = A\vec{p} + A\vec{h}_0 = \vec{b} + 0 = \vec{b}. $$
+So $\vec{p}+\vec{h}_0$ is a solution to the equation $A\vec{x}=\vec{b}$. 
+
+Now suppose that $\vec{y}$ is a solution to $A\vec{x}= \vec{b}$.  Then consider the vector $\vec{y}-\vec{p}$. We have that 
+$$ A(\vec{y}-\vec{p}) = A\vec{y}-A\vec{p} = \vec{b}-\vec{b}=0. $$
+Thus $\vec{p}-\vec{y}$ is a solution to the equation $A\vec{x}=0$. Thus we can write $\vec{y}$ as the sum of $\vec{p}$ and a solution to the 
+homogeneous equation like so:
+$$ \vec{y} = \vec{p} + (\vec{y}-\vec{p}) = \vec{p} + \vec{h}_0 $$
+where $\vec{h}_0 = \vec{y}-\vec{p}$.
+\end{proof}
+}{% comments
+How to write a basic direct proof: 
+\begin{itemize}
+\item Start with the ``if'' statement
+\item Get to the ``then'' statement. 
+\end{itemize}
+}
+
+\content{
+\begin{example}
+Each of the following equations determine a plane in $\R^3$. Do the planes intersect? If so, describe the line which is created at the intersection. 
+\begin{align*}
+5x-3y+z &= 1 \\
+-2x + y + z &= 0
+\end{align*}
+\end{example}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}

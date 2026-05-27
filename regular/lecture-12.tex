@@ -1,0 +1,177 @@
+% Section 2.3
+
+\subsection{Characterizations of Invertible Matrices}
+
+\content{
+\begin{example}
+    Find the inverse of the given matrix, if it exists. 
+    $$ A = \left(\begin{matrix} 8 & 3 \\ 5 & 2 \end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+Since the determinant of this matrix, $\det(A) = 8*2-3*5=1$ is not zero, we know
+that this matrix is invertible by Theorem 2.3. We can use that theorem to find
+the inverse as well, but to demonstrate the method used for larger matrices, let
+us augment $A$ with the $2\times 2$ identity matrix, and row reduce. 
+$$ \left(\begin{matrix} 8 & 3 & 1 & 0 \\ 5 & 2 & 0 & 1 \end{matrix}\right) \sim 
+\left(\begin{matrix} 1 & 0 & 2 & -3 \\
+0 & 1 & -5 & 8 \end{matrix}\right). $$
+(Remember that $\sim$ in this context means that the two matrices are row
+equivalent). Thus, since $A$ is row equivalent to the identity matrix, $A$ is
+invertible and we see that 
+$$ A^{-1} = \left(\begin{matrix} 2 & -3 \\ -5 & 8 \end{matrix}\right). $$
+}{% comments
+}
+
+\content{
+\begin{example}
+    Find the inverse of the given matrix, if it exists. 
+    $$ A = \left(\begin{matrix} 0 & 1 & 2 \\ 
+        1 & 0 & 3 \\
+        4 & -3 & 8 \end{matrix}\right). $$
+\end{example}
+}{% prensentation
+\vspace{3in}
+}{% nopresentation
+Just as in the last example, we augment the matrix $A$ with the identity and
+row reduce. This gives 
+$$ \left(\begin{matrix} 0 & 1 & 2 & 1 & 0 & 0 \\
+    1 & 0 & 3 & 0 & 1 & 0 \\
+    4 & -3 & 8 & 0 & 0 & 1 
+\end{matrix}\right) \sim \left(\begin{matrix} 
+    1 & 0 & 0 & -9/2 & 7 & -3/2 \\ 
+    0 & 1 & 0 & -2 & 4 & -1 \\
+    0 & 0 & 1 & 3/2 & -2 & 1/2
+\end{matrix}\right). $$
+So $A^{-1}$ is given by 
+$$\left(\begin{matrix} 
+     -9/2 & 7 & -3/2 \\ 
+     -2 & 4 & -1 \\
+     3/2 & -2 & 1/2
+\end{matrix}\right).$$
+}{% comments
+Inverse is given by 
+$$ A^{-1} = \left(\begin{matrix} -9/2 & 7 & -3/2 \\
+    -2 & 4 & -1 \\
+    3/2 & -2 & 1/2 \end{matrix}\right). $$
+}
+
+\content{
+\begin{example}
+    Find the inverse of the given matrix, if it exists. 
+    $$ A = \left(\begin{matrix} 2 & -1 & -1 \\
+        4 & -7 & 3 \\
+        -2 & 6 & -4 \end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+Performing the same process, we have 
+$$ \left(\begin{matrix} 
+    2 & -1 & -1 & 1 & 0 & 0 \\
+    4 & -7 & 3 & 0 & 1 & 0 \\
+    -2 & 6 & -4 & 0 & 0 & 1 
+\end{matrix}\right) \sim \left(\begin{matrix} 
+    1 & -3 & 2 & 0 & 0 & -1/2 \\
+    0 & 5 & -5 & 0 & 1 & 2 \\
+    0 & 0 & 0 & 1 & -1 & -1 
+\end{matrix}\right). $$
+Since we are unable to row reduce the left half of this matrix to the $3\times
+3$ identity, we know that $A$ is not invertible. 
+}{% comments
+Inverse does not exist. 
+}
+
+\content{
+\begin{theorem} (The Invertible Matrix Theorem)
+Let $A$ be a square $n\times n$ matrix. Then the following statements are 
+equivalent. 
+\begin{enumerate}
+    \item $A$ is an invertible matrix. 
+    \item $A$ is row equivalent to the $n\times n$ identity matrix. 
+    \item $A$ has $n$ pivot columns.
+    \item The equation $A\vec{x}=\vec{0}$ has only the trivial solution. 
+    \item THe columns of $A$ form a linearly independent set. 
+    \item The linear transformation $\vec{x}\mapsto A\vec{x}$ is one-to-one. 
+    \item The equation $A\vec{x}=\vec{b}$ has at least one solution for each
+    $\vec{b}$ in $\R^n$. 
+    \item The columns of $A$ span $\R^n$.
+    \item The linear transformation $\vec{x}\mapsto A\vec{x}$ maps $\R^n$ onto
+    $\R^n$.
+    \item There is an $n\times n$ matrix $C$ such that $CA=I_n$. 
+    \item There is an $n\times n$ matrix $D$ such that $AD=I_n$.
+    \item $A^T$ is an invertible matrix. 
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example}
+    Determine if $A$ is invertible, if 
+    $$ A = \left(\begin{matrix} 1 & 0 & -2 \\
+        3 & 1 & -2 \\ 
+        -5 & -1 & 9 \end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+From the Invertible Matrix Theorem, $A$ is invertible if and only if $A$ has 3
+pivot columns. So let us compute the row echelon form of $A$, and count the
+number of pivot columns. 
+$$ A = \left(\begin{matrix} 1 & 0 & -2 \\ 
+    3 & 1 & -2 \\
+    -5 & -1 & 9 
+\end{matrix}\right) \sim \left(\begin{matrix} 
+    1 & 0 & -2 \\
+    0 & 1 & 4 \\
+    0 & 0 & 3 
+\end{matrix}\right). $$
+So $A$ has 3 pivot columns, and so by the Invertible Matrix Theorem, $A$ is
+invertible. 
+}{% comments
+Row reduce to an upper triangular matrix, observe that $A$ has 3 pivot columns. 
+}
+
+\subsubsection{Invertible Linear Transformations}
+
+\content{
+\begin{definition}
+    If $T:\R^n\rightarrow \R^m$ is a linear transformation, we say that $T$ is
+    invertible if there exists a linear transformation $S:\R^m\rightarrow \R^n$
+    such that $S(T(\vec{x})) = \vec{x}$ for every $\vec{x}\in\R^n$, and
+    $(T(S(\vec{y})) =\vec{y}$ for each $\vec{y}\in\R^m$. In this case, we write 
+    $S=T^{-1}$.
+\end{definition}
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+}{% comments
+It turns out, that if $T:\R^n\rightarrow \R^m$ is invertible, then $m=n$.
+}
+
+\content{
+}{% presentation
+\begin{example} Suppose that $T:\R^n\rightarrow \R^n$ is a linear
+transformation, and let $A$ be the standard matrix of $T$. If $T$ is invertible, 
+what is the standard matrix of $T^{-1}$?
+\end{example}
+\vspace{2in}
+}{% nopresentation
+}{% comments
+The standard matrix of $T^{-1}$ is $A^{-1}$.
+}
+
+\content{
+\begin{theorem}
+Let $T:\R^n\rightarrow \R^n$ be a linear transformation, and $A$ it's standard
+matrix. Then $T$ is invertible if and only if $A$ is invertible. In this case,
+the standard matrix of $T^{-1}$ is $A^{-1}$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}

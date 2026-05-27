@@ -1,0 +1,201 @@
+\subsection{Matrix Games}
+
+\content{Consider the following game: \\
+
+Each player has a supply of pennies, nickels, and dimes. At a 
+given signal, both players display (or “play”) one coin. If the 
+displayed coins are not the same, then the player showing the 
+higher-valued coin gets to keep both. If they are both pennies 
+or both nickels, then player $C$ keeps both; but if they are both 
+dimes, then player $R$ keeps them.\\
+
+How can we analize this game? 
+
+\begin{definition} Given a game with 2 players, $R$ and $C$, where $R$ has $m$
+strategies and $C$ has $n$ strategies, we formulate the \textbf{payoff matrix}
+by setting the entry $a_{ij}$ in the $m\times n$ matrix $P$ equal to the amount
+that player $R$ wins from player $C$ when these two strategies are played.
+\end{definition}
+
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+The payoff matrix for this game is given by 
+$$ P = \left(\begin{matrix} 
+-1 & -1  & -1 \\
+1 & -5 & -5 \\
+1 & 5 & 10
+\end{matrix}\right). $$
+The way to read this is as a table of the outcome of each possible play the
+players can make: 
+
+\begin{center}
+\begin{tabular}{c|ccc}
+& p & n & d \\
+\hline
+p & -1 & -1 & -1 \\
+n & 1 & -5 & -5 \\
+d & 1 & 5 & 10
+\end{tabular}
+\end{center}
+Where the p,n, and d for each row indicate that player $R$ played a penny,
+nickel, or a dime, and similarly for the columns and player $C$. Thus from this
+table, we see that if $R$ plays a nickel, and $C$ plays a dime, the payout is
+$-5$ cents, that is player $R$ gives 5 cents to player $C$. 
+
+Now, how can the players identify good strategies from the matrix $P$?  For
+player $R$, he looks along each row, and determines the worst possible outcome,
+that is, the lowest value in that row. He then wants to take the maximum of all
+these values, since this will ensure that he maximizes his winnings. So $R$
+computes 
+$$ \max_i\left( \min_j a_{ij}\right), $$
+where $a_{ij}$ denotes the $(i,j)-$entry of $P$. Similarly, player $C$ will look
+down each column, and determine the worst possible outcome for that play, that
+is, the maximum value in each column.  She will then pick the lowest of these,
+ensuring that she minimizes the amount she can lose. So $C$ computes 
+$$ \min_j\left(\max_i a_{ij}\right). $$
+}{% comments
+3x3 payoff matrix:
+$$ \left(\begin{matrix} -1 & -1 & -1 \\
+1 & -5 & -5 \\
+1 & 5 & 10
+\end{matrix}\right). $$
+How are the best strategies identified? Player $R$ looks at the minimum of each 
+row, and finds the max of these. 
+$$ \max_i\min_j a_{ij}. $$
+Player $C$ looks at the max of each column, and
+finds the minimum. 
+$$ \min_j\max_i a_{ij}. $$
+Notice that for this particular payoff matrix, these two numbers agree. 
+}
+
+\content{
+\begin{definition} If a payoff matrix contains an entry $a_{ij}$ that is both
+the minimum of row $i$ and the maximum of column $j$, then $a_{ij}$ is called a
+saddle point. 
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+Let's play the same game, but with different rules, this time, the payoff matrix
+is given by 
+$$ P = \left(\begin{matrix} 
+10 & -5 & 5 \\
+1 & 1 & -1 \\
+0 & -10 & -5\end{matrix}\right). $$
+What will the initial strategies of players $R$ and $C$ be?
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+In this case, when player $R$ looks for the minimum value in each row, then
+chooses the maximum of these, that value is $-1$, and comes from row 2, so $R$
+will play a nickel. Similarly, when $C$ looks for the maximum in each row, then
+chooses the smalled of these, that value is 1, and comes from column 2, so $C$
+will also play a nickel. 
+
+After a while of playing nickels however, player $C$ realizes that is she
+switches to a dime, she can win a penny back from $R$, but then $R$ could switch
+strategies as well, so there is no single play that either play can make
+repeatedly to win the game.  This is due to a lack of a saddle point in the
+payout matrix $P$. 
+}{% comments
+They start by both playing nickels, but eventually $C$ will get smart...\\
+
+This creates a cycle that the players are stuck in, neither can develop a
+winning strategy from playing a single coin repeatedly. \\
+
+This happens because this payoff matrix does not have a saddle point. 
+}
+
+\content{
+Is it possible for $R$ to develop some sequence of plays that will still produce
+an optimal return for this game? The answer is yes! 
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+The right idea is not to simply choose a single coin to play each round, but to
+pick a probability that each coin will be played. For example, suppose that
+player $R$ decides that he will flip a coin before each round, and if it is
+heads, he will play a penny, otherwise he will play a nickel. That is one
+particular strategy that $R$ could choose. Another is he could roll a dice, and
+if 1 or 2 are rolled, he plays a penny, 3 or 4 a nickel, and 5 or 6 a dime. Each
+of these strategies corresponds to a vector in $\R^3$ which tells us how likely
+it is that he plays a particular coin on a given round. For example, the coin
+flipping strategy corresponds to the vector 
+$$ \left(\begin{matrix} 1/2\\1/2\\0\end{matrix}\right), $$
+since he plays a penny with probability $\frac{1}{2}$ and a nickel with
+probability $\frac{1}{2}$. This leads us to the following definition. 
+
+}{% comments
+Before we can see how, we must talk about probability vectors. \\
+
+Imagine that player $R$ has a spinner that selects a move for them. If the
+spinner is divided up into 3 sections (equal or unequal) the area of each
+section is the probability of that section being selected. So each choice of
+divisions cooresponds to a strategy. We can summarize the strategy as a vector
+in $\R^3$ whose entries sum to 1
+}
+
+\content{
+\begin{definition}
+    A \textbf{probability vector} in $\R^n$ is a vector $\vec{x}\in\R^n$ such
+    that the entries of $\vec{x}$ are nonnegative and sum to 1. That is 
+    $$\vec{x} = \left(\begin{matrix} x_1\\x_2\\\vdots \\x_n\end{matrix}\right),
+    \quad x_i\geq 0,\quad \sum_{i=1}^nx_i = 1. $$
+\end{definition}
+
+\begin{definition} The set of all probability vectors in $\R^n$ is called the
+\textbf{strategy space}. 
+\end{definition}
+
+\begin{definition}
+    If $\vec{x}$ is a strategy in $\R^n$, and there is an entry of $\vec{x}$
+    which equals 1, then $\vec{x}$ is called a pure strategy. 
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+Notice that there is a strategy space for player $R$
+and a different strategy space for player $C$.
+}
+
+\content{
+Now, how to pick the right strategy? 
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Let us first see what happens when player $R$ chooses strategy $\vec{x}$ and player
+$C$ chooses strategy $\vec{y}$, where $\vec{x}$ and $\vec{y}$ are probability
+vectors. If $A$ is the payout matrix for the game, it can be shown that the expected value of each round 
+is given by $\vec{x}^TA\vec{y}$. We will denote this vector by 
+$$ E(\vec{x},\vec{y}) = \vec{x}^TA\vec{y}. $$
+What this number represents is the average amount of money that player $C$ will
+have to pay player $R$ per round. So $R$ wishes to choose the strategy $\vec{x}$
+such that this number is positive, and $C$ wishes to choose the strategy
+$\vec{y}$ such that this number is negative. 
+}{% comments
+\begin{itemize}
+\item compute expected value of two strategies $\vec{x}$ and $\vec{y}$ for
+payoff matrix $A\in M_{m\times n}$: $E(\vec{x},\vec{y}) = \vec{x}^TA\vec{y}$.
+\item $E(\vec{x},\vec{y})$ represents the average amount that player $C$ pays
+$R$ per game.
+\item if player $R$ chooses strategy $\hat{x}$ and player $C$ found out what
+$\hat{x}$ was, they would choose their strategy $\vec{y}$ to minimize 
+$E(\hat{x},\vec{y})= \hat{x}^TA\vec{y}$. 
+\item It can be shown that this minimum occurs at one of the pure strategies
+$e_i$. 
+\item Define $v(x) = \min_j E(\hat{x},e_j) = \min_j \hat{x}^Ta_j$. This is the
+number that $C$ looks at when choose the pure strategy to follow. 
+\item $R$'s goal is to maximize the possible payout regarless of what strategy
+$C$ follows, that is, $R$ wants to find a strategy $\vec{x}$ such that 
+$v(\vec{x}) = v_R := \max_x v(x)$. 
+$$ v_R = \max_x v(x) = \max_x \min_j x^Ta_j. $$
+\end{itemize}
+}
+
+
+
+

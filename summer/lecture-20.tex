@@ -1,0 +1,206 @@
+% Lecture 20 - Section 6.3
+
+\subsection{Orthogonal Projections}
+
+\content{
+\begin{example} Consider the function $\sin(x)$ on the interval $[-\pi,\pi]$. The third degree taylor polynomial of this function is 
+given by 
+$$ T_3(x) = x-\frac{x^3}{3!}. $$
+Is this the \textbf{best} approximation we can do on the interval $[-\pi,\pi]$?
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}
+		\draw[lightgray,thin,step=pi/6] (-3.2,-2) grid (3.2,2);
+		\draw[<->,thick] (-3.5,0)--(3.5,0);
+		\draw[color=blue,domain=-3.14:3.14] plot ({\x},{sin(\x r)})  ;
+		\draw[color=red,domain=-3:3] plot (\x,{\x-(1/6)*(\x*\x*\x)});
+		\draw[<->,thick] (0,-2)--(0,2);
+		\node at (-3.14,0) [below=4pt,fill=white] {$-\pi$};
+		\node at (3.14,0) [below=4pt,fill=white] {$\pi$};
+		\foreach \y in {1,-1} {
+				\node at (0,\y) [left=3pt,fill=white] {\y};
+				\draw (-1pt,\y)--(1pt,\y);
+		}
+		\foreach \x in {-3.14,3.14} {
+				\draw (\x,-1pt)--(\x,1pt);
+		}
+
+\end{tikzpicture}
+\end{center}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{theorem} Let $W$ be a (finite dimensional) subspace of an inner product space $V$, then each vector $\vec{v}\in V$, can 
+be written uniquely as 
+$$ \vec{v} = \hat{v}+\vec{z},$$
+where $\hat{v}\in W$ and $\vec{z}\in W^\perp$. In particular, if $\{\vec{v}_1,\vec{v}_2,\dots,\vec{v}_n\}$ is an orthogonal basis for $W$, then 
+$$ \hat{v} = \frac{\langle \vec{v},\vec{v}_1\rangle}{||\vec{v_1}||^2}\vec{v}_1+\cdots +\frac{\langle \vec{v},\vec{v}_n\rangle}{||\vec{v_n}||^2}\vec{v}_n, $$
+and $\vec{z} = \vec{v}-\hat{v}$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} The vector $\hat{v}$ in the above theorem is called the orthogonal projection of $\vec{v}$ onto $W$, and is denoted 
+$$ \text{proj}_W\vec{v} $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Take the orthogonal set
+$$ B = \left\{ \begin{pmatrix} 2\\5\\-1\end{pmatrix},\begin{pmatrix} -2\\1\\1\end{pmatrix}\right\}, $$
+and notice that this forms an orthogonal basis for the subspace $W=\text{Span}\,B$. Find the orthogonal projection of the vector 
+$$ \vec{y} = \begin{pmatrix} 1\\2\\3\end{pmatrix} $$
+onto $W$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		We will write these vectors as row vectors for this example, we have 
+		\begin{align*}
+				\text{proj}_W\vec{y} &= \frac{\langle \vec{y},(2,5,-1)\rangle}{||(2,5,-1)||^2}(2,5,-1) + \frac{\langle \vec{y}, (-2,1,1)\rangle }{||(-2,1,1)||^2}(-2,1,1) \\
+					&= \frac{9}{3)}(2,5,-1) + \frac{1}{2}(-2,1,1) \\
+					&= \left(-\frac{2}{5}, \frac{4}{3}, \frac{1}{5}\right)
+		\end{align*}
+		so 
+		$$ \text{proj}_W\vec{y} = \begin{pmatrix} -\frac{2}{5}\\\frac{4}{3}\\\frac{1}{5}\end{pmatrix} $$
+}{% comments
+}
+
+\content{
+\begin{example} A geometric interpretation:
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\subsubsection{Properties of Orthogonal Projections}
+
+\content{
+\begin{theorem} If $\vec{v}\in W$, where $W$ is a (finite dimensional) subspace of an inner product space $V$, then $\text{proj}_W\vec{v}=\vec{v}$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $W$ is a (finite dimensional) subspace of an inner product space $V$, and $\vec{v}\in V$, then $\text{proj}_W\vec{v}$ is the closest 
+vector in $W$ to $\vec{v}$, in the sense that 
+$$ ||\vec{v}-\text{proj}_W\vec{v}||\leq ||\vec{v}-\vec{y}|| $$
+for all vectors $\vec{y}\in W$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Recall that the set
+$$ B = \left\{ \begin{pmatrix} 2\\5\\-1\end{pmatrix},\begin{pmatrix} -2\\1\\1\end{pmatrix}\right\}, $$
+forms an orthogonal basis for the subspace $W=\text{Span}\,B$. Given the point 
+$$ \vec{y} = \begin{pmatrix} -2\\1\\3\end{pmatrix}, $$
+find the closest point in $W$ to $\vec{y}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		In the following, we denote the two vectors in the set $B$ by $\vec{u}_1$, and $\vec{u}_2$, respectively.  By previous theorem, this is precisely the point 
+\begin{align*} 
+		\text{proj}_W\vec{y} &= \frac{\langle \vec{y},\vec{u}_1\rangle }{||\vec{u}_1||^2}\vec{u}_1 +\frac{\langle \vec{y},\vec{u}_2\rangle}{||\vec{u}_2||^2} \\
+			&= -\frac{2}{30}\begin{pmatrix} 2\\5\\-1\end{pmatrix} + \frac{4}{3}\begin{pmatrix} -2\\1\\1\end{pmatrix} \\
+				&= \begin{pmatrix} -\frac{14}{5} \\ 1\\\frac{7}{5}\end{pmatrix}
+\end{align*}
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the function $\sin(x)$ on the interval $[-\pi,\pi]$. The third degree taylor polynomial of this function is 
+given by 
+$$ T_3(x) = x-\frac{x^3}{3!}. $$
+Let $W=\mathbb{P}_3$ be a subspace of the inner product space $C[-\pi,\pi]$, the space of all continuous functions on $[-\pi,\pi]$, with 
+inner product 
+$$\langle f,g\rangle = \int_{-\pi}^\pi fg\,dx. $$
+Find the closest point in $W$ to the vector $\vec{v}=\sin x$, given that 
+$$ \left\{1,x,x^2-\frac{\pi^2}{3}, x^3-\frac{3\pi^2}{5}x\right\} $$
+is an orthogonal basis for $\mathbb{P}_3$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+% 		This is done by computing the orthogonal projection of $\vec{v}$ onto $W = \text{Span}\left\{1,x,x^2-\frac{\pi^2}{3}, x^3-\frac{3\pi^2}{5}x\right\}$, which 
+% 		is given by 
+% 		$$\text{proj}_W\vec{v} = \frac{\langle \vec{v},p_1\rangle}{||p_1||^2} p_1 + \frac{\langle \vec{v},p_2\rangle}{||p_2||^2} p_2 +
+% 				\frac{\langle \vec{v},p_3\rangle}{||p_3||^2} p_3 +\frac{\langle \vec{v}, p_4\rangle}{||p_4||^2} p_4 $$
+% 		Now, since our inner product is given by an integral, we compute the following 
+% 		\begin{align*}
+% 				\frac{\langle \vec{v},p_1\rangle}{||p_1||^2} &= \frac{\int_{-\pi}^\pi 1 \cdot \sin x \,dx }{\int_{-\pi}^\pi 1 \cdot 1 \, dx} = 0 \\
+% 				\frac{\langle \vec{v},p_2\rangle}{||p_2||^2} &= \frac{\int_{-\pi}^\pi x \cdot \sin x \,dx }{\int_{-\pi}^\pi x \cdot x \, dx} = \frac{3}{\pi^2} \\
+% 				\frac{\langle \vec{v},p_3\rangle}{||p_3||^2} &= \frac{\int_{-\pi}^\pi \left(x^2-\frac{\pi^2}{3}\right) \cdot \sin x \,dx }{\int_{-\pi}^\pi  \left(x^2-\frac{\pi^2}{3}\right)^2 \, dx} = 0 \\
+% 				\frac{\langle \vec{v},p_4\rangle}{||p_4||^2} &= \frac{\int_{-\pi}^\pi \left(x^3-\frac{3\pi^2}{5}x\right) \cdot \sin x \,dx }{\int_{-\pi}^\pi \left(x^3-\frac{3\pi^2}{5}x\right)^2 \, dx} = -\frac{32(15\pi-\pi^3)}{2\pi^7} \\
+% 		\end{align*}
+% 		Where 
+% 		$$ p_1(x) = 1,\qquad p_2(x) = x,\qquad p_3(x) = x^2-\frac{\pi^2}{3},\qquad p_4(x) = x^3-\frac{3\pi^2}{5}x $$
+% 		After simplifying, $\text{proj}_W\vec{v}$ becomes 
+% 		$$\frac{3 \, x}{\pi^{2}} + \frac{7 \, {\left(15 \, \pi - \pi^{3}\right)} {\left(3 \, \pi^{2} x - 5 \, x^{3}\right)}}{2 \, \pi^{7}} $$
+% 		We can see in the following plot that while we lose the accuracy of the Taylor series close to zero, overall, this polynomial does much better (infact, it's the best a cubic polynomial can do on the interval $[-\pi,\pi]$!) than the Taylor series does 
+% 		over $[-\pi,\pi]$.
+% 		
+% 		\begin{figure}[h!]
+% 				\centering
+% 				\begin{subfigure}[b]{0.45\textwidth}
+% 						\begin{tikzpicture}
+% 						\draw[step=3.14/4,lightgray,thin] (-3.5,-2) grid (3.5,2);
+% 						\draw[black,thick,domain=-3.14:3.14] plot (\x,{sin(\x r)});
+% 						\draw[red,domain=-3.14:3.14] plot(\x,{\x-(1/6)*(\x*\x*\x)});
+% %						\draw[red, domain=-3.14:3.14] plot (\x, { (3*\x)/(pi^2) + (7/(2*(pi^7)))*(15*pi-pi^3)*(3*(pi^2)*\x-5*(\x^3))});
+% 						\draw[thick,<->] (-3.5,0)--(3.5,0);
+% 						\draw[thick,<->] (0,-2)--(0,2);
+% 						\node at (-3.14,0) [below=4pt,fill=white] {$-\pi$};
+% 						\node at (3.14,0) [below=4pt,fill=white] {$\pi$};
+% 								\foreach \y in {1,-1} {
+% 										\node at (0,\y) [left=3pt,fill=white] {\y};
+% 								}
+% 						\end{tikzpicture}
+% 						\caption{Taylor Series}
+% 				\end{subfigure}
+% 				\begin{subfigure}[b]{0.45\textwidth}
+% 				\begin{tikzpicture}
+% 						\draw[step=3.14/4,lightgray,thin] (-3.5,-2) grid (3.5,2);
+% 						\draw[black,thick,domain=-3.14:3.14] plot (\x,{sin(\x r)});
+% %						\draw[blue,domain=-3.14:3.14] plot(\x,{\x-(1/6)*(\x*\x*\x)});
+% 						\draw[red, domain=-3.14:3.14] plot (\x, { (3*\x)/(pi^2) + (7/(2*(pi^7)))*(15*pi-pi^3)*(3*(pi^2)*\x-5*(\x^3))});
+% 						\draw[thick,<->] (-3.5,0)--(3.5,0);
+% 						\draw[thick,<->] (0,-2)--(0,2);
+% 						\node at (-3.14,0) [below=4pt,fill=white] {$-\pi$};
+% 						\node at (3.14,0) [below=4pt,fill=white] {$\pi$};
+% 								\foreach \y in {1,-1} {
+% 										\node at (0,\y) [left=3pt,fill=white] {\y};
+% 								}
+% 				\end{tikzpicture}
+% 						\caption{Orthogonal Projection}
+% 				\end{subfigure}
+% 				\caption{Different approximations to $\sin x$.}
+% 		\end{figure}
+}{% comments
+}

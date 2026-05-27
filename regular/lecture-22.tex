@@ -1,0 +1,326 @@
+\subsection{Change of Basis}
+
+\content{
+Recall that if $V$ is a vector space, and if $B=\{\vec{v}_1,\dots,\vec{v}_n\}$ is a basis for 
+$V$, then for any $\vec{v}\in V$, there exist unique scalars $a_1,\dots,a_n$ such that 
+$$ \vec{v} = a_1\vec{v}_1+a_2\vec{v}_2+\dots+a_n\vec{v}_n. $$
+We denote this by 
+$$ [\vec{v}]_B = \begin{pmatrix} a_1\\a_2\\\vdots\\a_n\end{pmatrix}. $$
+
+Suppose we have two bases for $\R^2$, say 
+$$ \mathcal{B} = \left\{
+\left(\begin{matrix} 1 \\ 1\end{matrix}\right), 
+\left(\begin{matrix}-1 \\ 1\end{matrix}\right)
+\right\}, \quad
+\mathcal{C} = \left\{
+\left(\begin{matrix} 2\\1 \end{matrix}\right), 
+\left(\begin{matrix} -3\\0\end{matrix}\right)
+\right\}. $$
+Consider the vector $\vec{x}=\left(\begin{matrix} 0\\1\end{matrix}\right)$. We
+have that 
+$$ [\vec{x}]_\mathcal{B} = \left(\begin{matrix} \frac{1}{2} \\
+\frac{1}{2}\end{matrix}\right), \quad\text{and}\quad
+[\vec{x}]_\mathcal{C} = \left(\begin{matrix} 1 \\ \frac{2}{3}
+\end{matrix}\right). $$
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Let 
+$$ \vec{b}_1 = \left(\begin{matrix} 1\\1\end{matrix}\right), \quad 
+\vec{b}_2 = \left(\begin{matrix} -1 \\1 \end{matrix}\right). $$
+Then notice that the coordinates of $\vec{b}_1$ and $\vec{b}_2$ with respect to
+the basis $\mathcal{C}$ are 
+$$ [\vec{b}_1]_\mathcal{C} = \left(\begin{matrix} 1\\ \frac{1}{3}
+\end{matrix}\right), \quad 
+[\vec{b}_2]_\mathcal{C} = \left(\begin{matrix} -1\\1 \end{matrix}\right) . $$
+Now, since we are interested in finding a relationship between the two different
+coordinate vectors for the given vector $\vec{x}$, let us rewrite what the
+coordinate vector with respect to the basis $\mathcal{B}$ means. 
+\begin{equation}
+\vec{x} =\frac{1}{2}\left(\begin{matrix} 1\\1\end{matrix}\right) + 
+\frac{1}{2}\left(\begin{matrix} -1\\1\end{matrix}\right). \label{eqn:first-rep}
+\end{equation}
+All we have done at this point is rewrite the coordinate vector of $\vec{x}$
+with respect to $\mathcal{B}$ in terms of a linear equation of the basis vectors
+in $\mathcal{B}$. We still have not done anything with the basis $\mathcal{C}$.
+Let us consider the coordinate map associated with $\mathcal{C}$:
+$$ T:\R^2\rightarrow\R^2, \text{ where } T(\vec{x}) = [\vec{x}]_\mathcal{C}. $$
+Let's apply this function to both sides of equation (\ref{eqn:first-rep}).
+This gives us 
+\begin{eqnarray*}
+T(\vec{x}) &=& T\left( \frac{1}{2}\left(\begin{matrix} 1\\1\end{matrix}\right) + 
+\frac{1}{2}\left(\begin{matrix} -1\\1\end{matrix}\right)\right).
+\end{eqnarray*}
+Now, since $T$ is a linear transformation, we can rewrite the right hand side of
+this equation using the properties of $T$. 
+\begin{eqnarray*}
+T(\vec{x}) &=& T\left( \frac{1}{2}\left(\begin{matrix} 1\\1\end{matrix}\right) + 
+\frac{1}{2}\left(\begin{matrix} -1\\1\end{matrix}\right)\right) \\
+ &=& \frac{1}{2}T\left(\begin{matrix} 1\\1\end{matrix}\right) + 
+ \frac{1}{2}T\left(\begin{matrix} -1\\1\end{matrix} \right). 
+\end{eqnarray*}
+Now, since $T$ is a coordinate map, this can be rewritten as 
+\begin{eqnarray*}
+\left[\vec{x}\right]_\mathcal{C} &=& \frac{1}{2}\left[\left(\begin{matrix}
+1\\1\end{matrix}\right)\right]_\mathcal{C} + 
+ \frac{1}{2}\left[\left(\begin{matrix} -1\\1\end{matrix}\right)
+ \right]_\mathcal{C} \\
+    &=& \frac{1}{2}[\vec{b}_1]_\mathcal{C} + \frac{1}{2}
+    [\vec{b}_2]_\mathcal{C}
+\end{eqnarray*}
+Now, since both $[\vec{b}_1]_\mathcal{C}$ and $[\vec{b}_2]_\mathcal{C}$ are
+vectors in $\R^2$, this can be written as a matrix equation. 
+\begin{equation}
+[\vec{x}]_\mathcal{C} = \left(\begin{matrix} 
+[\vec{b}_1]_\mathcal{C} & [\vec{b}_2]_\mathcal{C} \end{matrix}\right) 
+\left(\begin{matrix} \frac{1}{2} \\ \frac{1}{2} \end{matrix}\right).
+\end{equation}
+As a final step, the vector $\left(\begin{matrix}
+\frac{1}{2}\\\frac{1}{2}\end{matrix}\right)$ is just the coordinate vector of
+$\vec{x}$. So this can be simplfied to 
+\begin{equation}
+[\vec{x}]_\mathcal{C} = \left(\begin{matrix} 
+[\vec{b}_1]_\mathcal{C} & [\vec{b}_2]_\mathcal{C} \end{matrix}\right) 
+[\vec{x}]_\mathcal{B}.
+\end{equation}
+So, the relationship between the two coordinate vectors of $\vec{x}$ is via a
+matrix multiplication. Thus if we know the coordinate of $\vec{x}$ with respect
+to $\mathcal{B}$, we simply need to know the matrix in the above equation, and
+that will allow us to compute the coordinate of $\vec{x}$ with repsect to
+$\mathcal{C}$. 
+
+The method employed in the above example works in any vector space, and the
+result is stated in the theorem below. 
+
+
+}{%comments
+Write $x = \frac{1}{2}\vec{b}_1 + \frac{1}{2}\vec{b}_2$ and apply the coordinate
+map onto coordinates of $C$. This can then be written as a matrix equation.
+}
+
+\content{
+\begin{theorem} Let $B=\{\vec{b}_1,\dots,\vec{b}_n\}$ and $C=\{\vec{c}_1,\dots,\vec{c}_n\}$ be bases of a 
+vector space $V$. Then there is a unique $n\times n$ matrix $\underset{C\leftarrow B}{P}$ such that 
+$$ [\vec{x}]_C = \underset{C\leftarrow B}{P} [\vec{x}]_B $$
+for every vector $\vec{x}\in V$. The columns of the matrix $\underset{C\leftarrow B}{P}$ are given by 
+the coordinate vectors of the vectors in basis $B$ with respect to the basis $C$.
+\end{theorem}
+This matrix is called the \textbf{change of basis matrix} (or \textbf{change of coordinates matrix}) 
+from $B$ to $C$.
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Consider the bases $B=\left\{\begin{pmatrix}
+1\\0\end{pmatrix},\begin{pmatrix} 0\\-1\end{pmatrix}\right\}$ 
+and $C=\left\{\begin{pmatrix} 1\\1\end{pmatrix},\begin{pmatrix} -1\\1\end{pmatrix}\right\}$ for $\R^2$. 
+Compute the change of basis matrix from $B$ to $C$.  Then use that matrix to compute the coordinates of the 
+vector $[\vec{x}]_\mathcal{B}=\begin{pmatrix} 2\\3\end{pmatrix}$ with respect to $C$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+        We set up the augmented matrix 
+        $$ \left(\begin{matrix} 1 & -1 & 1 & 0 \\ 
+        1 & 1 & 0 & -1 \end{matrix}\right). $$
+        After row reducing, we obtain 
+        $$ \left(\begin{matrix} 1 & 0 & \frac{1}{2} & -\frac{1}{2} \\
+        0 & 1 & -\frac{1}{2} & -\frac{1}{2} \end{matrix}\right). $$
+		$$ \underset{C\leftarrow B}{P} = \begin{pmatrix} \frac{1}{2} &
+        -\frac{1}{2} \\ -\frac{1}{2} & -\frac{1}{2}\end{pmatrix} . $$
+		Using this we can compute 
+		$$ [\vec{x}]_C = \underset{C\leftarrow B}{P}[\vec{x}]_B =
+         \begin{pmatrix} -\frac{1}{2}\\-\frac{5}{2}\end{pmatrix}. $$
+}{% comments
+}
+
+\content{
+\begin{example}
+Let $\mathcal{B}$ be the standard basis for $\R^4$ and let 
+$$ \mathcal{C} = \left\{
+    \left(\begin{matrix} 1\\-1\\0\\0\end{matrix}\right),
+    \left(\begin{matrix} 1\\1\\0\\0\end{matrix}\right),
+    \left(\begin{matrix} 0\\0\\1\\-1\end{matrix}\right),
+    \left(\begin{matrix} 0\\0\\1\\1\end{matrix}\right),
+    \right\} $$
+Show that $\mathcal{C}$ is a basis for $\R^4$, and determine the change of basis
+matrix $\underset{\mathcal{B}\leftarrow \mathcal{C}}{P}$. Also find 
+$\underset{\mathcal{C}\leftarrow \mathcal{B}}{P}$.
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+We create the augmented matrix 
+$$ \left(\begin{matrix} 1 & 0 & 0 & 0 & 1 & 1 & 0 & 0 \\
+    0 & 1 & 0 & 0 & -1 & 1 & 0 & 0 \\
+    0 & 0 & 1 & 0 & 0 & 0 & 1 & 1 \\
+    0 & 0 & 0 & 1 & 0 & 0 & -1 & 0 \end{matrix}\right). $$
+Since this is already in reduced row echelon form, we have that 
+$$ \underset{C\leftarrow B}{P} = \left(\begin{matrix} 
+    1 & 1 & 0 & 0 \\ -1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & -1 & 1 
+\end{matrix}\right). $$
+Now, this tells us that $[\vec{x}]_\mathcal{C} = \underset{C\leftarrow B}{P}
+[\vec{x}]_\mathcal{B}$. Since the columns of $\underset{C\leftarrow B}{P}$ are
+the coordinate vectors of a linearly independent set, this matrix is invertible.
+So we have that 
+$$ \left(\underset{C\leftarrow B}{P}\right)^{-1}[\vec{x}]_\mathcal{C} = 
+[\vec{x}]_\mathcal{B}. $$
+So we must have that $\underset{B\leftarrow C}{P} = \left(\underset{C\leftarrow
+B}{P}\right)^{-1}$.
+}{% comments
+}
+
+
+\content{
+\begin{example} Using the formula given above, compute the change of basis matrix $\underset{C\leftarrow B}{P}$
+where $B=\{1,t,t^2\}$ and $C=\{1,1-t,(1-t)^2\}$ are bases for $\mathbb{P}_2$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+The idea behind performing the same calculations on vector spaces that are not $\R^n$ is to use the fact that they are isomorphic to $\R^n$. Notice that 
+If we take the standard basis on $\mathbb{P}_2$, which happens to be the basis $B$ in this example, and we compute the coordinate vectors of both bases with 
+respect to the standard basis, we obtain
+\begin{align*} \
+		[1]_B = \begin{pmatrix} 1\\0\\0\end{pmatrix} &\quad [1]_B = \begin{pmatrix} 1\\0\\0\end{pmatrix} \\
+		[t]_B =\begin{pmatrix}0\\1\\0\end{pmatrix} &\quad [1-t]_B = \begin{pmatrix} 1\\-1\\0\end{pmatrix}\\
+		[t^2]_B = \begin{pmatrix}0\\0\\1\end{pmatrix} &\quad [(1-t)^2]_B = \begin{pmatrix} 1\\-2\\1\end{pmatrix}
+\end{align*}
+So, \textbf{in $\R^n$}, we wish to compute the change of basis matrix $\underset{C'\leftarrow B'}{P}$ for the bases 
+$$ B' = \left\{\begin{pmatrix} 1\\0\\0\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}\right\}, \quad
+		C' = \left\{\begin{pmatrix} 1\\0\\0\end{pmatrix},\begin{pmatrix} 1\\-1\\0\end{pmatrix},\begin{pmatrix} 1\\-2\\1\end{pmatrix}\right\}. $$
+Setting up the calculation above gives 
+$$ \begin{pmatrix} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & -1 & -2 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1\end{pmatrix}. $$
+Performing the row reduction gives 
+$$ \begin{pmatrix} 1 & 0 & 0 & 1 & 1 & 1 \\ 0 & 1 & 0 & 0 & -1 & -2\\ 0 & 0 & 1 & 0 & 0 & 1\end{pmatrix}. $$
+So the change of basis matrix is
+$$ \underset{C\leftarrow B}{P} = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2  \\ 0 & 0 & 1 \end{pmatrix}. $$
+Notice that this is not only the change of basis matrix $\underset{C'\leftarrow B'}{P}$, but also that of $\underset{C\leftarrow B}{P}$!
+As an example, we can see that if $\vec{p}(t) = t+t^2$, then 
+$$[t+t^2]_B = \begin{pmatrix} 0\\1\\1\end{pmatrix}$$
+So we have that 
+$$[t+t^2]_C = \underset{C\leftarrow B}{P} [t+t^2]_B = \begin{pmatrix} 1 & 1 & 1 \\ 0 & -1 & -2 \\0 & 0 & 1 \end{pmatrix}\begin{pmatrix} 0\\1\\1\end{pmatrix} = \begin{pmatrix} 2\\-3\\1\end{pmatrix}.$$
+Which yields
+$$\vec{p}(t) = 2-3(1-t)+(1-t)^2. $$
+}{% comments
+}
+
+\content{
+\begin{definition} Let $(a,b)$ (or $[a,b]$) be an interval in $\R$, then the set
+of all continuous functions on $(a,b)$ (or $[a,b]$) is denoted $C(a,b)$ (or
+$C[a,b]$). This set is a vector space, and is infinite dimensional. We can also
+consider the set of all continuous functions on all of $\R$, denoted $C(\R)$.
+\end{definition}
+\begin{example}
+Consider the vector space $C(\R)$, and let $H$ be the subspace 
+$$ H = \text{Span}\{1,\cos t, \cos^2 t, \cos^3 t\}. $$
+It can be shown that the set $\mathcal{B} = 
+\{1,\cos t,\cos^2 t, \cos^3 t\}$ is a basis for $H$. It can also be shown that 
+$\mathcal{C} = \{1,\cos t, \cos 2t, \cos 3t\}$ is a basis for $H$. We can use
+this information to easily calculate integrals such as 
+$$ \int (7+8\cos^3 t-12\cos^2 t)\,dt. $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Let $f(t) = 7+8\cos^3 t -12 \cos^2 t$. We wish to simplify this into terms of
+the basis $\mathcal{C}$, since those are easier to integrate. So we wish to
+compute the change of basis matrix 
+$$ \underset{C\leftarrow B}{P} = \left(\begin{matrix} 
+    [\vec{b}_1]_C & [\vec{b}_2]_C & [\vec{b}_3]_C & [\vec{b}_4]_C 
+\end{matrix}\right). $$
+We can use the following identities to do this. 
+\begin{eqnarray*}
+\cos^2 t = \frac{1}{2} + \frac{1}{2}\cos 2t \\
+\cos^3 t = \frac{3}{4}\cos t + \frac{1}{4} \cos 3t
+\end{eqnarray*}
+Thus the change of basis matrix is given by 
+$$ 
+\underset{C\leftarrow B}{P} = \left(\begin{matrix} 
+1 & 0 & \frac{1}{2} & 0 \\
+0 & 1 & 0 & \frac{3}{4} \\
+0 & 0 & \frac{1}{2} & 0 \\
+0 & 0 & 0 & \frac{1}{4} \end{matrix}\right). $$
+Thus, instead of substituting and combining like terms to simplify the
+expression for $f(t)$, let us compute the coordinate of $f(t)$ with respect to
+the basis $\mathcal{B}$, and use the change of basis matrix to compute it's
+coordinate with respect to $\mathcal{C}$. We have 
+$$ [f(t)]_\mathcal{B} = \left(\begin{matrix} 7\\0\\-12\\8\end{matrix}\right). $$
+So 
+$$ [f(t)]_\mathcal{C} = \underset{C\leftarrow B}{P} [f(t)]_\mathcal{B} = 
+\left(\begin{matrix} 
+1 & 0 & \frac{1}{2} & 0 \\
+0 & 1 & 0 & \frac{3}{4} \\
+0 & 0 & \frac{1}{2} & 0 \\
+0 & 0 & 0 & \frac{1}{4} \end{matrix}\right)\left(\begin{matrix} 
+7\\0\\-12\\8\end{matrix}\right) = \left(\begin{matrix} 
+1\\6\\-6\\2\end{matrix}\right). $$
+This tells us that another way to write $f(t)$ is 
+$$ f(t) = 1 + 6\cos t -6 \cos 2t +2 \cos 3t. $$
+Thus the integral above can be rewritten as 
+$$ \int (1 + 6\cos t -6 \cos 2t +2 \cos 3t)\,dt. $$
+}{% comments
+$\cos^3 t = \frac{3}{4}\cos t + \frac{1}{4}\cos 3t$.
+}
+
+\subsubsection{The Matrix of a Linear Transformation} 
+\content{
+\begin{theorem} Let $T:V\rightarrow W$ be a linear transformation, and let $B=\{\vec{b}_1,\dots\vec{b}_n\}$ be a basis for 
+$V$ and let $C = \{\vec{c}_1,\dots,\vec{c}_m\}$ be a basis for $W$. Then there exists a unique $m\times n$ 
+matrix $A$ such that 
+$$ [T(\vec{x})]_C = A[\vec{x}]_B $$
+for all $\vec{x}\in V$. 
+\end{theorem}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Notice that we can write
+\begin{align*}
+		[T(\vec{x})]_C &= [T(a_1\vec{b}_1+a_2\vec{b}_2+\cdots+a_n\vec{b}_n)]_C\\
+			&= [a_1T(\vec{b}_1)+a_2T(\vec{b}_2)+\cdots+a_nT(\vec{b}_n)]_C\\
+			&= a_1[T(\vec{b}_1)]_C+a_2[T(\vec{b}_2)]_C+\cdots+a_n[T(\vec{b}_n)]_C\\
+			&= \begin{pmatrix} [T(\vec{b}_1)]_C & [T(\vec{b}_2)]_C & \cdots & [T(\vec{b}_n)]_C\end{pmatrix}[\vec{x}]_B
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{example} Let $D:\mathbb{P}_3\rightarrow \mathbb{P}_2$ be the derivative operator, and let 
+		$\mathbb{P}_3$ and $\mathbb{P}_2$ both have the standard basis ($B=\{1,t,t^2,t^3\}$ for $\mathbb{P}_3$, and $C=\{1,t,t^2\}$ for $\mathbb{P}_2$).  Find the matrix of the map $T$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		First we compute the image of each of the basis vectors in $\mathbb{P}_3$ under $D$. 
+		\begin{align*} 
+				D(1) &= 0\\
+				D(t) &= 1\\
+				D(t^2) &= 2t\\
+				D(t^3)&=3t^2
+		\end{align*}
+		Then we compute the coordinate vectors of each of these images in $\mathbb{P}_2$, (with respect to the standard basis, since that is 
+		what is assumed in the problem):
+		\begin{align*}
+				[D(1)]_C = [0]_C &= \begin{pmatrix} 0\\0\\0\end{pmatrix}\\
+						[D(t)]_C = [1]_C &= \begin{pmatrix} 1\\0\\0\end{pmatrix}\\
+				[D(t^2)]_C = [2t]_C &= \begin{pmatrix} 0\\2\\0\end{pmatrix}\\
+				[D(t^3)]_C = [3t^2]_C &=\begin{pmatrix} 0\\0\\3\end{pmatrix}
+		\end{align*}
+		So, the matrix of the linear transformation $D$ with respect to the basis $B$ and $C$ (this is often denoted $\mathcal{M}(D,B,C)$), is given by 
+		$$\mathcal{M}(D,B,C)=\begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3\end{pmatrix}. $$
+				As an example, let us calculate $D(\vec{p})$, where $\vec{p}=15-3t^2+6t^3$. We have that $[\vec{p}]_B=\begin{pmatrix} 15\\0\\-3\\6\end{pmatrix}$. So
+						$$ [D(\vec{p})]_C = \mathcal{M}(D,B,C) \begin{pmatrix} 15\\0\\-3\\6\end{pmatrix} = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3\end{pmatrix}\begin{pmatrix} 15\\0\\-3\\6\end{pmatrix}
+								= \begin{pmatrix} 0\\-6\\18\end{pmatrix} $$
+		It is easy to see that this gives us $D(\vec{p}) = -6t+18t^2$. 
+}{% comments
+}
+

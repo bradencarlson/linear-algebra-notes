@@ -1,0 +1,99 @@
+\content{
+Now, how to pick the right strategy? 
+}{% presentation
+\vspace{6in}
+\begin{definition}
+The number $v_R$ is called the value of the game to player $R$, and is given by 
+$$ v_R = \max_{x\in X}\min_j \vec{x}^T \vec{a}_j. $$
+\end{definition}
+}{% nopresentation
+Let us first see what happens when player $R$ chooses strategy $\vec{x}$ and player
+$C$ chooses strategy $\vec{y}$, where $\vec{x}$ and $\vec{y}$ are probability
+vectors. If $A$ is the payout matrix for the game, it can be shown that the expected value of each round 
+is given by $\vec{x}^TA\vec{y}$. We will denote this vector by 
+$$ E(\vec{x},\vec{y}) = \vec{x}^TA\vec{y}. $$
+What this number represents is the average amount of money that player $C$ will
+have to pay player $R$ per round. So $R$ wishes to choose the strategy $\vec{x}$
+such that this number is positive, and $C$ wishes to choose the strategy
+$\vec{y}$ such that this number is negative. 
+}{% comments
+\begin{itemize}
+\item compute expected value of two strategies $\vec{x}$ and $\vec{y}$ for
+payoff matrix $A\in M_{m\times n}$: $E(\vec{x},\vec{y}) = \vec{x}^TA\vec{y}$.
+\item $E(\vec{x},\vec{y})$ represents the average amount that player $C$ pays
+$R$ per game.
+\item if player $R$ chooses strategy $\hat{x}$ and player $C$ found out what
+$\hat{x}$ was, they would choose their strategy $\vec{y}$ to minimize 
+$E(\hat{x},\vec{y})= \hat{x}^TA\vec{y}$. 
+\item It can be shown that this minimum occurs at one of the pure strategies
+$e_i$. 
+\item Define $v(x) = \min_j E(\hat{x},e_j) = \min_j \hat{x}^Ta_j$. This is the
+number that $C$ looks at when choose the pure strategy to follow. 
+\item $R$'s goal is to maximize the possible payout regarless of what strategy
+$C$ follows, that is, $R$ wants to find a strategy $\vec{x}$ such that 
+$v(\vec{x}) = v_R := \max_x v(x)$. 
+$$ v_R = \max_x v(x) = \max_x \min_j x^Ta_j. $$
+\end{itemize}
+}
+
+
+\content{
+Of course, player $C$ could do a similar analysis, except that she wants to pick
+a strategy $y$, for which player $R$ could pick a strategy $\vec{x}$ satisfying 
+$$ \max_{x\in X} \vec{x}^TA\vec{y} = \max_j \vec{e}_jA\vec{y} = \max_j
+\vec{r}_j^T\vec{y}. $$ 
+Player $C$ then wants to minimize this number by choosing $y$, so she wants a
+strategy satisfying 
+$$ \min_{y\in Y} \max_j \vec{r}_j^T \vec{y}. $$
+
+\begin{definition} The number 
+$$v_C = \min{y\in Y}\max_j \vec{r}_j^T\vec{y} $$
+is called the value of the game for player $C$. This is the least that $C$ has
+to loose regarless of what $R$ can do. 
+\end{definition}
+
+\begin{theorem} For any matrix game $v_R=v_C$. This common value is known as the
+value of the game. 
+\end{theorem}
+
+\begin{theorem} Every matrix game has optimal strategies. 
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+\content{
+Consider the case where $A$ is a $2\times n$ matrix. In this case, the value
+$v_R$ is fairly easy to compute. Let 
+$$ A = \left(\begin{matrix} 
+a_{11} & a_{12} & \cdots & a_{1n} \\
+a_{21} & a_{22} & \cdots & a_{2n}
+\end{matrix}\right). $$
+Player $R$ wishes to minimize $v(\vec{x})$. Now since $\vec{x}\in \R^2$,
+$\vec{x}$ must take the form 
+$$ \vec{x} = \left(\begin{matrix} 1-t \\ t\end{matrix}\right) $$
+for $t\in[0,1]$. In this case it is easy to plot $v(\vec{x}(t))$ and see the
+maximum value to determine an optimaly strategy for player $R$. 
+
+\begin{example}
+Let $A$ be the payout matrix 
+$$ A = \left(\begin{matrix} 1 & 5 & 3 & 6 \\
+4 & 0 & 1 & 2 
+\end{matrix}\right). $$
+Find the value of the game, and an optimal strategy for player $R$. 
+\end{example}
+\hfill\begin{tikzpicture}
+\begin{axis}[xmin=0,xmax=1,ymin=0,ymax=6,grid=both,grid style={draw=gray!50}]
+
+\end{axis}
+\end{tikzpicture}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+}{% comments
+Compute 
+$$ v(\vec{x}(t)) = \min_j \vec{x}(t)^T \vec{a}_j. $$
+Graph each line and look at minimum everywhere, then want to find the max of
+that line. 
+}

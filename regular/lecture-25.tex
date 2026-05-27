@@ -1,0 +1,265 @@
+\content{
+\begin{example}
+Find the eigenvalues and the corresponding eigenvectors of the matrix 
+$$ A = \left(\begin{matrix} 
+    1 & -4 \\ 4 & 6 \end{matrix}\right) $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+We set up the equation 
+$$ \det(A-\lambda I) = 0. $$
+The matrix $A-\lambda I$ is given by 
+$$ \left(\begin{matrix} 1-\lambda & -4 \\ 4 & 6-\lambda \end{matrix}\right). $$
+So, taking the determinant of this matrix, and setting it equal to zero, we have 
+$$ (1-\lambda)(6-\lambda)+16 = 0. $$
+Simplifying this and finding the roots gives us that this matrix has no real
+eigenvalues (which is fine, it just means that there are no real eigenvectors of
+this matrix).
+}{% comments
+}
+
+\content{
+\begin{example}
+Find the eigenvalues and the corresponding eigenvectors of the matrix 
+$$ A = \left(\begin{matrix} 
+6 & -2 & 0 \\ -2 & 9 & 0 \\ 5 & 8 & 3 
+\end{matrix}\right). $$
+\end{example}
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Performing the same process that we did on the matrix in the previous example,
+we find that the eigenvalues of $A$ are given by $ \lambda_1 =10$,
+$\lambda_2=5$,  and $\lambda_3=3$. To find the eigenvectors corresponding to the
+eigenvalue $10$, we wish to find a nonzero vector $\vec{x}$ such that 
+$$ A\vec{x} = 10\vec{x}. $$
+We can do this by solving the equation 
+$$ (A-10I)\vec{x} = \vec{0}.$$
+The augmented matrix of this system is 
+$$ A = \left(\begin{matrix} 
+-4 & -2 & 0 & 0 \\ -2 & -1 & 0 & 0 \\ 5 & 8 & -7 & 0 
+\end{matrix}\right), $$
+which, when row reduced, gives us 
+$$ \left(\begin{matrix} 
+    1 & 0 & \frac{7}{11} & 0 \\
+    0 & 1 & -\frac{15}{11} & 0 \\
+    0 & 0 & 0 & 0
+\end{matrix}\right). $$
+So the parametric equation of the system is 
+$$ \left(\begin{matrix} 
+    x_1\\x_2\\x_3\end{matrix}\right) = t \left(\begin{matrix}
+    -\frac{7}{11} \\ \frac{15}{11} \\ 1 \end{matrix}\right).
+    $$
+All we need is a single nonzero solution, so we can choose the value of $t$ that
+we want (as long as it's not zero), in this case, if we set $t=11$, then we have
+that one eigenvector corresponding to the eigenvalue 10 is 
+$$ \left(\begin{matrix} 
+    -7\\14\\11
+\end{matrix}\right). $$
+We can repeat this process for each of the other two eigenvalues of $A$, and we
+find that the vectors 
+$$ \left(\begin{matrix} 
+    2\\1\\9\end{matrix}\right)\text{ and }
+\left(\begin{matrix}
+    0\\0\\1\end{matrix}\right) $$
+are eigenvectors corresponding to the eigenvalues $5$ and $3$, respectively. 
+
+}{% comments
+}
+
+\subsection{Diagonalization}
+
+\content{
+\begin{example} Let $D=\begin{pmatrix} 5 & 0 \\ 0 & 3 \end{pmatrix}$ and compute $D^3$. Can this formula be generalized to $D^k$ for any $k> 0$?
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+It is easily calculated that 
+$$ D^3 = \begin{pmatrix} 5^3 & 0 \\ 0 & 3^3\end{pmatrix}, $$
+and in general 
+$$ D^k=\begin{pmatrix} 5^k & 0 \\ 0 & 3^k\end{pmatrix}.$$
+Note: This works for any size diagonal matrix, not just $2\times 2$ matrices. 
+}{% comments
+}
+
+\content{
+\begin{example} Given that $A = PDP^{-1}$, where $D$ is given above, and 
+$$A=\begin{pmatrix} 7 & 2 \\ -4 & 1\end{pmatrix},\quad P=\begin{pmatrix} 1 & 1 \\ -1 & -2\end{pmatrix} $$
+find a formula for $A^k$.
+\end{example}
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		It can be shown that 
+		$$ A^k = PD^kP^{-1} $$
+		so that 
+		\begin{align*}
+				A^k &= \begin{pmatrix} 1 & 1 \\ -1 & -2\end{pmatrix}\begin{pmatrix} 5^k & 0 \\ 0 & 3^k\end{pmatrix}\begin{pmatrix}2 & 1 \\ -1 & -1\end{pmatrix} \\
+					&= \begin{pmatrix} 2\cdot 5^k-3^k & 5^k-3^k\\ -2\cdot 5^k+2\cdot 3^k & -1\cdot 5^k+2\cdot 3^k\end{pmatrix}
+		\end{align*}
+From this example and the last, we can see that diagonal matrices are really
+nice to work with: they are easy to perform computations with by hand, and they
+can be used to compute powers of matrices which otherwise would be extremely
+difficult. In this section we are interested in studying the relationship that
+we have this in example, namely, given a square matrix $A$, when can we find an
+invertible matrix $P$ and a diagonal matrix $D$ such that 
+$A = PDP^{-1}$? If this is even possible, how can we find the matrices $P$ and
+$D$?
+}{% comments
+}
+
+\content{
+\begin{definition} A square matrix $A$ is said to be \textbf{diagonalizable} if $A$ is similar to a diagonal matrix.
+\end{definition}
+}{% presentation
+}{% nopresentation
+If we wish to find matrices $P$ and $D$ such that $A=PDP^{-1}$, notice that this
+equation can be written as $AP=PD$. Also notice that since $D$ is a diagonal
+matrix, the matrix $PD$ is the matrix you obtain when you scale the columns of
+$P$ by the values of $D$. For example:
+$$ \left(\begin{matrix} 1 & 3 \\ 0 & 1 \end{matrix}\right) 
+\left(\begin{matrix} 2  & 0 \\ 0 & -1 \end{matrix}\right) = 
+\left(\begin{matrix} 2 & -3 \\ 0 & -1 \end{matrix}\right). $$
+Also notice that the columns of $AP$ are just $A$ times the columns of $P$. So
+the columns of $P$, when multiplied by the matrix $A$, should equal scalar
+multiples of the columns of $P$. In otherwords, $P$ should be made up of
+eigenvectors of the matrix $A$, and $D$ should be made up of the eigenvalues of
+$A$! Since we need $P$ to be a square matrix (it must be invertible), this leads
+us to the following theorem. 
+}{% comments
+}
+
+
+\content{
+\begin{theorem} Let $A$ be an $n\times n$ matrix, $A$ is diagonalizable if and only if $A$ has $n$ linearly independent 
+eigenvectors.
+\end{theorem} 
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{theorem}
+If $A$ is a $n\times n$ matrix with $n$ distinct eigenvalues, then $A$ has $n$ linearly
+independent eigenvectors, and thus $A$ is diagonalizable. 
+\end{theorem}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{example} Diagonalize the following matrix, if possible.
+$$ A = \left(\begin{matrix} 
+    3 & -2 & 3 \\
+    0 & -1 & 0 \\
+    6 & 7 & -4 
+\end{matrix}\right). $$
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+		The characteristic equation of $A$ can be shown to be the polynomial 
+		$$ (\lambda +6)(\lambda -5)(\lambda + 1)=0$$
+		So $\lambda =-6$, $\lambda =5$, and $\lambda=-1$ are the eigenvalues of $A$.  Computing the appropriate null spaces, we can see that the eigenspaces of $A$ are spanned by the 
+		following vectors:
+		\begin{align*}
+				\lambda=-6 & \quad\begin{pmatrix} -1\\0\\3\end{pmatrix} \\
+				\lambda=5 & \quad\begin{pmatrix} 3\\0\\2\end{pmatrix} \\
+                \lambda=-1 & \quad \left(\begin{matrix}
+                -3\\6\\8\end{matrix}\right). 
+		\end{align*}
+		So, by the previous theorem and remark, we have that $A=PDP^{-1}$, where 
+		$$ D=\begin{pmatrix} -6 & 0 & 0 \\ 0 & 5 & 0 \\0 & 0 &
+        -1\end{pmatrix},\quad P=\begin{pmatrix} 
+            -1 & 3 &  -3 \\
+            0 & 0 & 6 \\
+            3 & 2 & 9 
+        \end{pmatrix} $$
+		Notice that the order of the columns matters (i.e. the eigenvector corresponding to the eigenvalue 1 is in the first column of $P$, since 1 is in the first column of $D$).
+}{% comments
+$\lambda=-6:$
+$$ \vec{v}_1 = (-1,0,3) $$
+$\lambda=5$:
+$$ \vec{v}_2 = (3,0,2) $$
+$\lambda=-1$:
+$$ \vec{v}_3 = (-3,6,8). $$
+}
+
+\content{
+\begin{example} Diagonalize the following matrix, if possible.
+$$ A=\begin{pmatrix} 2 & 4 & 3 \\ -4 & -6 & -3 \\ 3 & 3 & 1 \end{pmatrix}. $$
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+
+The eigenvalues and corresponding bases for the eigenspaces of $A$ are given as follows
+\begin{align*}
+		\lambda=1 &\quad\begin{pmatrix} -1\\1\\0\end{pmatrix} \\
+				\lambda = -2 & \quad\begin{pmatrix} 1\\-1\\1\end{pmatrix}
+\end{align*}
+Since $A$ does not have 3 linearly independent eigenvectors, $A$ is not diagonalizable.
+}{% comments
+$ \lambda=-2$: 
+$$ \vec{v}_1 = (-1,1,0) $$
+$\lambda=1$:
+$$\vec{v}_2 = (1,-1,1) . $$
+}
+
+
+
+\subsubsection{Matrices with non-distinct eigenvalues}
+
+\content{
+\begin{theorem} Let $A$ be an $n\times n$ matrix whose distinct eigenvalues are $\lambda_1,\dots,\lambda_k$.
+\begin{enumerate} 
+\item The matrix $A$ is diagonalizable if and only if the sum of the dimensions of each of 
+its eigenspaces equals $n$.
+\item If $A$ is diagonalizable, and $\mathcal{B}_k$ is a basis for the eigenspace corresponding to the eigenvalue 
+$\lambda_k$, then the collection of all vectors from the set $\mathcal{B}_1,\dots,\mathcal{B}_k$ forms a basis for $\R^n$.
+\end{enumerate}
+\end{theorem}
+}{% presentation
+}{% nopresentation
+In other words, in order to diagonalize a matrix, it is ok to have a reapeated
+eigenvalue, as long as the total number of linearly independent eigenvectors we
+obtain is equal to $n$. If there are less than $n$ linearly independent
+eigenvectors, then the matrix is not diagonalizable. 
+}{% comments
+}
+
+
+\content{
+\begin{example} Diagonalize the following matrix, if possible.
+$$ A=\begin{pmatrix} 5 & 0 & 0 & 0 \\ 0 & 5 & 0 & 0 \\ 1 & 4 & -3 & 0 \\ -1 & -2 & 0 & -3 \end{pmatrix} $$
+\end{example}
+
+}{% presentation
+\vspace{4in}
+}{% nopresentation
+Since this matrix is upper triangular, the eigenvalues are the entries on the main diagonal.  Computing bases for the eigenspaces of $A$ gives 
+\begin{align*}
+		\lambda=5 & \quad\begin{pmatrix} -8\\4\\1\\0\end{pmatrix},\,\begin{pmatrix} -16\\4\\0\\1\end{pmatrix}\\
+		\lambda=-3 & \quad\begin{pmatrix} 0\\0\\1\\0\end{pmatrix},\,\begin{pmatrix}0\\0\\0\\1\end{pmatrix}
+\end{align*}
+So, since both of the eigenspaces of $A$ have dimension 2, their sum is 4, so by the previous theorem, $A$ is diagonalizable, and $A=PDP^{-1}$, where
+$$ D=\begin{pmatrix} 5 & 0 &0 & 0 \\ 0 & 5 & 0 & 0 \\ 0 & 0 & -3 & 0 \\ 0 & 0 & 0 & -3\end{pmatrix} ,\quad P=\begin{pmatrix} -8 & -16 & 0 & 0 \\4&4&0&0\\1&0&1&0\\0&1&0&1\end{pmatrix}. $$
+}{% comments
+$A=PDP^{-1}$ where 
+$$ S = \left(\begin{matrix} 
+0 & 0 & -16 & -8 \\
+0 & 0 & 4 & 4 \\
+0 & 1 & 0 & 1 \\
+1 & 0 & 1 & 0\end{matrix}\right)$$
+and 
+$$ D = diag(-3,-3,5,5). $$
+}

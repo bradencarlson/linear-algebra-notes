@@ -1,0 +1,231 @@
+%% Lecture 6 - Section 3.1 and 3.2
+
+\subsection{Introduction to Determinants}
+
+\content{
+Recall from the last lecture that a $2\times 2$ matrix is invertible if and only if it's determinant is nonzero.  We wish to generalize this to matrices of size $n\times n$. There is a great introduction to 
+this in the beginning of section 3.1. We used row reduction on a $2\times 2$ matrix to determine what the determinant of a $2\times 2$ matrix was, and to see that it begin nonzero was valuable, we could do the same 
+with the following $3\times 3 $ matrix 
+$$A= \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}, $$
+and we would arrive at the conclusion that $A$ is invertible if and only if 
+$$ a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}+a_{13}a_{21}a_{32}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}-a_{13}a_{22}a_{31}\neq 0 .$$
+Which is the determinant of the $3\times 3$ matrix $A$. We wish to define the determinant of larger matrices.
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+}{% comments
+}
+
+\content{
+\begin{definition} Let $A$ be an $n\times n$ matrix, $A_{ij}$ denotes the $(n-1)\times(n-1)$ matrix obtained by removing row $i$ and column $j$ from $A$. 
+\end{definition}
+
+}{% presentation
+\vspace{1in}
+}{% nopresentation
+		\begin{example} Let $A=\begin{pmatrix} 1 & 0 & 3 \\ 0 & 1 & 0 \\ 0 & 1 & -1\end{pmatrix}$. Then we can compute each of the following:
+		\begin{align*}
+				A_{11} = \begin{pmatrix} 1 & 0 \\ 1 & -1\end{pmatrix}, &\quad A_{12} = \begin{pmatrix} 0 & 0 \\ 0 & -1\end{pmatrix}, \\ A_{13} = \begin{pmatrix} 0 & 1 \\ 0 & 1 \end{pmatrix} , &\quad
+				A_{21} = \begin{pmatrix} 0 & 3 \\ 1 & -1\end{pmatrix}, \\ A_{22} = \begin{pmatrix} 1 & 3 \\ 0 & -1\end{pmatrix},&\quad A_{23} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}, \\
+				A_{31} = \begin{pmatrix} 0 & 3 \\ 1 & 0 \end{pmatrix}, &\quad A_{32} = \begin{pmatrix} 1 & 3 \\ 0 & 0\end{pmatrix}, \\ A_{33} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}.
+		\end{align*}
+		\end{example}
+}{% comments
+}
+
+\content{
+\begin{definition} Let $A$ be an $n\times n$ matrix, then $\det(A)$ is defined to be 
+		$$ \det(A) = \sum_{i=1}^n  (-1)^{1+i}a_{1i}\det(A_{1i}). $$
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{definition} If $A$ is an $n\times n$ matrix, then we call $(-1)^{i+j}\det(A_{ij})$ the \textbf{$(i,j)$-cofactor} of $A$. 
+We will often write $C_{ij}$ for $(-1)^{i+j}\det(A_{ij})$, that is, $C_{ij} =
+(-1)^{i+j}\det(A_{ij})$.
+\end{definition}
+}{% presentation
+\vspace{1in}
+With this definition, we can write 
+$$ \det(A) = \sum_{i=1}^n a_{1i}C_{1i}. $$
+}{% nopresentation
+The sign in the $(i,j)$-cofactor depends on the position of $a_{ij}$ and can be
+found using the following checkered pattern
+$$ \left(\begin{matrix} + & - & \cdots \\
+    - & + & \cdots \\
+    \vdots & \vdots & \ddots \\
+\end{matrix}\right). $$
+For example, to determine the sign of the cofactor $C_{13}$, in the checkered
+pattern above we navigate to the first row, third column, and we see that there
+is a plus sign there.  Thus $C_{13}$ is a positive one times the determinant of
+the matrix obtained by eliminating row one and column 3 of the matrix we are
+working with. 
+}{% comments
+So, the definition of the determinant given above is often called a
+\textbf{cofactor expansion}.
+
+The sign in the $(i,j)$-cofactor depends on the position of $a_{ij}$ and can be
+found using the following checkered pattern
+$$ \left(\begin{matrix} + & - & \cdots \\
+    - & + & \cdots \\
+    \vdots & \vdots & \ddots \\
+\end{matrix}\right) $$
+}
+
+\content{
+\begin{example}
+Given the matrix 
+$$ A = \left(\begin{matrix} 1 & 0 & 0 \\
+    7 & 3 & 2 \\
+    1 & 3 & -2 \end{matrix}\right), $$
+find $C_{11}$, $C_{23}$, and $C_{31}$.
+\end{example}
+}{% presentation
+\vspace{3in}
+}{% nopresentation
+By definition, we have that 
+\begin{align*}
+    C_{11} &= (-1)^{1+1}\det(A_{11}) = (1)\det\left(\begin{matrix} 3 & 2 \\ 3
+    -2 \end{matrix}\right) = 1(-6-6) = -12 \\
+    C_{23} &= (-1)^{2+3}\det(A_{23}) = (-1)\det\left(\begin{matrix} 
+        1 & 0 \\ 1 & 3 \end{matrix}\right) = (-1)(3) = -3 \\
+    C_{31} &= (-1)^{3+1}\det(A_{31}) = (1)\det\left(\begin{matrix} 
+        0 & 0\\ 3 & 2 \end{matrix}\right)= 0. 
+\end{align*}
+}{% comments
+}
+
+
+\content{
+\begin{example} Compute the determinant of $A=\begin{pmatrix} 2 & -1 & 3 \\ 0 & 2 & 3 \\ 0 & 1 & 1 \end{pmatrix}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+By definition, we have that 
+\begin{align*}
+		\det(A) &= \sum_{i=1}^3 (-1)^{1+i}a_{1i}\det(A_{1i}) \\
+        &= a_{11} C_{11} + a_{12}C_{12} + a_{13}C_{13} \\
+		&= a_{11}\det(A_{11})-a_{12}\det(A_{12})+a_{13}\det(A_{13})\\
+		&= 2\text{det}\left(\begin{matrix} 2 & 3 \\ 1 & 1 \end{matrix}\right)-(-1)\text{det}\left(\begin{matrix} 0 & 3 \\ 0 & 1\end{matrix}\right)+3\text{det}\left(\begin{matrix} 0 & 2 \\ 0 & 1\end{matrix}\right) \\
+		&= 2(-1)+0+0\\
+		&= -2.
+\end{align*}
+Notice that what this computation is doing is going across the first row of the
+matrix $A$, taking each entry in that row, and multiplying it by the cofactor of
+$A$ corresponding to that entry of the matrix.  The next theorem tells us that
+there is nothing special about doing this with the first row, or even a row at
+all, we can play the same game with any row and any column of $A$.
+}{% comments
+}
+
+\content{
+\begin{theorem} If $A$ is a $n\times n$ matrix, then the determinant of $A$ can be computed using a \textbf{cofactor expansion} along any row or column. That is,
+$$ \det(A) = \sum_{i=1}^{n} a_{ji}C_{ji} $$
+for any $j\in \{1,2,\dots,n\}$. Or 
+$$ \det(A) = \sum_{i=1}^n a_{ij}C_{ij} $$
+for any $j\in\{1,2,\dots,n\}$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Compute the determinant of the matrix $A=\begin{pmatrix} 1 & 4 & 0 \\ 3 & 2 & 0 \\ 8 & 1 & 2 \end{pmatrix}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}
+}{% nopresentation
+Like we discussed in the example before the previous theorem, it does not matter
+which row or column we choose to perform a cofactor expansion.  In general, we
+wish to use a row or column with many zeros in it, as this will simplify the
+computation we need to perform. With this in mind, let us perform a cofactor
+expansion along column 3 to compute the determinant of $A$.
+\begin{align*}
+    \det(A) &= a_{13} C_{13} + a_{23}C_{23} + a_{33}C_{33} \\
+    &= 0 C_{13} + 0C_{23} + 2 \det\left(\begin{matrix} 1 & 4 \\ 3 & 2
+    \end{matrix}\right) \\
+    &= 2(2-12) = -20.
+\end{align*}
+Notice that it does not matter which column or row we choose, we could also
+perform a cofactor expansion along row 2 and get the same result. 
+\begin{align*}
+		\det(A) &= a_{21}C_{21} + a_{22}C_{22} + a_{23}C_{23} \\
+        &= \sum_{i=1}^3 (-1)^{2+i}a_{i2}\det(A_{i2}) \\
+		&= -a_{12}\det(A_{12})+a_{22}\det(A_{22})-a_{32}\det(A_{32}) \\
+		&= -4\det\left(\begin{matrix} 3 & 0 \\ 8 & 2 \end{matrix}\right)+
+        2\det\left(\begin{matrix} 1 & 0 \\ 8 & 2\end{matrix}\right)
+        -1\det\left(\begin{matrix} 1 & 0 \\ 3 & 0\end{matrix}\right) \\
+		&= -4(6)+2(2)-1(0)\\
+		&= -20.
+\end{align*}
+}{% comments
+}
+
+\content{
+\begin{example} Compute the determinant of the matrix $A=\begin{pmatrix} 1 & 3 & 9 & 3 \\ 0 & 2 & 9 & 1 \\ 0 & 0 & -3 & -5 \\ 0 & 0 & 0 & -1 \end{pmatrix}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+		Using a cofactor expansion along column 1 (another good choice is along row 4), we have 
+		\begin{align*}
+				\det(A) = 1\text{det}\left(\begin{matrix} 2 & 9 & 1 \\ 0 & -3 & -5 \\ 0 & 0 & -1\end{matrix}\right).
+		\end{align*}
+		Now we must compute the determinant of the $3\times 3$ matrix in the above equation, we can do this using another cofactor expansion, using column 1 again, we obtain the following
+		\begin{align*}
+				\det(A) &= 1\text{det}\left(\begin{matrix} 2 & 9 & 1 \\ 0 & -3 & -5 \\ 0 & 0 & -1\end{matrix}\right) \\
+						&= 1\cdot\left[ 2\text{det}\left(\begin{matrix} -3 & -5 \\ 0 & -1 \end{matrix}\right)-0+0\right]\\
+						&= 1\cdot 2\cdot ((-3)(-1)-0)\\
+						&= 1\cdot 2\cdot (-3)\cdot (-1) \\
+						&= 6
+		\end{align*}
+		Notice that this ended up being the product of the entries on the main diagonal of $A$.  The next theorem tells us when that happens in general.
+}{% comments
+}
+
+\content{
+\begin{definition} If $A$ is an $n\times n$ matrix, and either 
+\begin{enumerate} 
+\item Every entry below the main diagonal of $A$ is zero, or
+\item every entry above the main diagonal of $A$ is zero, 
+\end{enumerate}
+then we say that $A$ is a \textbf{triangular matrix}.
+\end{definition}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{theorem} If $A$ is a triangular matrix, then $\det(A)$ is the product of the entries of the main diagonal of $A$.
+\end{theorem}
+}{% presentation
+}{% nopresentation
+}{% comments
+}
+
+
+\content{
+\begin{example} Compute the determinant of $A=\begin{pmatrix} 3 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & -3 \end{pmatrix}$.
+\end{example}
+
+}{% presentation
+\vspace{2in}\vspace{2in}
+}{% nopresentation
+By the previous theorem, we have that 
+$$ \det(A) = 3(1)(-3) = -9. $$
+}{% comments
+}
+
